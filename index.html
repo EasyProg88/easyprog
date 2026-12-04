@@ -40,7 +40,6 @@ body{
   font-size:16px; line-height:1.75; min-height:100vh;
 }
 ::selection{background:rgba(10,102,255,.55); color:#fff}
-/* custom scrollbars — brand */
 *{scrollbar-width:thin; scrollbar-color:#0f7bff #0a1428}
 ::-webkit-scrollbar{width:11px;height:11px}
 ::-webkit-scrollbar-track{background:#0a1428;border-radius:8px}
@@ -599,13 +598,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
   .heroCtas .btn{flex:1;justify-content:center}
   .fChips{width:100%}
 }
-/* reduced motion */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
   .mqTrack{animation:none}
 }
-/* print */
 @media print{
   .navBar,.navPanel,.bg,.grain,#progress,#backTop,.toastWrap,#overlay,.mq,.floor,#heroFx,.scrollHint,.divider{display:none!important}
   body{background:#fff;color:#000}
@@ -614,7 +611,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
 </head>
 <body>
 
-<!-- ============ SVG DEFS: gradients, icons, brand symbols ============ -->
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
 <defs>
   <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1">
@@ -654,7 +650,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
     <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
 
-  <!-- ===== icons ===== -->
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -706,7 +701,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
   <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 19 18H7z"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><path d="M8.5 9.5a5 5 0 0 1 0 5M11.5 7.5a8 8 0 0 1 0 9M14.5 5.5a11 11 0 0 1 0 13"/></symbol>
 
-  <!-- ===== EP monogram ===== -->
   <symbol id="sym-ep" viewBox="0 0 560 430">
     <ellipse cx="280" cy="392" rx="180" ry="16" fill="#0a5cff" opacity=".22"/>
     <g filter="url(#fGlow)">
@@ -715,14 +709,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
     </g>
     <path d="M110 182 C160 76 370 40 480 96" fill="none" stroke="#bfe9ff" stroke-width="2.5" opacity=".7"/>
     <path d="M452 262 C404 366 200 400 92 348" fill="none" stroke="#bfe9ff" stroke-width="2.5" opacity=".6"/>
-    <!-- e -->
     <g transform="translate(205,218) skewX(-13)">
       <path d="M96 42 A106 82 0 1 1 104 -12 L -102 -12" fill="none" stroke="#0a1428" stroke-width="42" stroke-linecap="round" opacity=".9"/>
       <path d="M96 42 A106 82 0 1 1 104 -12 L -102 -12" fill="none" stroke="url(#gChrome)" stroke-width="32" stroke-linecap="round"/>
       <path d="M84 36 A92 70 0 1 1 90 -10 L -88 -10" fill="none" stroke="url(#gCyan)" stroke-width="6" stroke-linecap="round" opacity=".85"/>
       <path d="M-96 -34 A100 78 0 0 1 60 -74" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
     </g>
-    <!-- P -->
     <g transform="translate(318,112) skewX(-7)">
       <path d="M22 252 L62 6 H192 L232 46 V138 L192 178 H104 L84 252 Z M112 62 H166 L182 78 V108 L166 124 H98 Z" fill="#0a1428" fill-rule="evenodd" transform="translate(6,8)" opacity=".85"/>
       <path d="M22 252 L62 6 H192 L232 46 V138 L192 178 H104 L84 252 Z M112 62 H166 L182 78 V108 L166 124 H98 Z" fill="url(#gBlueD)" fill-rule="evenodd" stroke="#bfe9ff" stroke-width="3.5"/>
@@ -737,12 +729,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
     </g>
   </symbol>
 
-  <!-- ===== EasyStock badge ===== -->
   <symbol id="sym-stock" viewBox="0 0 320 310">
     <path d="M40 120 C70 40 220 16 292 62 C230 36 110 46 66 108 Z" fill="url(#gSwoosh)" filter="url(#fGlow)"/>
     <path d="M282 160 C258 232 130 254 60 214 C112 234 214 226 252 172 Z" fill="url(#gSwoosh)" opacity=".9"/>
     <use href="#sym-ep" x="82" y="4" width="160" height="123"/>
-    <!-- warehouse -->
     <g transform="translate(148,118)">
       <rect x="0" y="38" width="140" height="92" fill="#e9eef5" stroke="#9fb0c4" stroke-width="2"/>
       <g stroke="#c6d0dd" stroke-width="2"><path d="M14 42v84M28 42v84M112 42v84M126 42v84"/></g>
@@ -755,7 +745,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
         <rect x="48" y="114" width="16" height="14"/><rect x="72" y="116" width="20" height="12"/>
       </g>
     </g>
-    <!-- carton stack -->
     <g stroke="#8a5a14" stroke-width="1.6">
       <rect x="26" y="150" width="52" height="42" fill="url(#gCarton)"/>
       <rect x="40" y="112" width="46" height="38" fill="url(#gCarton)"/>
@@ -763,7 +752,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
       <path d="M52 150v42M63 112v38M104 156v38" stroke="#f7d9a8" stroke-width="4"/>
     </g>
     <g stroke="#1c1206" stroke-width="1.6"><path d="M32 168v14M36 168v14M40 168v14M45 168v14M49 168v14"/><path d="M88 170v14M92 170v14M97 170v14M101 170v14"/></g>
-    <!-- scanner -->
     <g transform="translate(96,132)">
       <path d="M0 14 Q0 2 14 2 H50 Q60 2 60 12 V26 Q60 34 50 34 H36 L30 66 Q29 72 22 72 H14 Q8 72 9 65 L14 34 Q0 32 0 22 Z" fill="url(#gSteel)" stroke="#0a0f1c" stroke-width="2"/>
       <path d="M6 8 Q10 5 16 5 H48" stroke="#8fa0b5" stroke-width="2.5" fill="none"/>
@@ -771,13 +759,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
       <circle cx="52" cy="18" r="3" fill="#ff5c74"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
       <path d="M58 18 L96 30" stroke="#ff1e3c" stroke-width="2" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="1.6s" repeatCount="indefinite"/></path>
     </g>
-    <!-- barcode tag -->
     <g transform="translate(258,158) rotate(6)">
       <rect x="0" y="0" width="46" height="60" rx="5" fill="#f2f5f9" stroke="#9fb0c4" stroke-width="2"/>
       <g stroke="#101826" stroke-width="2"><path d="M8 10v32M13 10v32M17 10v32M22 10v32M26 10v32M31 10v32M36 10v32"/></g>
       <path d="M8 48h30" stroke="#647a9c" stroke-width="3"/>
     </g>
-    <!-- banner -->
     <path d="M18 226 Q160 204 302 226 L294 272 Q160 292 26 272 Z" fill="url(#gBlueD)" stroke="#bfe9ff" stroke-width="3"/>
     <path d="M26 230 Q160 210 294 230" fill="none" stroke="#9fe2ff" stroke-width="2.5" opacity=".8"/>
     <text x="160" y="256" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="34" fill="#ffffff" stroke="#06265e" stroke-width="5" paint-order="stroke">المخزون</text>
@@ -786,24 +772,20 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
     <path d="M60 300 C130 310 220 308 284 296 C220 316 120 316 60 300 Z" fill="url(#gSwoosh)"/>
   </symbol>
 
-  <!-- ===== EasyWallet badge ===== -->
   <symbol id="sym-wallet" viewBox="0 0 320 310">
     <path d="M40 120 C70 40 220 16 292 62 C230 36 110 46 66 108 Z" fill="url(#gSwoosh)" filter="url(#fGlow)"/>
     <path d="M282 160 C258 232 130 254 60 214 C112 234 214 226 252 172 Z" fill="url(#gSwoosh)" opacity=".9"/>
     <use href="#sym-ep" x="82" y="4" width="160" height="123"/>
-    <!-- cards peeking -->
     <g transform="translate(120,118)">
       <rect x="14" y="0" width="78" height="34" rx="5" transform="rotate(-8 53 17)" fill="#e9eef5" stroke="#9fb0c4" stroke-width="2"/>
       <rect x="30" y="4" width="78" height="34" rx="5" transform="rotate(4 69 21)" fill="url(#gCyan)" stroke="#0a5cff" stroke-width="2"/>
       <rect x="36" y="14" width="60" height="6" transform="rotate(4 66 17)" fill="#0a1428" opacity=".65"/>
     </g>
-    <!-- receipt -->
     <g transform="translate(238,140) rotate(8)">
       <path d="M0 6 L6 0 L12 6 L18 0 L24 6 L30 0 L36 6 L42 0 L48 6 V78 H0 Z" fill="#f2f5f9" stroke="#9fb0c4" stroke-width="2"/>
       <g stroke="#8fa0b5" stroke-width="3"><path d="M8 20h32M8 32h32M8 44h24M8 56h32"/></g>
       <path d="M8 68h18" stroke="#0a5cff" stroke-width="3.5"/>
     </g>
-    <!-- coins -->
     <g>
       <g fill="url(#gGold)" stroke="#8a5a00" stroke-width="1.6">
         <ellipse cx="52" cy="196" rx="24" ry="8"/><rect x="28" y="176" width="48" height="20"/><ellipse cx="52" cy="176" rx="24" ry="8"/>
@@ -814,7 +796,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
       <circle cx="104" cy="182" r="19" fill="none" stroke="#8a5a00" stroke-width="1.8" opacity=".7"/>
       <text x="104" y="192" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="27" fill="#7a4d00">$</text>
     </g>
-    <!-- wallet -->
     <g transform="translate(112,146)">
       <rect x="0" y="10" width="140" height="76" rx="14" fill="url(#gBlueD)" stroke="#0a2a66" stroke-width="3"/>
       <path d="M0 30 Q0 12 18 12 H120 Q136 12 138 26" fill="none" stroke="#9fe2ff" stroke-width="2.5" opacity=".8"/>
@@ -822,7 +803,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
       <path d="M96 34 H140 V62 H96 Q86 62 86 48 Q86 34 96 34 Z" fill="url(#gBlue)" stroke="#0a2a66" stroke-width="2.5"/>
       <circle cx="102" cy="48" r="7" fill="url(#gChromeV)" stroke="#5d6f86" stroke-width="1.6"/>
     </g>
-    <!-- banner -->
     <path d="M18 226 Q160 204 302 226 L294 272 Q160 292 26 272 Z" fill="url(#gBlueD)" stroke="#bfe9ff" stroke-width="3"/>
     <path d="M26 230 Q160 210 294 230" fill="none" stroke="#9fe2ff" stroke-width="2.5" opacity=".8"/>
     <text x="160" y="256" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="34" fill="#ffffff" stroke="#06265e" stroke-width="5" paint-order="stroke">المحفظة</text>
@@ -847,7 +827,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
 <div class="grain" aria-hidden="true"></div>
 <div id="progress" aria-hidden="true"></div>
 
-<!-- ============ NAV ============ -->
 <header class="navBar" id="navBar">
   <div class="navInner">
     <a class="brand" href="#home" aria-label="Easy Prog">
@@ -888,7 +867,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
 </div>
 
 <main id="main">
-<!-- ============ HERO ============ -->
 <section class="hero" id="home">
   <canvas id="heroFx" aria-hidden="true"></canvas>
   <div class="floor" aria-hidden="true"></div>
@@ -932,7 +910,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
 
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><use href="#sym-swoosh"/></svg></div>
 
-<!-- ============ APPS ============ -->
 <section id="apps">
   <div class="wrap">
     <div class="secHead rv">
@@ -942,7 +919,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
       <p class="sub" data-i18n="apps.sub">من رفّ المستودع إلى جيبك — منظومة واحدة بتصميم واحد. جرّب التجربتين الحيّتين أدناه.</p>
     </div>
 
-    <!-- ===== EASYSTOCK ===== -->
     <article class="appPanel rv" id="easystock">
       <div class="appHead">
         <div class="badgeWrap"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-stock"/></svg></div>
@@ -970,7 +946,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
             <button class="tab on" data-tab="inv" role="tab" aria-selected="true"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="st.tabInv">المخزون</span></button>
             <button class="tab" data-tab="bill" role="tab" aria-selected="false"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="st.tabBill">الفاتورة</span><span class="tabBadge" id="lineCount">0</span></button>
           </div>
-          <!-- inventory tab -->
           <div id="tabInv">
             <div class="statRow">
               <div class="statChip"><svg class="ic"><use href="#i-box"/></svg><div><b id="stItems">0</b><small data-i18n="st.statItems">الأصناف</small></div></div>
@@ -1005,52 +980,46 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
               </table>
             </div>
           </div>
-          <!-- invoice tab -->
           <div id="tabBill" hidden>
             <div class="billGrid">
-              <div class="billForm">
-                <div class="field"><label for="ivClient" data-i18n="iv.client">اسم العميل</label><input class="inp" id="ivClient" data-i18n-ph="iv.clientPh" placeholder="عميل نقدي"></div>
-                <div class="field"><label for="ivTva" data-i18n="iv.tva">ضريبة القيمة المضافة</label>
-                  <select class="sel" id="ivTva"><option value="0">0%</option><option value="10">10%</option><option value="20" selected>20%</option></select>
+              <form class="billForm" id="billForm">
+                <div class="field"><label for="bfClient" data-i18n="st.f.client">العميل</label><input class="inp" id="bfClient" data-i18n-ph="st.f.clientPh" placeholder="اسم العميل"></div>
+                <div class="field"><label for="bfInvNo" data-i18n="st.f.invNo">رقم الفاتورة</label><input class="inp numIn" id="bfInvNo" value="INV-2026-001" readonly></div>
+                <div class="field"><label for="bfDate" data-i18n="st.f.date">التاريخ</label><input class="inp" id="bfDate" type="date"></div>
+                <div class="addLineRow">
+                  <div class="field"><label for="blProd" data-i18n="st.f.product">المنتج</label><select class="sel" id="blProd"></select></div>
+                  <div class="field"><label for="blQty" data-i18n="st.f.qty2">الكمية</label><input class="inp numIn" id="blQty" type="number" min="1" value="1"></div>
+                  <button class="btn primary sm" type="button" id="blAdd"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="st.f.addLine">أضف سطراً</span></button>
                 </div>
-                <form id="ivAddForm">
-                  <div class="field" style="margin-bottom:9px"><label for="ivProduct" data-i18n="iv.product">المنتج</label><select class="sel" id="ivProduct"></select></div>
-                  <div class="addLineRow">
-                    <div class="field"><label for="ivQty" data-i18n="iv.qty">الكمية</label><input class="inp numIn" id="ivQty" type="number" min="1" value="1"></div>
-                    <button class="btn primary sm" type="submit" style="align-self:end"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="iv.addLine">إضافة بند</span></button>
-                  </div>
-                </form>
-              </div>
+              </form>
               <div class="billLines">
                 <div class="tableWrap">
-                  <table class="tbl" style="min-width:460px">
+                  <table class="tbl" style="min-width:420px">
                     <thead><tr>
-                      <th><span data-i18n="iv.th.product">البند</span></th>
-                      <th><span data-i18n="st.th.qty">الكمية</span></th>
-                      <th><span data-i18n="st.th.price">السعر</span></th>
-                      <th><span data-i18n="iv.th.total">المجموع</span></th>
+                      <th><span data-i18n="st.th.product">المنتج</span></th>
+                      <th><span data-i18n="st.th.qty2">الكمية</span></th>
+                      <th><span data-i18n="st.th.price2">السعر</span></th>
+                      <th><span data-i18n="st.th.total">الإجمالي</span></th>
                       <th></th>
                     </tr></thead>
-                    <tbody id="ivBody"></tbody>
+                    <tbody id="billBody"></tbody>
                   </table>
                 </div>
-                <div class="empty" id="ivEmpty"><svg class="ic"><use href="#i-file"/></svg><b data-i18n="iv.empty">الفاتورة فارغة</b><small data-i18n="iv.emptyHint">أضف بنوداً من النموذج أو من جدول المخزون.</small></div>
+                <div class="billFoot">
+                  <div class="totals">
+                    <div class="totRow"><span data-i18n="st.subtotal">المجموع الفرعي</span><b id="blSub">0</b></div>
+                    <div class="totRow"><span data-i18n="st.tva">TVA (19%)</span><b id="blTva">0</b></div>
+                    <div class="totRow grand"><span data-i18n="st.grand">الإجمالي</span><b id="blGrand">0</b></div>
+                  </div>
+                  <button class="btn primary" type="button" id="ivIssue"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="st.issue">إصدار الفاتورة</span></button>
+                </div>
               </div>
-            </div>
-            <div class="billFoot">
-              <div class="totals">
-                <div class="totRow"><span data-i18n="iv.sub">المجموع دون ضريبة</span><b class="num" id="ivSub">0</b></div>
-                <div class="totRow"><span><span data-i18n="iv.tvaAmt">الضريبة</span> <bdi class="num" id="ivRate">(20%)</bdi></span><b class="num" id="ivTvaAmt">0</b></div>
-                <div class="totRow grand"><span data-i18n="iv.total">الإجمالي المستحق</span><b class="num" id="ivTotal">0</b></div>
-              </div>
-              <button class="btn primary" id="ivIssue" type="button"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="iv.issue">إصدار الفاتورة</span></button>
             </div>
           </div>
         </div>
       </div>
     </article>
 
-    <!-- ===== EASYWALLET ===== -->
     <article class="appPanel rv" id="easywallet">
       <div class="appHead">
         <div class="badgeWrap gold"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-wallet"/></svg></div>
@@ -1058,73 +1027,71 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
           <div class="appTitleRow">
             <h3 data-i18n="wallet.name">إيزي والِت</h3>
             <span class="latinPlate">EASYWALLET</span>
-            <span class="tagChip gold" data-i18n="wallet.tag">محفظة شخصية</span>
+            <span class="tagChip gold" data-i18n="wallet.tag">المحفظة الشخصية</span>
           </div>
-          <p class="appDesc" data-i18n="wallet.desc">سجّل دخلك ومصاريفك، صنّف عملياتك، وشاهد أين تذهب أموالك عبر رسوم بيانية فورية — مع بطاقة أنيقة ورصيد لحظي وخصوصية تامة.</p>
+          <p class="appDesc" data-i18n="wallet.desc">سجّل مصروفاتك ودخلك، راقب رصيدك لحظة بلحظة، وشاهد توزيع نفقاتك على رسم بياني واضح — أداة محفظتك اليومية.</p>
           <ul class="chipList">
-            <li class="chip"><svg class="ic"><use href="#i-pie"/></svg><span data-i18n="wallet.f1">ميزانيات ذكية</span></li>
-            <li class="chip"><svg class="ic"><use href="#i-tag"/></svg><span data-i18n="wallet.f2">تصنيف تلقائي</span></li>
-            <li class="chip"><svg class="ic"><use href="#i-bolt"/></svg><span data-i18n="wallet.f3">رسوم فورية</span></li>
-            <li class="chip"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet.f4">بطاقات متعددة</span></li>
-            <li class="chip"><svg class="ic"><use href="#i-star"/></svg><span data-i18n="wallet.f5">أهداف ادخار</span></li>
-            <li class="chip"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="wallet.f6">خصوصية تامة</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet.f1">إدارة الأرصدة</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-pie"/></svg><span data-i18n="wallet.f2">توزيع النفقات</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-sync"/></svg><span data-i18n="wallet.f3">مزامنة فورية</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="wallet.f4">تشفير كامل</span></li>
           </ul>
         </div>
       </div>
       <div class="demoCard goldEdge" id="demoWallet">
-        <div class="demoTop"><span class="liveDot"></span><b data-i18n="demo.live">تجربة حيّة — جرّب بنفسك</b><span class="hint" data-i18n="demo.walletHint">أضف عملية دخل أو مصروف وشاهد الرصيد والرسم البياني يتحدّثان فوراً.</span></div>
+        <div class="demoTop"><span class="liveDot"></span><b data-i18n="demo.live">تجربة حيّة — جرّب بنفسك</b><span class="hint" data-i18n="demo.walletHint">سجّل مصروفاً أو دخلاً وشاهد الرصيد والرسم البياني يتحدّثان فوراً.</span></div>
         <div class="demoBody">
           <div class="walletGrid">
-            <div class="wCol wCardCol">
+            <div class="wCardCol">
               <div class="bankCard">
-                <div class="bcTop"><div style="display:flex;align-items:center;gap:12px"><div class="bcChip"></div><svg class="ic"><use href="#i-wave"/></svg></div><svg class="bcMono" viewBox="0 0 560 430" aria-hidden="true"><use href="#sym-ep"/></svg></div>
-                <div class="bcNum">•••• •••• •••• 4821</div>
+                <div class="bcTop">
+                  <div class="bcChip"></div>
+                  <svg class="ic"><use href="#i-wave"/></svg>
+                </div>
+                <div class="bcNum">5425 •••• •••• 2026</div>
                 <div class="bcBottom">
-                  <div class="bcHolder"><small data-i18n="wl.holder">حامل البطاقة</small><b>EASY WALLET</b></div>
-                  <div class="bcBal"><small data-i18n="wl.balance">الرصيد الحالي</small><b id="wCardBal">0</b></div>
+                  <div class="bcHolder"><small data-i18n="wallet.holder">حامل البطاقة</small><b>EASY PROG</b></div>
+                  <div class="bcBal"><small data-i18n="wallet.balance">الرصيد</small><b id="wBal">0</b></div>
                 </div>
               </div>
-              <div class="curRow"><label for="wCur" data-i18n="wl.currency">عملة العرض</label><select class="sel" id="wCur">
-                <option value="MAD" data-i18n="wl.cur.mad">درهم مغربي</option>
-                <option value="EUR" data-i18n="wl.cur.eur">يورو</option>
-                <option value="USD" data-i18n="wl.cur.usd">دولار أمريكي</option>
-              </select></div>
+              <div class="curRow"><label for="wCur" data-i18n="wallet.currency">العملة</label><select class="sel" id="wCur"><option value="DZD">DZD</option><option value="EUR">EUR</option><option value="USD">USD</option></select></div>
               <div class="wTotals">
-                <div class="wtChip inc"><small><svg class="ic"><use href="#i-arrowUp"/></svg><span data-i18n="wl.income">الدخل</span></small><b id="wInc">0</b></div>
-                <div class="wtChip exp"><small><svg class="ic" style="transform:rotate(180deg)"><use href="#i-arrowUp"/></svg><span data-i18n="wl.expense">المصاريف</span></small><b id="wExp">0</b></div>
+                <div class="wtChip inc"><small><svg class="ic"><use href="#i-arrowUp"/></svg><span data-i18n="wallet.inc">الدخل</span></small><b id="wInc">0</b></div>
+                <div class="wtChip exp"><small><svg class="ic"><use href="#i-arrowUp" style="transform:rotate(180deg)"/></svg><span data-i18n="wallet.exp">المصروف</span></small><b id="wExp">0</b></div>
               </div>
               <form class="wAdd" id="wForm">
-                <b data-i18n="wl.addTitle">عملية جديدة</b>
-                <div class="seg">
-                  <button class="segBtn exp on" type="button" id="wTypeExp"><svg class="ic"><use href="#i-minus"/></svg><span data-i18n="wl.exp">مصروف</span></button>
-                  <button class="segBtn inc" type="button" id="wTypeInc"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wl.inc">دخل</span></button>
+                <b data-i18n="wallet.add">إضافة معاملة</b>
+                <div class="seg" role="group">
+                  <button type="button" class="segBtn on exp" data-kind="exp"><svg class="ic"><use href="#i-minus"/></svg><span data-i18n="wallet.expense">مصروف</span></button>
+                  <button type="button" class="segBtn inc" data-kind="inc"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wallet.income">دخل</span></button>
                 </div>
-                <div class="field"><label for="wAmt" data-i18n="wl.amount">المبلغ</label><div class="amtWrap"><input class="inp numIn" id="wAmt" type="number" min="0.01" step="0.01" placeholder="0.00" style="text-align:start"><span class="amtSym" id="wCurSym">د.م.</span></div></div>
-                <div class="field"><label for="wCat" data-i18n="wl.category">التصنيف</label><select class="sel" id="wCat"></select></div>
-                <div class="field"><label for="wNote" data-i18n="wl.note">ملاحظة (اختياري)</label><input class="inp" id="wNote" data-i18n-ph="wl.notePh" placeholder="مثال: تسوق أسبوعي"></div>
-                <button class="btn primary" type="submit" style="justify-content:center"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="wl.add">إضافة العملية</span></button>
+                <div class="field"><label for="wLabel" data-i18n="wallet.label">الوصف</label><input class="inp" id="wLabel" data-i18n-ph="wallet.labelPh" placeholder="مثال: قهوة"></div>
+                <div class="amtWrap"><input class="inp" id="wAmt" type="number" min="0" step="1" data-i18n-ph="wallet.amtPh" placeholder="0"><span class="amtSym" id="wSym">DZD</span></div>
+                <select class="sel" id="wCatSel"></select>
+                <button class="btn primary sm" type="submit"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="wallet.save">حفظ</span></button>
               </form>
             </div>
-            <div class="wCol wListCol">
-              <div class="wListHead"><b data-i18n="wl.listTitle">آخر العمليات</b>
-                <div class="fChips" id="wFilters">
-                  <button class="fChip on" type="button" data-wf="all" data-i18n="wl.all">الكل</button>
-                  <button class="fChip" type="button" data-wf="inc" data-i18n="wl.inc">دخل</button>
-                  <button class="fChip" type="button" data-wf="exp" data-i18n="wl.expense">المصاريف</button>
+            <div class="wListCol">
+              <div class="wListHead">
+                <b data-i18n="wallet.txs">المعاملات</b>
+                <div class="fChips">
+                  <button class="fChip on" data-f="all" data-i18n="wallet.all">الكل</button>
+                  <button class="fChip" data-f="inc" data-i18n="wallet.inc">الدخل</button>
+                  <button class="fChip" data-f="exp" data-i18n="wallet.exp">المصروف</button>
                 </div>
               </div>
-              <ul class="txList" id="wList"></ul>
+              <ul class="txList" id="txList"></ul>
             </div>
-            <div class="wCol wChartCol">
-              <b data-i18n="wl.chartTitle">توزيع المصاريف</b>
+            <div class="wChartCol">
+              <b data-i18n="wallet.breakdown">توزيع النفقات</b>
               <div class="donutWrap">
-                <svg viewBox="0 0 140 140" id="donut" role="img" data-i18n-title="aria.donut" aria-label="رسم توزيع المصاريف">
-                  <circle cx="70" cy="70" r="52" fill="none" stroke="#1d3355" stroke-width="20"/>
-                  <g transform="rotate(-90 70 70)" id="donutSegs"></g>
+                <svg viewBox="0 0 200 200" id="donut">
+                  <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(29,51,85,.6)" stroke-width="20"/>
+                  <g id="donutSegs" transform="rotate(-90 100 100)"></g>
                 </svg>
-                <div class="donutCenter"><b id="donutTotal">0</b><small id="donutLbl" data-i18n="wl.expense">المصاريف</small></div>
+                <div class="donutCenter"><b id="donutTotal">0</b><small data-i18n="wallet.spent">مصروف</small></div>
               </div>
-              <ul class="legend" id="wLegend"></ul>
+              <ul class="legend" id="legend"></ul>
             </div>
           </div>
         </div>
@@ -1135,87 +1102,81 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
 
 <div class="divider flip" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><use href="#sym-swoosh"/></svg></div>
 
-<!-- ============ FEATURES ============ -->
 <section id="features">
   <div class="wrap">
     <div class="secHead rv">
-      <span class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="feat.kicker">لماذا إيزي بروغ</span></span>
-      <h2 class="h2"><span class="chrome" data-i18n="feat.t1">معايير واحدة</span> <span class="blue" data-i18n="feat.t2">لكل تطبيقاتنا</span></h2>
+      <span class="kicker"><svg class="ic"><use href="#i-star"/></svg><span data-i18n="feat.kicker">لماذا إيزي بروغ</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="feat.t1">مصنوعة لتُنجز</span> <span class="blue" data-i18n="feat.t2">لا لتُتعلم</span></h2>
       <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
-      <p class="sub" data-i18n="feat.sub">هوية تقنية موحّدة: سرعة، أمان، وموثوقية في كل سطر برمجي.</p>
     </div>
     <div class="featGrid">
-      <div class="featCard rv" style="--d:0s"><span class="fcIdx">01</span><div class="fcIc"><svg class="ic"><use href="#i-bolt"/></svg></div><h4 data-i18n="feat.1t">أداء صاروخي</h4><p data-i18n="feat.1d">واجهات مبنية للسرعة: استجابة أقل من 100 مللي ثانية حتى مع آلاف السجلات.</p></div>
-      <div class="featCard rv" style="--d:.08s"><span class="fcIdx">02</span><div class="fcIc"><svg class="ic"><use href="#i-shield"/></svg></div><h4 data-i18n="feat.2t">أمان بمعايير البنوك</h4><p data-i18n="feat.2d">تشفير كامل للبيانات محلياً، وقفل بالتوقيع الحيوي على الأجهزة المحمولة.</p></div>
-      <div class="featCard rv" style="--d:.16s"><span class="fcIdx">03</span><div class="fcIc"><svg class="ic"><use href="#i-wifiOff"/></svg></div><h4 data-i18n="feat.3t">يعمل دون اتصال</h4><p data-i18n="feat.3d">كل العمليات تُحفظ محلياً أولاً، ثم تُزامن تلقائياً عند عودة الشبكة.</p></div>
-      <div class="featCard rv" style="--d:.24s"><span class="fcIdx">04</span><div class="fcIc"><svg class="ic"><use href="#i-cloud"/></svg></div><h4 data-i18n="feat.4t">مزامنة سحابية</h4><p data-i18n="feat.4d">نسخ احتياطي مشفّر ومزامنة لحظية بين الحاسوب والهاتف دون فقدان أي سجل.</p></div>
-      <div class="featCard rv" style="--d:.32s"><span class="fcIdx">05</span><div class="fcIc"><svg class="ic"><use href="#i-globe"/></svg></div><h4 data-i18n="feat.5t">ثلاث لغات أصيلة</h4><p data-i18n="feat.5d">عربية، فرنسية، وإنجليزية — بتبديل فوري ودعم كامل للاتجاهين.</p></div>
-      <div class="featCard rv" style="--d:.4s"><span class="fcIdx">06</span><div class="fcIc"><svg class="ic"><use href="#i-headset"/></svg></div><h4 data-i18n="feat.6t">دعم بشري سريع</h4><p data-i18n="feat.6d">فريق حقيقي يرد خلال ساعات، وتحديثات مجانية مدى الحياة للإصدارات الرئيسية.</p></div>
+      <div class="featCard rv" style="--d:.05s"><span class="fcIdx">01</span><div class="fcIc"><svg class="ic"><use href="#i-bolt"/></svg></div><h4 data-i18n="feat.1t">سرعة فائقة</h4><p data-i18n="feat.1d">واجهات خفيفة تُفتح فوراً، وكل عملية في نقرة أو نقرتين.</p></div>
+      <div class="featCard rv" style="--d:.1s"><span class="fcIdx">02</span><div class="fcIc"><svg class="ic"><use href="#i-shield"/></svg></div><h4 data-i18n="feat.2t">أمان أولاً</h4><p data-i18n="feat.2d">تشفير للبيانات، ونسخ احتياطي تلقائي، وصلاحيات دقيقة.</p></div>
+      <div class="featCard rv" style="--d:.15s"><span class="fcIdx">03</span><div class="fcIc"><svg class="ic"><use href="#i-wifiOff"/></svg></div><h4 data-i18n="feat.3t">يعمل دون اتصال</h4><p data-i18n="feat.3d">أنجز أعمالك بلا إنترنت، وستُزامَن البيانات عند العودة.</p></div>
+      <div class="featCard rv" style="--d:.2s"><span class="fcIdx">04</span><div class="fcIc"><svg class="ic"><use href="#i-globe"/></svg></div><h4 data-i18n="feat.4t">ثلاث لغات</h4><p data-i18n="feat.4d">العربية والفرنسية والإنجليزية — بتبديل فوري واتجاه صحيح.</p></div>
+      <div class="featCard rv" style="--d:.25s"><span class="fcIdx">05</span><div class="fcIc"><svg class="ic"><use href="#i-headset"/></svg></div><h4 data-i18n="feat.5t">دعم قريب</h4><p data-i18n="feat.5d">فريق يرد بسرعة، ويساعدك في الإعداد والتدريب.</p></div>
+      <div class="featCard rv" style="--d:.3s"><span class="fcIdx">06</span><div class="fcIc"><svg class="ic"><use href="#i-sync"/></svg></div><h4 data-i18n="feat.6t">تحديثات مستمرة</h4><p data-i18n="feat.6d">مزايا جديدة كل شهر، دون أي تكلفة إضافية.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ RELEASES ============ -->
 <section id="releases">
   <div class="wrap">
     <div class="secHead rv">
-      <span class="kicker"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="rel.kicker">التحميل</span></span>
-      <h2 class="h2"><span class="chrome" data-i18n="rel.t1">أحدث</span> <span class="blue" data-i18n="rel.t2">الإصدارات</span></h2>
+      <span class="kicker"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="rel.kicker">الإصدارات</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="rel.t1">أحدث ما أصدرناه</span> <span class="blue" data-i18n="rel.t2">جاهز للتحميل</span></h2>
       <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
-      <p class="sub" data-i18n="rel.sub">إصدارات موقّعة وجاهزة للتنزيل، مع سجل تغييرات موثّق لكل إصدار.</p>
+      <p class="sub" data-i18n="rel.sub">نسخ مستقرة ومُختبرة من تطبيقينا. حمّل، ثبّت، وابدأ في دقائق.</p>
     </div>
     <div class="relGrid">
       <div class="relCard rv">
         <div class="relHead">
-          <div class="relBadge"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-stock"/></svg></div>
+          <div class="relBadge"><svg viewBox="0 0 320 310"><use href="#sym-stock"/></svg></div>
           <div><h3 data-i18n="stock.name">إيزي ستوك</h3><span class="latinPlate">EASYSTOCK</span></div>
-          <span class="verPlate">v3.2.1</span>
+          <span class="verPlate">v3.2.0</span>
         </div>
         <div class="metaRow">
-          <span class="metaChip"><svg class="ic"><use href="#i-cal"/></svg><bdi class="num">2026-11-28</bdi></span>
-          <span class="metaChip"><svg class="ic"><use href="#i-download"/></svg><bdi class="num">24.6</bdi>&nbsp;<span data-i18n="rel.mb">م.ب</span></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-cal"/></svg><span class="num">2026-01-14</span></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-download"/></svg><span class="num">1.2k</span></span>
           <span class="metaChip"><svg class="ic"><use href="#i-win"/></svg>Windows</span>
           <span class="metaChip"><svg class="ic"><use href="#i-android"/></svg>Android</span>
         </div>
         <ul class="clList">
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s1">محرك باركود جديد أسرع بثلاث مرات مع دعم الكاميرا.</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s2">قوالب فواتير قابلة للتخصيص مع TVA متعددة النسب.</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s3">تصدير PDF و Excel بنقرة واحدة.</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s4">تنبيهات نفاد المخزون عبر الإشعارات والبريد.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s1">مسح باركود أسرع بـ40% ومعايرة تلقائية.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s2">فواتير PDF بقالب جديد وطباعة مباشرة.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s3">تنبيهات نفاد أذكى مع اقتراح إعادة الطلب.</span></li>
         </ul>
         <div class="relActs">
-          <button class="btn primary sm" type="button" data-try="easystock"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="rel.try">تجربة مباشرة</span></button>
-          <button class="btn ghost sm" type="button" data-notes="stock"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="rel.notes">سجل التغييرات</span></button>
+          <button class="btn primary sm" data-release="stock"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="rel.dl">تحميل</span></button>
+          <button class="btn ghost sm" data-release="stock"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="rel.notes">ملاحظات الإصدار</span></button>
         </div>
       </div>
       <div class="relCard gold rv" style="--d:.1s">
         <div class="relHead">
-          <div class="relBadge"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-wallet"/></svg></div>
+          <div class="relBadge"><svg viewBox="0 0 320 310"><use href="#sym-wallet"/></svg></div>
           <div><h3 data-i18n="wallet.name">إيزي والِت</h3><span class="latinPlate">EASYWALLET</span></div>
-          <span class="verPlate">v2.7.0</span>
+          <span class="verPlate">v2.0.4</span>
         </div>
         <div class="metaRow">
-          <span class="metaChip"><svg class="ic"><use href="#i-cal"/></svg><bdi class="num">2026-11-12</bdi></span>
-          <span class="metaChip"><svg class="ic"><use href="#i-download"/></svg><bdi class="num">18.3</bdi>&nbsp;<span data-i18n="rel.mb">م.ب</span></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-cal"/></svg><span class="num">2026-01-09</span></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-download"/></svg><span class="num">3.4k</span></span>
           <span class="metaChip"><svg class="ic"><use href="#i-android"/></svg>Android</span>
           <span class="metaChip"><svg class="ic"><use href="#i-apple"/></svg>iOS</span>
         </div>
         <ul class="clList">
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w1">ميزانيات شهرية لكل تصنيف مع تنبيهات تجاوز.</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w2">عمليات متكررة مجدولة (راتب، اشتراكات، فواتير).</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w3">ودجت الشاشة الرئيسية يعرض الرصيد اليومي.</span></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w4">ثيم «كروم داكن» جديد مستوحى من هوية إيزي بروغ.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w1">رسم بياني تفاعلي للنفقات حسب التصنيف.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w2">عملات متعددة مع تحويل تلقائي.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w3">قفل بيومتري وتشفير كامل للبيانات.</span></li>
         </ul>
         <div class="relActs">
-          <button class="btn gold sm" type="button" data-try="easywallet"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="rel.try">تجربة مباشرة</span></button>
-          <button class="btn ghost sm" type="button" data-notes="wallet"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="rel.notes">سجل التغييرات</span></button>
+          <button class="btn gold sm" data-release="wallet"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="rel.dl">تحميل</span></button>
+          <button class="btn ghost sm" data-release="wallet"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="rel.notes">ملاحظات الإصدار</span></button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section id="faq">
   <div class="wrap">
     <div class="secHead rv">
@@ -1223,66 +1184,54 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
       <h2 class="h2"><span class="chrome" data-i18n="faq.t1">كل ما تريد</span> <span class="blue" data-i18n="faq.t2">معرفته</span></h2>
       <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
     </div>
-    <div class="faqList rv" id="faqList">
-      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q1">هل التطبيقات مجانية؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a1">توفر إيزي بروغ نسخة مجانية كاملة الوظائف للاستخدام الفردي، مع ترخيص مدفوع للميزات المتقدمة للشركات مثل تعدد المستودعات والمستخدمين.</p></div></div></div>
-      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q2">هل تعمل بدون إنترنت؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a2">نعم. صُمم التطبيقان للعمل دون اتصال أولاً؛ تُحفظ كل العمليات محلياً وتُزامن تلقائياً عند توفر الشبكة.</p></div></div></div>
-      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q3">ما اللغات المدعومة؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a3">العربية والفرنسية والإنجليزية، مع تبديل فوري داخل التطبيق ودعم كامل للكتابة من اليمين إلى اليسار.</p></div></div></div>
-      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q4">هل بياناتي آمنة؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a4">تُشفّر بياناتك على الجهاز وفي السحابة، ولا تُشارك مع أي طرف ثالث. يمكنك تصديرها أو حذفها نهائياً في أي وقت.</p></div></div></div>
-      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q5">أين أجد الإصدارات والملفات؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a5">تُنشر جميع الإصدارات الموقعة وسجلات التغييرات على مستودعاتنا في GitHub، وهذه الصفحة نفسها تستضاف عبر GitHub Pages.</p></div></div></div>
+    <div class="faqList">
+      <div class="faqItem rv"><button class="faqQ" aria-expanded="false"><span data-i18n="faq.q1">هل التجربة الحيّة مجانية؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a1">نعم، كل التجارب على هذه الصفحة مجانية وتعمل مباشرة في المتصفح دون تسجيل أو تثبيت.</p></div></div></div>
+      <div class="faqItem rv"><button class="faqQ" aria-expanded="false"><span data-i18n="faq.q2">هل بياناتي محفوظة؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a2">التجربة الحيّة تحفظ بياناتك محلياً في متصفحك فقط، ولا تُرسَل إلى أي خادم.</p></div></div></div>
+      <div class="faqItem rv"><button class="faqQ" aria-expanded="false"><span data-i18n="faq.q3">هل تعمل التطبيقات دون إنترنت؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a3">نعم، إيزي ستوك مصمّم للعمل دون اتصال، وتُزامَن البيانات تلقائياً عند عودة الاتصال.</p></div></div></div>
+      <div class="faqItem rv"><button class="faqQ" aria-expanded="false"><span data-i18n="faq.q4">ما أنظمة التشغيل المدعومة؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a4">Windows وAndroid وiOS، مع نسخة ويب تعمل على أي متصفح حديث.</p></div></div></div>
+      <div class="faqItem rv"><button class="faqQ" aria-expanded="false"><span data-i18n="faq.q5">كيف أحصل على دعم؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a5">عبر نموذج التواصل أدناه أو البريد الإلكتروني، ونرد عادةً خلال يوم عمل واحد.</p></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
 <section id="contact">
   <div class="wrap">
     <div class="secHead rv">
-      <span class="kicker"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.kicker">تواصل معنا</span></span>
-      <h2 class="h2"><span class="chrome" data-i18n="ct.t1">لنبني شيئاً</span> <span class="blue" data-i18n="ct.t2">سهلاً معاً</span></h2>
+      <span class="kicker"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.kicker">تواصل</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="ct.t1">لنتحدث عن</span> <span class="blue" data-i18n="ct.t2">مشروعك</span></h2>
       <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
-      <p class="sub" data-i18n="ct.sub">راسلنا للشراكات، الدعم، أو طلب عرض تجريبي مخصص لفريقك.</p>
     </div>
     <div class="ctGrid">
       <div class="ctInfo rv">
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-mail"/></svg></div><div><small data-i18n="ct.emailL">البريد الإلكتروني</small><a href="mailto:contact@easyprog.app" class="num">contact@easyprog.app</a></div></div>
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-pin"/></svg></div><div><small data-i18n="ct.locL">المقر</small><b data-i18n="ct.locV">الدار البيضاء · المغرب</b></div></div>
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-clock"/></svg></div><div><small data-i18n="ct.timeL">مدة الرد</small><b data-i18n="ct.timeV">نرد خلال 24 ساعة عمل</b></div></div>
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-github"/></svg></div><div><small>GitHub</small><button type="button" data-copy="org" style="font-weight:800;font-size:.95rem;color:var(--cyan)" class="num">github.com/easyprog</button></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-mail"/></svg></div><div><small data-i18n="ct.email">البريد</small><a href="mailto:contact@easyprog.dz">contact@easyprog.dz</a></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-pin"/></svg></div><div><small data-i18n="ct.addr">العنوان</small><b data-i18n="ct.addrV">الجزائر العاصمة، الجزائر</b></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-clock"/></svg></div><div><small data-i18n="ct.hours">ساعات العمل</small><b data-i18n="ct.hoursV">الأحد–الخميس · 9:00–17:00</b></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-headset"/></svg></div><div><small data-i18n="ct.support">الدعم</small><b data-i18n="ct.supportV">رد خلال يوم عمل</b></div></div>
       </div>
-      <form class="ctForm rv" style="--d:.1s" id="contactForm" novalidate>
+      <form class="ctForm rv" id="ctForm" style="--d:.1s">
         <div class="ctRow">
-          <div class="field"><label for="cName" data-i18n="ct.name">الاسم الكامل</label><input class="inp" id="cName" data-i18n-ph="ct.namePh" placeholder="اسمك الكريم"></div>
-          <div class="field"><label for="cEmail" data-i18n="ct.email">بريدك الإلكتروني</label><input class="inp" id="cEmail" type="email" dir="ltr" placeholder="you@example.com" style="text-align:start"></div>
+          <div class="field"><label for="ctName" data-i18n="ct.name">الاسم</label><input class="inp" id="ctName" required></div>
+          <div class="field"><label for="ctMail" data-i18n="ct.mail">البريد</label><input class="inp" id="ctMail" type="email" required></div>
         </div>
-        <div class="field"><label for="cMsg" data-i18n="ct.msg">رسالتك</label><textarea class="inp" id="cMsg" data-i18n-ph="ct.msgPh" placeholder="أخبرنا عن مشروعك أو استفسارك…"></textarea></div>
-        <button class="btn primary" type="submit" style="justify-content:center"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.send">إرسال الرسالة</span></button>
+        <div class="field"><label for="ctSubj" data-i18n="ct.subj">الموضوع</label><input class="inp" id="ctSubj" required></div>
+        <div class="field"><label for="ctMsg" data-i18n="ct.msg">الرسالة</label><textarea class="inp" id="ctMsg" required></textarea></div>
+        <button class="btn primary" type="submit"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.send">إرسال الرسالة</span></button>
       </form>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
     <div class="ftGrid">
       <div class="ftBrand">
-        <a class="brand" href="#home"><svg viewBox="0 0 560 430" style="width:52px;height:42px" aria-hidden="true"><use href="#sym-ep"/></svg><span class="wordmark"><b class="wmEasy">Easy</b><b class="wmProg">Prog</b></span></a>
-        <p data-i18n="ft.tag">برمجيات تُسهّل الحياة — من المستودع إلى المحفظة.</p>
+        <a class="brand" href="#home"><svg viewBox="0 0 560 430" aria-hidden="true"><use href="#sym-ep"/></svg><span class="wordmark"><b class="wmEasy">Easy</b><b class="wmProg">Prog</b></span></a>
+        <p data-i18n="ft.desc">برمجيات تُسهّل كل شيء — من مخزونك إلى محفظتك.</p>
         <div class="socialRow">
-          <button class="socialBtn" type="button" data-copy="org" data-i18n-title="ft.repo" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></button>
-          <a class="socialBtn" href="mailto:contact@easyprog.app" data-i18n-title="ct.emailL" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
-          <a class="socialBtn" href="#releases" data-i18n-title="nav.releases" aria-label="Releases"><svg class="ic"><use href="#i-download"/></svg></a>
+          <a class="socialBtn" href="#" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+          <a class="socialBtn" href="mailto:contact@easyprog.dz" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
         </div>
-      </div>
-      <div class="ftCol">
-        <h5 data-i18n="ft.nav">روابط</h5>
-        <ul class="ftLinks">
-          <li><a href="#home"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.home">الرئيسية</span></a></li>
-          <li><a href="#features"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.features">المزايا</span></a></li>
-          <li><a href="#faq"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.faq">الأسئلة</span></a></li>
-          <li><a href="#contact"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.contact">تواصل</span></a></li>
-        </ul>
       </div>
       <div class="ftCol">
         <h5 data-i18n="ft.apps">التطبيقات</h5>
@@ -1290,343 +1239,1097 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
           <li><a href="#easystock"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="stock.name">إيزي ستوك</span></a></li>
           <li><a href="#easywallet"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet.name">إيزي والِت</span></a></li>
           <li><a href="#releases"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="nav.releases">الإصدارات</span></a></li>
-          <li><button type="button" data-copy="org"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="ft.repo">نسخ رابط المستودعات</span></button></li>
+        </ul>
+      </div>
+      <div class="ftCol">
+        <h5 data-i18n="ft.company">الشركة</h5>
+        <ul class="ftLinks">
+          <li><a href="#features"><svg class="ic"><use href="#i-star"/></svg><span data-i18n="nav.features">المزايا</span></a></li>
+          <li><a href="#faq"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="nav.faq">الأسئلة</span></a></li>
+          <li><a href="#contact"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="nav.contact">تواصل</span></a></li>
         </ul>
       </div>
     </div>
     <div class="ftBottom">
-      <small data-i18n="ft.rights">© 2026 إيزي بروغ — جميع الحقوق محفوظة.</small>
-      <span class="hostChip"><svg class="ic"><use href="#i-github"/></svg><span data-i18n="ft.hosted">مستضاف عبر</span><bdi class="num">GitHub Pages</bdi></span>
+      <small>© <span class="num" id="year">2026</span> Easy Prog — <span data-i18n="ft.rights">جميع الحقوق محفوظة</span></small>
+      <span class="hostChip"><svg class="ic"><use href="#i-cloud"/></svg><span data-i18n="ft.hosted">استضافة</span><span class="num">99.9%</span></span>
     </div>
   </div>
 </footer>
 
-<button id="backTop" type="button" data-i18n-title="ft.top" aria-label="العودة للأعلى"><svg class="ic"><use href="#i-arrowUp"/></svg></button>
-<div class="toastWrap" id="toasts" aria-live="polite"></div>
+<button id="backTop" aria-label="أعلى"><svg class="ic"><use href="#i-arrowUp"/></svg></button>
+<div class="toastWrap" id="toastWrap" aria-live="polite"></div>
+
 <div id="overlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <button id="mClose" type="button" data-i18n-title="iv.close" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button>
-    <div id="modalBody"></div>
+    <button id="mClose" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div id="mContent"></div>
   </div>
 </div>
 
 <script>
-"use strict";
-/* ================= HELPERS ================= */
-const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-
-/* ================= I18N ================= */
-const D={
-ar:{
-"skip":"تخطَّ إلى المحتوى","nav.home":"الرئيسية","nav.apps":"التطبيقات","nav.features":"المزايا","nav.releases":"الإصدارات","nav.faq":"الأسئلة","nav.contact":"تواصل","nav.cta":"جرّب الآن","nav.menu":"القائمة","nav.lang":"اختيار اللغة","sound.title":"كتم / تشغيل الصوت","doc.title":"إيزي بروغ — برمجيات تُسهّل كل شيء",
-"hero.badge":"إصدارات 2026 متاحة الآن","hero.kicker":"شركة إيزي بروغ للبرمجيات","hero.t1":"صلابة المعدن.","hero.t2":"سهولة الاستخدام.","hero.sub":"إيزي بروغ شركة برمجيات تطوّر تطبيقين متكاملين: «إيزي ستوك» لإدارة المخزون والفوترة، و«إيزي والِت» لإدارة أموالك الشخصية. جرّبهما مباشرة هنا — بثلاث لغات، وبدون تسجيل.","hero.cta1":"جرّب التطبيقات الآن","hero.cta2":"تواصل معنا","hero.scroll":"مرّر للاكتشاف","hero.s1l":"تحميل شهرياً","hero.s2l":"متوسط التقييم","hero.s3l":"لغات مدعومة","hero.s4l":"جاهزية الخدمة",
-"chip.barcode":"مسح الباركود","chip.tva":"فواتير TVA","chip.reports":"تقارير فورية",
-"apps.kicker":"تطبيقاتنا","apps.t1":"تطبيقان يغطّيان","apps.t2":"عملك ويومك","apps.sub":"من رفّ المستودع إلى جيبك — منظومة واحدة بتصميم واحد. جرّب التجربتين الحيّتين أدناه.",
-"stock.name":"إيزي ستوك","stock.tag":"المخزون + الفوترة","stock.desc":"مسح الباركود، تتبّع الكميات، تنبيهات النفاد، وفواتير احترافية بضريبة القيمة المضافة — كل ذلك في واجهة واحدة سريعة، تعمل حتى دون اتصال.","stock.f1":"مسح الباركود","stock.f2":"فواتير TVA","stock.f3":"تنبيهات النفاد","stock.f4":"مستودعات متعددة","stock.f5":"تقارير فورية","stock.f6":"عمل دون اتصال",
-"wallet.name":"إيزي والِت","wallet.tag":"محفظة شخصية","wallet.desc":"سجّل دخلك ومصاريفك، صنّف عملياتك، وشاهد أين تذهب أموالك عبر رسوم بيانية فورية — مع بطاقة أنيقة ورصيد لحظي وخصوصية تامة.","wallet.f1":"ميزانيات ذكية","wallet.f2":"تصنيف تلقائي","wallet.f3":"رسوم فورية","wallet.f4":"بطاقات متعددة","wallet.f5":"أهداف ادخار","wallet.f6":"خصوصية تامة",
-"demo.live":"تجربة حيّة — جرّب بنفسك","demo.stockHint":"أضف منتجات، عدّل الكميات، وأصدر فاتورة حقيقية تُخصم من المخزون.","demo.walletHint":"أضف عملية دخل أو مصروف وشاهد الرصيد والرسم البياني يتحدّثان فوراً.",
-"st.tabInv":"المخزون","st.tabBill":"الفاتورة","st.search":"ابحث عن منتج أو رمز…","st.filterT":"تصفية حسب التصنيف","st.allCats":"كل التصنيفات","st.cat.el":"إلكترونيات","st.cat.ac":"ملحقات","st.cat.st":"تخزين","st.cat.ne":"شبكات","st.new":"منتج جديد","st.f.name":"اسم المنتج","st.f.namePh":"مثال: لوحة مفاتيح","st.f.cat":"التصنيف","st.f.qty":"الكمية","st.f.price":"السعر","st.f.add":"إضافة","st.f.cancel":"إلغاء","st.th.name":"المنتج","st.th.sku":"الرمز","st.th.qty":"الكمية","st.th.price":"السعر","st.th.val":"القيمة","st.th.status":"الحالة","st.th.act":"إجراءات","st.ok":"متوفر","st.low":"منخفض","st.out":"نفد","st.empty":"لا نتائج مطابقة","st.emptyHint":"جرّب بحثاً أو تصنيفاً مختلفاً.","st.statItems":"الأصناف","st.statValue":"قيمة المخزون","st.statAlerts":"تنبيهات","st.toInv":"أضف إلى الفاتورة","st.del":"حذف المنتج","st.dec":"إنقاص الكمية","st.inc":"زيادة الكمية",
-"iv.client":"اسم العميل","iv.clientPh":"عميل نقدي","iv.clientDefault":"عميل نقدي","iv.tva":"ضريبة القيمة المضافة","iv.product":"المنتج","iv.qty":"الكمية","iv.addLine":"إضافة بند","iv.th.product":"البند","iv.th.total":"المجموع","iv.sub":"المجموع دون ضريبة","iv.tvaAmt":"الضريبة","iv.total":"الإجمالي المستحق","iv.issue":"إصدار الفاتورة","iv.empty":"الفاتورة فارغة","iv.emptyHint":"أضف بنوداً من النموذج أو من جدول المخزون.","iv.number":"رقم الفاتورة","iv.date":"التاريخ","iv.statusIssued":"فاتورة صادرة","iv.print":"طباعة","iv.download":"تنزيل","iv.close":"إغلاق","iv.thanks":"شكراً لتعاملكم معنا — إيزي بروغ","iv.modalTitle":"معاينة الفاتورة","iv.rm":"حذف البند",
-"wl.balance":"الرصيد الحالي","wl.income":"الدخل","wl.expense":"المصاريف","wl.addTitle":"عملية جديدة","wl.exp":"مصروف","wl.inc":"دخل","wl.amount":"المبلغ","wl.category":"التصنيف","wl.note":"ملاحظة (اختياري)","wl.notePh":"مثال: تسوق أسبوعي","wl.add":"إضافة العملية","wl.listTitle":"آخر العمليات","wl.all":"الكل","wl.chartTitle":"توزيع المصاريف","wl.chartEmpty":"لا مصاريف بعد","wl.holder":"حامل البطاقة","wl.currency":"عملة العرض","wl.cur.mad":"درهم مغربي","wl.cur.eur":"يورو","wl.cur.usd":"دولار أمريكي","wl.del":"حذف العملية","wl.noTx":"لا عمليات مطابقة","wl.cat.food":"طعام","wl.cat.shop":"تسوق","wl.cat.trans":"نقل","wl.cat.bills":"فواتير","wl.cat.fun":"ترفيه","wl.cat.other":"أخرى","wl.cat.salary":"راتب","wl.cat.free":"عمل حر",
-"feat.kicker":"لماذا إيزي بروغ","feat.t1":"معايير واحدة","feat.t2":"لكل تطبيقاتنا","feat.sub":"هوية تقنية موحّدة: سرعة، أمان، وموثوقية في كل سطر برمجي.","feat.1t":"أداء صاروخي","feat.1d":"واجهات مبنية للسرعة: استجابة أقل من 100 مللي ثانية حتى مع آلاف السجلات.","feat.2t":"أمان بمعايير البنوك","feat.2d":"تشفير كامل للبيانات محلياً، وقفل بالتوقيع الحيوي على الأجهزة المحمولة.","feat.3t":"يعمل دون اتصال","feat.3d":"كل العمليات تُحفظ محلياً أولاً، ثم تُزامن تلقائياً عند عودة الشبكة.","feat.4t":"مزامنة سحابية","feat.4d":"نسخ احتياطي مشفّر ومزامنة لحظية بين الحاسوب والهاتف دون فقدان أي سجل.","feat.5t":"ثلاث لغات أصيلة","feat.5d":"عربية، فرنسية، وإنجليزية — بتبديل فوري ودعم كامل للاتجاهين.","feat.6t":"دعم بشري سريع","feat.6d":"فريق حقيقي يرد خلال ساعات، وتحديثات مجانية مدى الحياة للإصدارات الرئيسية.",
-"rel.kicker":"التحميل","rel.t1":"أحدث","rel.t2":"الإصدارات","rel.sub":"إصدارات موقّعة وجاهزة للتنزيل، مع سجل تغييرات موثّق لكل إصدار.","rel.mb":"م.ب","rel.try":"تجربة مباشرة","rel.notes":"سجل التغييرات","rel.notesTitle":"سجل التغييرات الكامل","rel.dlNotes":"تنزيل الملاحظات","rel.copyRepo":"نسخ رابط المستودع","rel.s1":"محرك باركود جديد أسرع بثلاث مرات مع دعم الكاميرا.","rel.s2":"قوالب فواتير قابلة للتخصيص مع TVA متعددة النسب.","rel.s3":"تصدير PDF و Excel بنقرة واحدة.","rel.s4":"تنبيهات نفاد المخزون عبر الإشعارات والبريد.","rel.s5":"إصلاح احتساب الخصومات على الفواتير الجزئية.","rel.s6":"تحسين استهلاك الذاكرة على أجهزة أندرويد القديمة.","rel.w1":"ميزانيات شهرية لكل تصنيف مع تنبيهات تجاوز.","rel.w2":"عمليات متكررة مجدولة (راتب، اشتراكات، فواتير).","rel.w3":"ودجت الشاشة الرئيسية يعرض الرصيد اليومي.","rel.w4":"ثيم «كروم داكن» جديد مستوحى من هوية إيزي بروغ.","rel.w5":"إصلاح مزامنة العمليات عند تبديل المناطق الزمنية.","rel.w6":"تحسين دقة الرسوم البيانية على الشاشات الصغيرة.",
-"faq.kicker":"الأسئلة الشائعة","faq.t1":"كل ما تريد","faq.t2":"معرفته","faq.q1":"هل التطبيقات مجانية؟","faq.a1":"توفر إيزي بروغ نسخة مجانية كاملة الوظائف للاستخدام الفردي، مع ترخيص مدفوع للميزات المتقدمة للشركات مثل تعدد المستودعات والمستخدمين.","faq.q2":"هل تعمل بدون إنترنت؟","faq.a2":"نعم. صُمم التطبيقان للعمل دون اتصال أولاً؛ تُحفظ كل العمليات محلياً وتُزامن تلقائياً عند توفر الشبكة.","faq.q3":"ما اللغات المدعومة؟","faq.a3":"العربية والفرنسية والإنجليزية، مع تبديل فوري داخل التطبيق ودعم كامل للكتابة من اليمين إلى اليسار.","faq.q4":"هل بياناتي آمنة؟","faq.a4":"تُشفّر بياناتك على الجهاز وفي السحابة، ولا تُشارك مع أي طرف ثالث. يمكنك تصديرها أو حذفها نهائياً في أي وقت.","faq.q5":"أين أجد الإصدارات والملفات؟","faq.a5":"تُنشر جميع الإصدارات الموقعة وسجلات التغييرات على مستودعاتنا في GitHub، وهذه الصفحة نفسها تستضاف عبر GitHub Pages.",
-"ct.kicker":"تواصل معنا","ct.t1":"لنبني شيئاً","ct.t2":"سهلاً معاً","ct.sub":"راسلنا للشراكات، الدعم، أو طلب عرض تجريبي مخصص لفريقك.","ct.emailL":"البريد الإلكتروني","ct.locL":"المقر","ct.timeL":"مدة الرد","ct.locV":"الدار البيضاء · المغرب","ct.timeV":"نرد خلال 24 ساعة عمل","ct.name":"الاسم الكامل","ct.namePh":"اسمك الكريم","ct.email":"بريدك الإلكتروني","ct.msg":"رسالتك","ct.msgPh":"أخبرنا عن مشروعك أو استفسارك…","ct.send":"إرسال الرسالة",
-"ft.tag":"برمجيات تُسهّل الحياة — من المستودع إلى المحفظة.","ft.rights":"© 2026 إيزي بروغ — جميع الحقوق محفوظة.","ft.hosted":"مستضاف عبر","ft.nav":"روابط","ft.apps":"التطبيقات","ft.repo":"نسخ رابط المستودعات","ft.top":"العودة للأعلى",
-"toast.pAdd":"تمت إضافة المنتج","toast.pDel":"حُذف المنتج","toast.undo":"تراجع","toast.restored":"تمت الاستعادة","toast.qtyLow":"الكمية المتاحة غير كافية","toast.lineAdded":"أُضيف بند إلى الفاتورة","toast.invEmpty":"أضف بنداً واحداً على الأقل","toast.invIssued":"تم إصدار الفاتورة وخصم الكميات","toast.invUndone":"تم التراجع وخصم الكميات أُعيدت","toast.txDel":"حُذفت العملية","toast.neg":"تنبيه: الرصيد أصبح سالباً","toast.copied":"تم نسخ الرابط","toast.notesDl":"تم تنزيل ملاحظات الإصدار","toast.invDl":"تم تنزيل الفاتورة","toast.formBad":"يرجى ملء الحقول المطلوبة بشكل صحيح","toast.mail":"تم فتح بريدك لإرسال الرسالة","toast.sOn":"الصوت مفعّل","toast.sOff":"الصوت مكتوم","toast.amountBad":"أدخل مبلغاً أكبر من صفر",
-"aria.donut":"رسم بياني دائري لتوزيع المصاريف حسب التصنيف","aria.logo":"شعار إيزي بروغ",
-"mq.1":"المخزون","mq.2":"الفوترة","mq.3":"الباركود","mq.4":"المحفظة","mq.5":"التقارير","mq.6":"المزامنة","mq.7":"تعدد اللغات","mq.8":"دون اتصال"
-},
-fr:{
-"skip":"Aller au contenu","nav.home":"Accueil","nav.apps":"Applications","nav.features":"Atouts","nav.releases":"Versions","nav.faq":"FAQ","nav.contact":"Contact","nav.cta":"Essayer","nav.menu":"Menu","nav.lang":"Choix de la langue","sound.title":"Couper / activer le son","doc.title":"Easy Prog — Des logiciels qui simplifient tout",
-"hero.badge":"Éditions 2026 disponibles","hero.kicker":"Easy Prog · Éditeur de logiciels","hero.t1":"La force du métal.","hero.t2":"La simplicité en plus.","hero.sub":"Easy Prog développe deux applications complémentaires : EasyStock pour le stock et la facturation, et EasyWallet pour vos finances personnelles. Essayez-les ici même — en trois langues, sans inscription.","hero.cta1":"Essayer les applications","hero.cta2":"Nous contacter","hero.scroll":"Faites défiler","hero.s1l":"Téléchargements/mois","hero.s2l":"Note moyenne","hero.s3l":"Langues prises en charge","hero.s4l":"Disponibilité",
-"chip.barcode":"Scan code-barres","chip.tva":"Factures TVA","chip.reports":"Rapports live",
-"apps.kicker":"Nos applications","apps.t1":"Deux apps pour","apps.t2":"votre travail et votre quotidien","apps.sub":"Du rayon de l'entrepôt à votre poche — un seul écosystème, un seul design. Testez les démos live ci-dessous.",
-"stock.name":"EasyStock","stock.tag":"Stock + Facturation","stock.desc":"Scan de code-barres, suivi des quantités, alertes de rupture et factures professionnelles avec TVA — le tout dans une interface rapide qui fonctionne même hors ligne.","stock.f1":"Scan code-barres","stock.f2":"Factures TVA","stock.f3":"Alertes de rupture","stock.f4":"Multi-dépôts","stock.f5":"Rapports instantanés","stock.f6":"Mode hors ligne",
-"wallet.name":"EasyWallet","wallet.tag":"Portefeuille personnel","wallet.desc":"Enregistrez revenus et dépenses, catégorisez vos opérations et voyez où va votre argent grâce à des graphiques instantanés — avec une carte élégante et un solde en temps réel.","wallet.f1":"Budgets intelligents","wallet.f2":"Catégorisation auto","wallet.f3":"Graphiques instantanés","wallet.f4":"Multi-cartes","wallet.f5":"Objectifs d'épargne","wallet.f6":"Confidentialité totale",
-"demo.live":"Démo live — à vous de jouer","demo.stockHint":"Ajoutez des produits, ajustez les quantités et émettez une vraie facture déduite du stock.","demo.walletHint":"Ajoutez un revenu ou une dépense : le solde et le graphique se mettent à jour instantanément.",
-"st.tabInv":"Stock","st.tabBill":"Facture","st.search":"Rechercher un produit ou un code…","st.filterT":"Filtrer par catégorie","st.allCats":"Toutes les catégories","st.cat.el":"Électronique","st.cat.ac":"Accessoires","st.cat.st":"Stockage","st.cat.ne":"Réseau","st.new":"Nouveau produit","st.f.name":"Nom du produit","st.f.namePh":"Ex. : clavier","st.f.cat":"Catégorie","st.f.qty":"Quantité","st.f.price":"Prix","st.f.add":"Ajouter","st.f.cancel":"Annuler","st.th.name":"Produit","st.th.sku":"Code","st.th.qty":"Qté","st.th.price":"Prix","st.th.val":"Valeur","st.th.status":"Statut","st.th.act":"Actions","st.ok":"En stock","st.low":"Bas","st.out":"Rupture","st.empty":"Aucun résultat","st.emptyHint":"Essayez une autre recherche ou catégorie.","st.statItems":"Références","st.statValue":"Valeur du stock","st.statAlerts":"Alertes","st.toInv":"Ajouter à la facture","st.del":"Supprimer le produit","st.dec":"Diminuer la quantité","st.inc":"Augmenter la quantité",
-"iv.client":"Nom du client","iv.clientPh":"Client comptant","iv.clientDefault":"Client comptant","iv.tva":"TVA","iv.product":"Produit","iv.qty":"Qté","iv.addLine":"Ajouter une ligne","iv.th.product":"Ligne","iv.th.total":"Total","iv.sub":"Total HT","iv.tvaAmt":"TVA","iv.total":"Total TTC","iv.issue":"Émettre la facture","iv.empty":"Facture vide","iv.emptyHint":"Ajoutez des lignes depuis le formulaire ou le tableau du stock.","iv.number":"N° de facture","iv.date":"Date","iv.statusIssued":"Facture émise","iv.print":"Imprimer","iv.download":"Télécharger","iv.close":"Fermer","iv.thanks":"Merci de votre confiance — Easy Prog","iv.modalTitle":"Aperçu de la facture","iv.rm":"Retirer la ligne",
-"wl.balance":"Solde actuel","wl.income":"Revenus","wl.expense":"Dépenses","wl.addTitle":"Nouvelle opération","wl.exp":"Dépense","wl.inc":"Revenu","wl.amount":"Montant","wl.category":"Catégorie","wl.note":"Note (optionnel)","wl.notePh":"Ex. : courses hebdo","wl.add":"Ajouter l'opération","wl.listTitle":"Dernières opérations","wl.all":"Tout","wl.chartTitle":"Répartition des dépenses","wl.chartEmpty":"Aucune dépense","wl.holder":"Titulaire","wl.currency":"Devise d'affichage","wl.cur.mad":"Dirham marocain","wl.cur.eur":"Euro","wl.cur.usd":"Dollar US","wl.del":"Supprimer l'opération","wl.noTx":"Aucune opération","wl.cat.food":"Alimentation","wl.cat.shop":"Shopping","wl.cat.trans":"Transport","wl.cat.bills":"Factures","wl.cat.fun":"Loisirs","wl.cat.other":"Autre","wl.cat.salary":"Salaire","wl.cat.free":"Freelance",
-"feat.kicker":"Pourquoi Easy Prog","feat.t1":"Un seul standard","feat.t2":"pour toutes nos apps","feat.sub":"Une identité technique unifiée : vitesse, sécurité et fiabilité dans chaque ligne de code.","feat.1t":"Performance fulgurante","feat.1d":"Des interfaces conçues pour la vitesse : réponse en moins de 100 ms, même avec des milliers d'enregistrements.","feat.2t":"Sécurité bancaire","feat.2d":"Chiffrement complet des données en local et verrouillage biométrique sur mobile.","feat.3t":"Fonctionne hors ligne","feat.3d":"Chaque opération est d'abord enregistrée localement, puis synchronisée dès le retour du réseau.","feat.4t":"Synchronisation cloud","feat.4d":"Sauvegarde chiffrée et synchronisation instantanée entre ordinateur et téléphone, sans perte.","feat.5t":"Trois langues natives","feat.5d":"Arabe, français et anglais — bascule instantanée et prise en charge complète des deux sens d'écriture.","feat.6t":"Support humain rapide","feat.6d":"Une vraie équipe qui répond en quelques heures, et des mises à jour gratuites à vie sur les versions majeures.",
-"rel.kicker":"Téléchargement","rel.t1":"Dernières","rel.t2":"versions","rel.sub":"Des versions signées, prêtes à télécharger, avec un journal des modifications documenté.","rel.mb":"Mo","rel.try":"Démo live","rel.notes":"Journal des modifications","rel.notesTitle":"Journal complet des modifications","rel.dlNotes":"Télécharger les notes","rel.copyRepo":"Copier le lien du dépôt","rel.s1":"Nouveau moteur de code-barres 3× plus rapide, avec prise en charge de la caméra.","rel.s2":"Modèles de factures personnalisables avec TVA multi-taux.","rel.s3":"Export PDF et Excel en un clic.","rel.s4":"Alertes de rupture par notifications et e-mail.","rel.s5":"Correction du calcul des remises sur les factures partielles.","rel.s6":"Réduction de la consommation mémoire sur les anciens appareils Android.","rel.w1":"Budgets mensuels par catégorie avec alertes de dépassement.","rel.w2":"Opérations récurrentes planifiées (salaire, abonnements, factures).","rel.w3":"Widget d'écran d'accueil affichant le solde du jour.","rel.w4":"Nouveau thème « Chrome sombre » inspiré de l'identité Easy Prog.","rel.w5":"Correction de la synchronisation lors des changements de fuseau horaire.","rel.w6":"Graphiques plus précis sur les petits écrans.",
-"faq.kicker":"Questions fréquentes","faq.t1":"Tout ce que vous","faq.t2":"voulez savoir","faq.q1":"Les applications sont-elles gratuites ?","faq.a1":"Easy Prog propose une version gratuite et complète pour un usage personnel, avec une licence payante pour les fonctions entreprise avancées comme le multi-dépôts et le multi-utilisateurs.","faq.q2":"Fonctionnent-elles sans Internet ?","faq.a2":"Oui. Les deux apps sont conçues « offline first » : chaque opération est enregistrée localement puis synchronisée automatiquement dès que le réseau revient.","faq.q3":"Quelles langues sont prises en charge ?","faq.a3":"Arabe, français et anglais, avec bascule instantanée dans l'application et prise en charge complète de l'écriture de droite à gauche.","faq.q4":"Mes données sont-elles en sécurité ?","faq.a4":"Vos données sont chiffrées sur l'appareil et dans le cloud, et ne sont jamais partagées avec des tiers. Vous pouvez les exporter ou les supprimer définitivement à tout moment.","faq.q5":"Où trouver les versions et les fichiers ?","faq.a5":"Toutes les versions signées et les journaux des modifications sont publiés sur nos dépôts GitHub, et cette page est elle-même hébergée via GitHub Pages.",
-"ct.kicker":"Contact","ct.t1":"Construisons quelque chose","ct.t2":"de simple, ensemble","ct.sub":"Écrivez-nous pour un partenariat, du support ou une démo dédiée à votre équipe.","ct.emailL":"E-mail","ct.locL":"Siège","ct.timeL":"Délai de réponse","ct.locV":"Casablanca · Maroc","ct.timeV":"Réponse sous 24 h ouvrées","ct.name":"Nom complet","ct.namePh":"Votre nom","ct.email":"Votre e-mail","ct.msg":"Votre message","ct.msgPh":"Parlez-nous de votre projet ou de votre question…","ct.send":"Envoyer le message",
-"ft.tag":"Des logiciels qui simplifient la vie — de l'entrepôt au portefeuille.","ft.rights":"© 2026 Easy Prog — Tous droits réservés.","ft.hosted":"Hébergé sur","ft.nav":"Liens","ft.apps":"Applications","ft.repo":"Copier le lien des dépôts","ft.top":"Retour en haut",
-"toast.pAdd":"Produit ajouté","toast.pDel":"Produit supprimé","toast.undo":"Annuler","toast.restored":"Restauration effectuée","toast.qtyLow":"Quantité disponible insuffisante","toast.lineAdded":"Ligne ajoutée à la facture","toast.invEmpty":"Ajoutez au moins une ligne","toast.invIssued":"Facture émise et quantités déduites","toast.invUndone":"Annulation effectuée, quantités restaurées","toast.txDel":"Opération supprimée","toast.neg":"Attention : le solde est devenu négatif","toast.copied":"Lien copié","toast.notesDl":"Notes de version téléchargées","toast.invDl":"Facture téléchargée","toast.formBad":"Veuillez remplir correctement les champs requis","toast.mail":"Votre messagerie s'est ouverte pour envoyer le message","toast.sOn":"Son activé","toast.sOff":"Son coupé","toast.amountBad":"Saisissez un montant supérieur à zéro",
-"aria.donut":"Graphique circulaire de répartition des dépenses par catégorie","aria.logo":"Logo Easy Prog",
-"mq.1":"Stock","mq.2":"Facturation","mq.3":"Code-barres","mq.4":"Portefeuille","mq.5":"Rapports","mq.6":"Synchronisation","mq.7":"Multilingue","mq.8":"Hors ligne"
-},
-en:{
-"skip":"Skip to content","nav.home":"Home","nav.apps":"Apps","nav.features":"Features","nav.releases":"Releases","nav.faq":"FAQ","nav.contact":"Contact","nav.cta":"Try now","nav.menu":"Menu","nav.lang":"Language","sound.title":"Mute / unmute sound","doc.title":"Easy Prog — Software made easy",
-"hero.badge":"2026 editions available","hero.kicker":"Easy Prog · Software company","hero.t1":"Built like metal.","hero.t2":"Feels effortless.","hero.sub":"Easy Prog crafts two complementary apps: EasyStock for inventory & invoicing, and EasyWallet for your personal finances. Try them right here — in three languages, no sign-up.","hero.cta1":"Try the apps now","hero.cta2":"Contact us","hero.scroll":"Scroll to explore","hero.s1l":"Monthly downloads","hero.s2l":"Average rating","hero.s3l":"Languages supported","hero.s4l":"Uptime",
-"chip.barcode":"Barcode scan","chip.tva":"VAT invoices","chip.reports":"Live reports",
-"apps.kicker":"Our apps","apps.t1":"Two apps covering","apps.t2":"your work and your day","apps.sub":"From the warehouse shelf to your pocket — one ecosystem, one design language. Try the live demos below.",
-"stock.name":"EasyStock","stock.tag":"Stock + Invoicing","stock.desc":"Barcode scanning, quantity tracking, low-stock alerts and professional VAT invoices — all in one fast interface that even works offline.","stock.f1":"Barcode scanning","stock.f2":"VAT invoices","stock.f3":"Low-stock alerts","stock.f4":"Multi-warehouse","stock.f5":"Instant reports","stock.f6":"Works offline",
-"wallet.name":"EasyWallet","wallet.tag":"Personal wallet","wallet.desc":"Log income and expenses, categorize transactions and see where your money goes with instant charts — plus an elegant card and a real-time balance.","wallet.f1":"Smart budgets","wallet.f2":"Auto categories","wallet.f3":"Live charts","wallet.f4":"Multiple cards","wallet.f5":"Saving goals","wallet.f6":"Total privacy",
-"demo.live":"Live demo — try it yourself","demo.stockHint":"Add products, adjust quantities, and issue a real invoice deducted from stock.","demo.walletHint":"Add income or an expense — balance and chart update instantly.",
-"st.tabInv":"Inventory","st.tabBill":"Invoice","st.search":"Search product or code…","st.filterT":"Filter by category","st.allCats":"All categories","st.cat.el":"Electronics","st.cat.ac":"Accessories","st.cat.st":"Storage","st.cat.ne":"Networking","st.new":"New product","st.f.name":"Product name","st.f.namePh":"e.g. Keyboard","st.f.cat":"Category","st.f.qty":"Qty","st.f.price":"Price","st.f.add":"Add","st.f.cancel":"Cancel","st.th.name":"Product","st.th.sku":"SKU","st.th.qty":"Qty","st.th.price":"Price","st.th.val":"Value","st.th.status":"Status","st.th.act":"Actions","st.ok":"In stock","st.low":"Low","st.out":"Out","st.empty":"No matching results","st.emptyHint":"Try a different search or category.","st.statItems":"Items","st.statValue":"Stock value","st.statAlerts":"Alerts","st.toInv":"Add to invoice","st.del":"Delete product","st.dec":"Decrease quantity","st.inc":"Increase quantity",
-"iv.client":"Client name","iv.clientPh":"Walk-in customer","iv.clientDefault":"Walk-in customer","iv.tva":"VAT","iv.product":"Product","iv.qty":"Qty","iv.addLine":"Add line","iv.th.product":"Line","iv.th.total":"Total","iv.sub":"Subtotal","iv.tvaAmt":"VAT","iv.total":"Grand total","iv.issue":"Issue invoice","iv.empty":"Invoice is empty","iv.emptyHint":"Add lines from the form or the inventory table.","iv.number":"Invoice no.","iv.date":"Date","iv.statusIssued":"Invoice issued","iv.print":"Print","iv.download":"Download","iv.close":"Close","iv.thanks":"Thank you for your business — Easy Prog","iv.modalTitle":"Invoice preview","iv.rm":"Remove line",
-"wl.balance":"Current balance","wl.income":"Income","wl.expense":"Expenses","wl.addTitle":"New transaction","wl.exp":"Expense","wl.inc":"Income","wl.amount":"Amount","wl.category":"Category","wl.note":"Note (optional)","wl.notePh":"e.g. Weekly groceries","wl.add":"Add transaction","wl.listTitle":"Recent transactions","wl.all":"All","wl.chartTitle":"Spending breakdown","wl.chartEmpty":"No expenses yet","wl.holder":"Card holder","wl.currency":"Display currency","wl.cur.mad":"Moroccan dirham","wl.cur.eur":"Euro","wl.cur.usd":"US dollar","wl.del":"Delete transaction","wl.noTx":"No transactions","wl.cat.food":"Food","wl.cat.shop":"Shopping","wl.cat.trans":"Transport","wl.cat.bills":"Bills","wl.cat.fun":"Leisure","wl.cat.other":"Other","wl.cat.salary":"Salary","wl.cat.free":"Freelance",
-"feat.kicker":"Why Easy Prog","feat.t1":"One standard","feat.t2":"across every app","feat.sub":"A unified engineering identity: speed, security and reliability in every line of code.","feat.1t":"Blazing performance","feat.1d":"Interfaces built for speed: sub-100ms response even with thousands of records.","feat.2t":"Bank-grade security","feat.2d":"Full local data encryption plus biometric lock on mobile devices.","feat.3t":"Works offline","feat.3d":"Every operation is saved locally first, then synced automatically when the network returns.","feat.4t":"Cloud sync","feat.4d":"Encrypted backup and instant sync between desktop and phone — nothing ever lost.","feat.5t":"Three native languages","feat.5d":"Arabic, French and English — instant switching with full bidirectional support.","feat.6t":"Fast human support","feat.6d":"A real team replying within hours, and free lifetime updates on major versions.",
-"rel.kicker":"Download","rel.t1":"Latest","rel.t2":"releases","rel.sub":"Signed, ready-to-download builds with a documented changelog for every release.","rel.mb":"MB","rel.try":"Live demo","rel.notes":"Changelog","rel.notesTitle":"Full changelog","rel.dlNotes":"Download notes","rel.copyRepo":"Copy repository link","rel.s1":"New barcode engine, 3× faster, with camera support.","rel.s2":"Customizable invoice templates with multi-rate VAT.","rel.s3":"One-click PDF and Excel export.","rel.s4":"Low-stock alerts via notifications and email.","rel.s5":"Fixed discount calculation on partial invoices.","rel.s6":"Lower memory usage on older Android devices.","rel.w1":"Monthly per-category budgets with overspend alerts.","rel.w2":"Scheduled recurring transactions (salary, subscriptions, bills).","rel.w3":"Home-screen widget showing your daily balance.","rel.w4":"New Dark Chrome theme inspired by the Easy Prog identity.","rel.w5":"Fixed transaction sync across time-zone changes.","rel.w6":"Sharper charts on small screens.",
-"faq.kicker":"Frequently asked","faq.t1":"Everything you","faq.t2":"want to know","faq.q1":"Are the apps free?","faq.a1":"Easy Prog offers a fully functional free edition for personal use, with a paid license for advanced business features like multi-warehouse and multi-user.","faq.q2":"Do they work without internet?","faq.a2":"Yes. Both apps are offline-first: every operation is stored locally and synced automatically once the network is back.","faq.q3":"Which languages are supported?","faq.a3":"Arabic, French and English, with instant in-app switching and full right-to-left support.","faq.q4":"Is my data safe?","faq.a4":"Your data is encrypted on-device and in the cloud, and never shared with third parties. You can export or permanently delete it at any time.","faq.q5":"Where do I find releases and files?","faq.a5":"All signed builds and changelogs are published on our GitHub repositories, and this very page is hosted on GitHub Pages.",
-"ct.kicker":"Contact us","ct.t1":"Let's build something","ct.t2":"easy, together","ct.sub":"Write to us for partnerships, support, or a custom demo for your team.","ct.emailL":"Email","ct.locL":"Headquarters","ct.timeL":"Response time","ct.locV":"Casablanca · Morocco","ct.timeV":"Reply within 24 business hours","ct.name":"Full name","ct.namePh":"Your name","ct.email":"Your email","ct.msg":"Your message","ct.msgPh":"Tell us about your project or question…","ct.send":"Send message",
-"ft.tag":"Software that makes life easy — from warehouse to wallet.","ft.rights":"© 2026 Easy Prog — All rights reserved.","ft.hosted":"Hosted on","ft.nav":"Links","ft.apps":"Apps","ft.repo":"Copy repositories link","ft.top":"Back to top",
-"toast.pAdd":"Product added","toast.pDel":"Product deleted","toast.undo":"Undo","toast.restored":"Restored","toast.qtyLow":"Not enough available quantity","toast.lineAdded":"Line added to invoice","toast.invEmpty":"Add at least one line","toast.invIssued":"Invoice issued and quantities deducted","toast.invUndone":"Undone — quantities restored","toast.txDel":"Transaction deleted","toast.neg":"Warning: balance went negative","toast.copied":"Link copied","toast.notesDl":"Release notes downloaded","toast.invDl":"Invoice downloaded","toast.formBad":"Please fill the required fields correctly","toast.mail":"Your mail app opened to send the message","toast.sOn":"Sound on","toast.sOff":"Sound muted","toast.amountBad":"Enter an amount greater than zero",
-"aria.donut":"Donut chart of spending by category","aria.logo":"Easy Prog logo",
-"mq.1":"Inventory","mq.2":"Invoicing","mq.3":"Barcode","mq.4":"Wallet","mq.5":"Reports","mq.6":"Sync","mq.7":"Multilingual","mq.8":"Offline"
-}};
-const LOC={ar:"ar-MA",fr:"fr-FR",en:"en-US"};
-const t=k=>(D[state.lang]&&D[state.lang][k])??D.ar[k]??k;
-
-/* ================= STATE & SEEDS ================= */
-const prefs=store.get("ep-prefs")||{};
-const state={
-  lang:["ar","fr","en"].includes(prefs.lang)?prefs.lang:"ar",
-  sound:prefs.sound!==false,
-  products:[
-    {id:"p1",sku:"EP-101",cat:"el",qty:24,price:349,name:{ar:"لوحة مفاتيح ميكانيكية",fr:"Clavier mécanique",en:"Mechanical keyboard"}},
-    {id:"p2",sku:"EP-102",cat:"ac",qty:8,price:129,name:{ar:"فأرة لاسلكية",fr:"Souris sans fil",en:"Wireless mouse"}},
-    {id:"p3",sku:"EP-103",cat:"el",qty:15,price:1290,name:{ar:"شاشة 24 بوصة",fr:"Écran 24 pouces",en:"24-inch monitor"}},
-    {id:"p4",sku:"EP-104",cat:"st",qty:42,price:690,name:{ar:"قرص SSD سعة 1TB",fr:"SSD 1 To",en:"1TB SSD drive"}},
-    {id:"p5",sku:"EP-105",cat:"ne",qty:6,price:249,name:{ar:"موزّع شبكة 8 منافذ",fr:"Switch 8 ports",en:"8-port switch"}},
-    {id:"p6",sku:"EP-106",cat:"ac",qty:0,price:179,name:{ar:"حامل حاسوب محمول",fr:"Support PC portable",en:"Laptop stand"}}
-  ],
-  minQty:10, skuSeq:107,
-  stockUI:{search:"",cat:"all",sortKey:"name",sortDir:1,tab:"inv"},
-  invoice:{lines:[],tva:20,num:1042},
-  lastInvoice:null,
-  wallet:{
-    base:3200,cur:["MAD","EUR","USD"].includes(prefs.cur)?prefs.cur:"MAD",filter:"all",type:"exp",
-    txs:[
-      {id:"t1",type:"inc",cat:"salary",amt:8500,note:{ar:"راتب شهر دجنبر",fr:"Salaire de décembre",en:"December salary"},ts:Date.now()-1*864e5},
-      {id:"t2",type:"exp",cat:"food",amt:320,note:{ar:"تسوق أسبوعي",fr:"Courses hebdo",en:"Weekly groceries"},ts:Date.now()-2*864e5},
-      {id:"t3",type:"exp",cat:"trans",amt:150,note:{ar:"وقود",fr:"Carburant",en:"Fuel"},ts:Date.now()-3*864e5},
-      {id:"t4",type:"exp",cat:"shop",amt:680,note:{ar:"حذاء رياضي",fr:"Baskets",en:"Sneakers"},ts:Date.now()-5*864e5},
-      {id:"t5",type:"exp",cat:"bills",amt:420,note:{ar:"فاتورة الكهرباء",fr:"Facture d'électricité",en:"Electricity bill"},ts:Date.now()-6*864e5},
-      {id:"t6",type:"inc",cat:"free",amt:1200,note:{ar:"مشروع تصميم",fr:"Mission design",en:"Design project"},ts:Date.now()-8*864e5},
-      {id:"t7",type:"exp",cat:"fun",amt:260,note:{ar:"اشتراك بث",fr:"Abonnement streaming",en:"Streaming subscription"},ts:Date.now()-9*864e5},
-      {id:"t8",type:"exp",cat:"food",amt:95,note:{ar:"مقهى مع الفريق",fr:"Café avec l'équipe",en:"Coffee with the team"},ts:Date.now()-12*864e5}
-    ]
+/* ================= i18n ================= */
+const I18N = {
+  ar: {
+    "skip":"تخطَّ إلى المحتوى",
+    "nav.home":"الرئيسية","nav.apps":"التطبيقات","nav.features":"المزايا","nav.releases":"الإصدارات","nav.faq":"الأسئلة","nav.contact":"تواصل","nav.cta":"جرّب الآن","nav.lang":"اللغة","nav.menu":"القائمة",
+    "sound.title":"الصوت",
+    "hero.badge":"إصدارات 2026 متاحة الآن","hero.kicker":"شركة إيزي بروغ للبرمجيات","hero.t1":"صلابة المعدن.","hero.t2":"سهولة الاستخدام.",
+    "hero.sub":"إيزي بروغ شركة برمجيات تطوّر تطبيقين متكاملين: «إيزي ستوك» لإدارة المخزون والفوترة، و«إيزي والِت» لإدارة أموالك الشخصية. جرّبهما مباشرة هنا — بثلاث لغات، وبدون تسجيل.",
+    "hero.cta1":"جرّب التطبيقات الآن","hero.cta2":"تواصل معنا","hero.scroll":"مرّر للاكتشاف",
+    "hero.s1l":"تحميل شهرياً","hero.s2l":"متوسط التقييم","hero.s3l":"لغات مدعومة","hero.s4l":"جاهزية الخدمة",
+    "chip.barcode":"مسح الباركود","chip.tva":"فواتير TVA","chip.reports":"تقارير فورية",
+    "aria.logo":"شعار إيزي بروغ",
+    "apps.kicker":"تطبيقاتنا","apps.t1":"تطبيقان يغطّيان","apps.t2":"عملك ويومك","apps.sub":"من رفّ المستودع إلى جيبك — منظومة واحدة بتصميم واحد. جرّب التجربتين الحيّتين أدناه.",
+    "demo.live":"تجربة حيّة — جرّب بنفسك","demo.stockHint":"أضف منتجات، عدّل الكميات، وأصدر فاتورة حقيقية تُخصم من المخزون.","demo.walletHint":"سجّل مصروفاً أو دخلاً وشاهد الرصيد والرسم البياني يتحدّثان فوراً.",
+    "stock.name":"إيزي ستوك","stock.tag":"المخزون + الفوترة","stock.desc":"مسح الباركود، تتبّع الكميات، تنبيهات النفاد، وفواتير احترافية بضريبة القيمة المضافة — كل ذلك في واجهة واحدة سريعة، تعمل حتى دون اتصال.",
+    "stock.f1":"مسح الباركود","stock.f2":"فواتير TVA","stock.f3":"تنبيهات النفاد","stock.f4":"مستودعات متعددة","stock.f5":"تقارير فورية","stock.f6":"عمل دون اتصال",
+    "st.tabInv":"المخزون","st.tabBill":"الفاتورة","st.statItems":"الأصناف","st.statValue":"قيمة المخزون","st.statAlerts":"تنبيهات",
+    "st.search":"ابحث عن منتج أو رمز…","st.filterT":"تصفية حسب التصنيف","st.new":"منتج جديد",
+    "st.f.name":"اسم المنتج","st.f.namePh":"مثال: لوحة مفاتيح","st.f.cat":"التصنيف","st.f.qty":"الكمية","st.f.price":"السعر","st.f.add":"إضافة","st.f.cancel":"إلغاء",
+    "st.th.name":"المنتج","st.th.sku":"الرمز","st.th.qty":"الكمية","st.th.price":"السعر","st.th.val":"القيمة","st.th.status":"الحالة","st.th.act":"إجراءات",
+    "st.status.ok":"متوفر","st.status.low":"منخفض","st.status.out":"نفد",
+    "st.allCats":"كل التصنيفات","st.emptyTitle":"لا توجد منتجات","st.emptySub":"جرّب تغيير البحث أو أضف منتجاً جديداً.","st.added":"تمت إضافة المنتج","st.deleted":"تم حذف المنتج","st.undo":"تراجع","st.qtyLow":"كمية منخفضة",
+    "st.f.client":"العميل","st.f.clientPh":"اسم العميل","st.f.invNo":"رقم الفاتورة","st.f.date":"التاريخ","st.f.product":"المنتج","st.f.qty2":"الكمية","st.f.addLine":"أضف سطراً",
+    "st.th.product":"المنتج","st.th.qty2":"الكمية","st.th.price2":"السعر","st.th.total":"الإجمالي","st.subtotal":"المجموع الفرعي","st.tva":"TVA (19%)","st.grand":"الإجمالي","st.issue":"إصدار الفاتورة",
+    "st.billEmpty":"أضف منتجات إلى الفاتورة.","st.issued":"تم إصدار الفاتورة","st.noStock":"الكمية المطلوبة غير متوفرة","st.noClient":"أدخل اسم العميل أولاً",
+    "wallet.name":"إيزي والِت","wallet.tag":"المحفظة الشخصية","wallet.desc":"سجّل مصروفاتك ودخلك، راقب رصيدك لحظة بلحظة، وشاهد توزيع نفقاتك على رسم بياني واضح — أداة محفظتك اليومية.",
+    "wallet.f1":"إدارة الأرصدة","wallet.f2":"توزيع النفقات","wallet.f3":"مزامنة فورية","wallet.f4":"تشفير كامل",
+    "wallet.holder":"حامل البطاقة","wallet.balance":"الرصيد","wallet.currency":"العملة","wallet.inc":"الدخل","wallet.exp":"المصروف","wallet.add":"إضافة معاملة","wallet.expense":"مصروف","wallet.income":"دخل","wallet.label":"الوصف","wallet.labelPh":"مثال: قهوة","wallet.amtPh":"0","wallet.save":"حفظ",
+    "wallet.txs":"المعاملات","wallet.all":"الكل","wallet.breakdown":"توزيع النفقات","wallet.spent":"مصروف","wallet.empty":"لا توجد معاملات بعد.","wallet.saved":"تم حفظ المعاملة","wallet.deleted":"تم حذف المعاملة","wallet.needLabel":"أدخل وصفاً ومبلغاً صحيحاً",
+    "cat.food":"طعام","cat.transport":"نقل","cat.shopping":"تسوّق","cat.bills":"فواتير","cat.other":"أخرى","cat.salary":"راتب","cat.gift":"هدية",
+    "feat.kicker":"لماذا إيزي بروغ","feat.t1":"مصنوعة لتُنجز","feat.t2":"لا لتُتعلم",
+    "feat.1t":"سرعة فائقة","feat.1d":"واجهات خفيفة تُفتح فوراً، وكل عملية في نقرة أو نقرتين.",
+    "feat.2t":"أمان أولاً","feat.2d":"تشفير للبيانات، ونسخ احتياطي تلقائي، وصلاحيات دقيقة.",
+    "feat.3t":"يعمل دون اتصال","feat.3d":"أنجز أعمالك بلا إنترنت، وستُزامَن البيانات عند العودة.",
+    "feat.4t":"ثلاث لغات","feat.4d":"العربية والفرنسية والإنجليزية — بتبديل فوري واتجاه صحيح.",
+    "feat.5t":"دعم قريب","feat.5d":"فريق يرد بسرعة، ويساعدك في الإعداد والتدريب.",
+    "feat.6t":"تحديثات مستمرة","feat.6d":"مزايا جديدة كل شهر، دون أي تكلفة إضافية.",
+    "rel.kicker":"الإصدارات","rel.t1":"أحدث ما أصدرناه","rel.t2":"جاهز للتحميل","rel.sub":"نسخ مستقرة ومُختبرة من تطبيقينا. حمّل، ثبّت، وابدأ في دقائق.",
+    "rel.s1":"مسح باركود أسرع بـ40% ومعايرة تلقائية.","rel.s2":"فواتير PDF بقالب جديد وطباعة مباشرة.","rel.s3":"تنبيهات نفاد أذكى مع اقتراح إعادة الطلب.",
+    "rel.w1":"رسم بياني تفاعلي للنفقات حسب التصنيف.","rel.w2":"عملات متعددة مع تحويل تلقائي.","rel.w3":"قفل بيومتري وتشفير كامل للبيانات.",
+    "rel.dl":"تحميل","rel.notes":"ملاحظات الإصدار","rel.title":"ملاحظات الإصدار","rel.close":"إغلاق",
+    "faq.kicker":"الأسئلة الشائعة","faq.t1":"كل ما تريد","faq.t2":"معرفته",
+    "faq.q1":"هل التجربة الحيّة مجانية؟","faq.a1":"نعم، كل التجارب على هذه الصفحة مجانية وتعمل مباشرة في المتصفح دون تسجيل أو تثبيت.",
+    "faq.q2":"هل بياناتي محفوظة؟","faq.a2":"التجربة الحيّة تحفظ بياناتك محلياً في متصفحك فقط، ولا تُرسَل إلى أي خادم.",
+    "faq.q3":"هل تعمل التطبيقات دون إنترنت؟","faq.a3":"نعم، إيزي ستوك مصمّم للعمل دون اتصال، وتُزامَن البيانات تلقائياً عند عودة الاتصال.",
+    "faq.q4":"ما أنظمة التشغيل المدعومة؟","faq.a4":"Windows وAndroid وiOS، مع نسخة ويب تعمل على أي متصفح حديث.",
+    "faq.q5":"كيف أحصل على دعم؟","faq.a5":"عبر نموذج التواصل أدناه أو البريد الإلكتروني، ونرد عادةً خلال يوم عمل واحد.",
+    "ct.kicker":"تواصل","ct.t1":"لنتحدث عن","ct.t2":"مشروعك","ct.email":"البريد","ct.addr":"العنوان","ct.addrV":"الجزائر العاصمة، الجزائر","ct.hours":"ساعات العمل","ct.hoursV":"الأحد–الخميس · 9:00–17:00","ct.support":"الدعم","ct.supportV":"رد خلال يوم عمل",
+    "ct.name":"الاسم","ct.mail":"البريد","ct.subj":"الموضوع","ct.msg":"الرسالة","ct.send":"إرسال الرسالة","ct.sent":"تم إرسال رسالتك — شكراً!",
+    "ft.desc":"برمجيات تُسهّل كل شيء — من مخزونك إلى محفظتك.","ft.apps":"التطبيقات","ft.company":"الشركة","ft.rights":"جميع الحقوق محفوظة","ft.hosted":"استضافة"
   },
-  newTxId:null,newProdId:null,modalCtx:null,modalOpener:null
+  fr: {
+    "skip":"Aller au contenu",
+    "nav.home":"Accueil","nav.apps":"Applications","nav.features":"Fonctions","nav.releases":"Versions","nav.faq":"FAQ","nav.contact":"Contact","nav.cta":"Essayer","nav.lang":"Langue","nav.menu":"Menu",
+    "sound.title":"Son",
+    "hero.badge":"Versions 2026 disponibles","hero.kicker":"Easy Prog — Éditeur de logiciels","hero.t1":"La solidité du métal.","hero.t2":"La simplicité d'usage.",
+    "hero.sub":"Easy Prog développe deux applications complètes : EasyStock pour la gestion de stock et la facturation, et EasyWallet pour vos finances personnelles. Essayez-les ici — en trois langues, sans inscription.",
+    "hero.cta1":"Essayer les applications","hero.cta2":"Nous contacter","hero.scroll":"Défiler pour découvrir",
+    "hero.s1l":"Téléch. / mois","hero.s2l":"Note moyenne","hero.s3l":"Langues","hero.s4l":"Disponibilité",
+    "chip.barcode":"Scan code-barres","chip.tva":"Factures TVA","chip.reports":"Rapports instantanés",
+    "aria.logo":"Logo Easy Prog",
+    "apps.kicker":"Nos applications","apps.t1":"Deux applications pour","apps.t2":"votre travail et votre quotidien","apps.sub":"De l'étagère de l'entrepôt à votre poche — un écosystème, un design. Testez les deux démos ci-dessous.",
+    "demo.live":"Démo live — essayez","demo.stockHint":"Ajoutez des produits, modifiez les quantités et émettez une vraie facture déduite du stock.","demo.walletHint":"Enregistrez une dépense ou un revenu et voyez le solde et le graphique se mettre à jour.",
+    "stock.name":"EasyStock","stock.tag":"Stock + Facturation","stock.desc":"Scan code-barres, suivi des quantités, alertes de rupture et factures pro avec TVA — dans une interface rapide qui fonctionne même hors ligne.",
+    "stock.f1":"Scan code-barres","stock.f2":"Factures TVA","stock.f3":"Alertes rupture","stock.f4":"Multi-entrepôts","stock.f5":"Rapports instantanés","stock.f6":"Hors ligne",
+    "st.tabInv":"Stock","st.tabBill":"Facture","st.statItems":"Articles","st.statValue":"Valeur stock","st.statAlerts":"Alertes",
+    "st.search":"Rechercher un produit ou code…","st.filterT":"Filtrer par catégorie","st.new":"Nouveau produit",
+    "st.f.name":"Nom du produit","st.f.namePh":"Ex: Clavier","st.f.cat":"Catégorie","st.f.qty":"Quantité","st.f.price":"Prix","st.f.add":"Ajouter","st.f.cancel":"Annuler",
+    "st.th.name":"Produit","st.th.sku":"Code","st.th.qty":"Qté","st.th.price":"Prix","st.th.val":"Valeur","st.th.status":"Statut","st.th.act":"Actions",
+    "st.status.ok":"En stock","st.status.low":"Faible","st.status.out":"Épuisé",
+    "st.allCats":"Toutes catégories","st.emptyTitle":"Aucun produit","st.emptySub":"Changez la recherche ou ajoutez un produit.","st.added":"Produit ajouté","st.deleted":"Produit supprimé","st.undo":"Annuler","st.qtyLow":"Quantité faible",
+    "st.f.client":"Client","st.f.clientPh":"Nom du client","st.f.invNo":"N° facture","st.f.date":"Date","st.f.product":"Produit","st.f.qty2":"Qté","st.f.addLine":"Ajouter ligne",
+    "st.th.product":"Produit","st.th.qty2":"Qté","st.th.price2":"Prix","st.th.total":"Total","st.subtotal":"Sous-total","st.tva":"TVA (19%)","st.grand":"Total","st.issue":"Émettre la facture",
+    "st.billEmpty":"Ajoutez des produits à la facture.","st.issued":"Facture émise","st.noStock":"Quantité demandée indisponible","st.noClient":"Saisissez le nom du client",
+    "wallet.name":"EasyWallet","wallet.tag":"Portefeuille personnel","wallet.desc":"Enregistrez dépenses et revenus, suivez votre solde en temps réel et visualisez la répartition de vos dépenses sur un graphique clair.",
+    "wallet.f1":"Gestion des soldes","wallet.f2":"Répartition dépenses","wallet.f3":"Sync instantanée","wallet.f4":"Chiffrement total",
+    "wallet.holder":"Titulaire","wallet.balance":"Solde","wallet.currency":"Devise","wallet.inc":"Revenus","wallet.exp":"Dépenses","wallet.add":"Ajouter une transaction","wallet.expense":"Dépense","wallet.income":"Revenu","wallet.label":"Description","wallet.labelPh":"Ex: Café","wallet.amtPh":"0","wallet.save":"Enregistrer",
+    "wallet.txs":"Transactions","wallet.all":"Tout","wallet.breakdown":"Répartition dépenses","wallet.spent":"Dépensé","wallet.empty":"Aucune transaction.","wallet.saved":"Transaction enregistrée","wallet.deleted":"Transaction supprimée","wallet.needLabel":"Saisissez une description et un montant valides",
+    "cat.food":"Alimentation","cat.transport":"Transport","cat.shopping":"Achats","cat.bills":"Factures","cat.other":"Autres","cat.salary":"Salaire","cat.gift":"Cadeau",
+    "feat.kicker":"Pourquoi Easy Prog","feat.t1":"Fait pour livrer","feat.t2":"pas pour apprendre",
+    "feat.1t":"Ultra rapide","feat.1d":"Interfaces légères, chaque action en un ou deux clics.",
+    "feat.2t":"Sécurité d'abord","feat.2d":"Chiffrement, sauvegardes auto et permissions fines.",
+    "feat.3t":"Fonctionne hors ligne","feat.3d":"Travaillez sans Internet, les données se synchronisent au retour.",
+    "feat.4t":"Trois langues","feat.4d":"Arabe, français, anglais — bascule instantanée et sens correct.",
+    "feat.5t":"Support proche","feat.5d":"Une équipe réactive pour l'installation et la formation.",
+    "feat.6t":"Mises à jour continues","feat.6d":"De nouvelles fonctions chaque mois, sans surcoût.",
+    "rel.kicker":"Versions","rel.t1":"Nos dernières versions","rel.t2":"prêtes à télécharger","rel.sub":"Des versions stables et testées. Téléchargez, installez, démarrez en minutes.",
+    "rel.s1":"Scan 40% plus rapide avec calibrage auto.","rel.s2":"Factures PDF nouveau template et impression directe.","rel.s3":"Alertes rupture plus intelligentes avec suggestion de réappro.",
+    "rel.w1":"Graphique interactif des dépenses par catégorie.","rel.w2":"Multi-devises avec conversion automatique.","rel.w3":"Verrouillage biométrique et chiffrement total.",
+    "rel.dl":"Télécharger","rel.notes":"Notes de version","rel.title":"Notes de version","rel.close":"Fermer",
+    "faq.kicker":"FAQ","faq.t1":"Tout ce que vous","faq.t2":"voulez savoir",
+    "faq.q1":"La démo est-elle gratuite ?","faq.a1":"Oui, toutes les démos sont gratuites et fonctionnent dans le navigateur, sans inscription.",
+    "faq.q2":"Mes données sont-elles conservées ?","faq.a2":"La démo stocke vos données localement dans votre navigateur uniquement.",
+    "faq.q3":"Les applications fonctionnent-elles hors ligne ?","faq.a3":"Oui, EasyStock est conçu pour le hors ligne, avec synchronisation au retour.",
+    "faq.q4":"Quels systèmes sont supportés ?","faq.a4":"Windows, Android et iOS, plus une version web sur tout navigateur moderne.",
+    "faq.q5":"Comment obtenir du support ?","faq.a5":"Via le formulaire ci-dessous ou par e-mail, réponse sous un jour ouvré.",
+    "ct.kicker":"Contact","ct.t1":"Parlons de","ct.t2":"votre projet","ct.email":"E-mail","ct.addr":"Adresse","ct.addrV":"Alger, Algérie","ct.hours":"Horaires","ct.hoursV":"Dim–Jeu · 9:00–17:00","ct.support":"Support","ct.supportV":"Réponse sous 1 jour",
+    "ct.name":"Nom","ct.mail":"E-mail","ct.subj":"Sujet","ct.msg":"Message","ct.send":"Envoyer","ct.sent":"Message envoyé — merci !",
+    "ft.desc":"Des logiciels qui simplifient tout — de votre stock à votre portefeuille.","ft.apps":"Applications","ft.company":"Entreprise","ft.rights":"Tous droits réservés","ft.hosted":"Hébergement"
+  },
+  en: {
+    "skip":"Skip to content",
+    "nav.home":"Home","nav.apps":"Apps","nav.features":"Features","nav.releases":"Releases","nav.faq":"FAQ","nav.contact":"Contact","nav.cta":"Try now","nav.lang":"Language","nav.menu":"Menu",
+    "sound.title":"Sound",
+    "hero.badge":"2026 releases available","hero.kicker":"Easy Prog — Software company","hero.t1":"The strength of metal.","hero.t2":"The ease of use.",
+    "hero.sub":"Easy Prog builds two complete apps: EasyStock for inventory and invoicing, and EasyWallet for your personal finances. Try them right here — in three languages, no signup.",
+    "hero.cta1":"Try the apps now","hero.cta2":"Contact us","hero.scroll":"Scroll to explore",
+    "hero.s1l":"Monthly downloads","hero.s2l":"Average rating","hero.s3l":"Languages","hero.s4l":"Uptime",
+    "chip.barcode":"Barcode scan","chip.tva":"VAT invoices","chip.reports":"Live reports",
+    "aria.logo":"Easy Prog logo",
+    "apps.kicker":"Our apps","apps.t1":"Two apps covering","apps.t2":"your work and your day","apps.sub":"From the warehouse shelf to your pocket — one ecosystem, one design. Try both live demos below.",
+    "demo.live":"Live demo — try it","demo.stockHint":"Add products, change quantities, and issue a real invoice deducted from stock.","demo.walletHint":"Log an expense or income and watch balance and chart update instantly.",
+    "stock.name":"EasyStock","stock.tag":"Stock + Invoicing","stock.desc":"Barcode scan, quantity tracking, low-stock alerts, and pro invoices with VAT — all in one fast interface that works even offline.",
+    "stock.f1":"Barcode scan","stock.f2":"VAT invoices","stock.f3":"Low-stock alerts","stock.f4":"Multi-warehouse","stock.f5":"Live reports","stock.f6":"Works offline",
+    "st.tabInv":"Inventory","st.tabBill":"Invoice","st.statItems":"Items","st.statValue":"Stock value","st.statAlerts":"Alerts",
+    "st.search":"Search product or code…","st.filterT":"Filter by category","st.new":"New product",
+    "st.f.name":"Product name","st.f.namePh":"e.g. Keyboard","st.f.cat":"Category","st.f.qty":"Quantity","st.f.price":"Price","st.f.add":"Add","st.f.cancel":"Cancel",
+    "st.th.name":"Product","st.th.sku":"SKU","st.th.qty":"Qty","st.th.price":"Price","st.th.val":"Value","st.th.status":"Status","st.th.act":"Actions",
+    "st.status.ok":"In stock","st.status.low":"Low","st.status.out":"Out",
+    "st.allCats":"All categories","st.emptyTitle":"No products","st.emptySub":"Try a different search or add a product.","st.added":"Product added","st.deleted":"Product deleted","st.undo":"Undo","st.qtyLow":"Low quantity",
+    "st.f.client":"Client","st.f.clientPh":"Client name","st.f.invNo":"Invoice no.","st.f.date":"Date","st.f.product":"Product","st.f.qty2":"Qty","st.f.addLine":"Add line",
+    "st.th.product":"Product","st.th.qty2":"Qty","st.th.price2":"Price","st.th.total":"Total","st.subtotal":"Subtotal","st.tva":"VAT (19%)","st.grand":"Total","st.issue":"Issue invoice",
+    "st.billEmpty":"Add products to the invoice.","st.issued":"Invoice issued","st.noStock":"Requested quantity not available","st.noClient":"Enter the client name first",
+    "wallet.name":"EasyWallet","wallet.tag":"Personal wallet","wallet.desc":"Log expenses and income, track your balance in real time, and see your spending breakdown on a clear chart — your daily wallet tool.",
+    "wallet.f1":"Balance management","wallet.f2":"Spending breakdown","wallet.f3":"Instant sync","wallet.f4":"Full encryption",
+    "wallet.holder":"Card holder","wallet.balance":"Balance","wallet.currency":"Currency","wallet.inc":"Income","wallet.exp":"Expense","wallet.add":"Add transaction","wallet.expense":"Expense","wallet.income":"Income","wallet.label":"Description","wallet.labelPh":"e.g. Coffee","wallet.amtPh":"0","wallet.save":"Save",
+    "wallet.txs":"Transactions","wallet.all":"All","wallet.breakdown":"Spending breakdown","wallet.spent":"Spent","wallet.empty":"No transactions yet.","wallet.saved":"Transaction saved","wallet.deleted":"Transaction deleted","wallet.needLabel":"Enter a valid description and amount",
+    "cat.food":"Food","cat.transport":"Transport","cat.shopping":"Shopping","cat.bills":"Bills","cat.other":"Other","cat.salary":"Salary","cat.gift":"Gift",
+    "feat.kicker":"Why Easy Prog","feat.t1":"Built to deliver","feat.t2":"not to be learned",
+    "feat.1t":"Blazing fast","feat.1d":"Light interfaces, every action in one or two clicks.",
+    "feat.2t":"Security first","feat.2d":"Encryption, auto backups and fine permissions.",
+    "feat.3t":"Works offline","feat.3d":"Work without internet; data syncs when you're back.",
+    "feat.4t":"Three languages","feat.4d":"Arabic, French, English — instant toggle and correct direction.",
+    "feat.5t":"Close support","feat.5d":"A responsive team for setup and training.",
+    "feat.6t":"Continuous updates","feat.6d":"New features monthly, at no extra cost.",
+    "rel.kicker":"Releases","rel.t1":"Our latest builds","rel.t2":"ready to download","rel.sub":"Stable, tested builds of our apps. Download, install, and start in minutes.",
+    "rel.s1":"40% faster barcode scanning with auto-calibration.","rel.s2":"PDF invoices with a new template and direct print.","rel.s3":"Smarter low-stock alerts with reorder suggestions.",
+    "rel.w1":"Interactive spending chart by category.","rel.w2":"Multi-currency with auto conversion.","rel.w3":"Biometric lock and full data encryption.",
+    "rel.dl":"Download","rel.notes":"Release notes","rel.title":"Release notes","rel.close":"Close",
+    "faq.kicker":"FAQ","faq.t1":"Everything you","faq.t2":"want to know",
+    "faq.q1":"Is the live demo free?","faq.a1":"Yes, all demos are free and run right in the browser, no signup or install.",
+    "faq.q2":"Is my data saved?","faq.a2":"The live demo stores your data locally in your browser only.",
+    "faq.q3":"Do the apps work offline?","faq.a3":"Yes, EasyStock is built for offline use, syncing automatically when back online.",
+    "faq.q4":"Which platforms are supported?","faq.a4":"Windows, Android and iOS, plus a web version on any modern browser.",
+    "faq.q5":"How do I get support?","faq.a5":"Via the contact form below or email; we usually reply within one business day.",
+    "ct.kicker":"Contact","ct.t1":"Let's talk about","ct.t2":"your project","ct.email":"Email","ct.addr":"Address","ct.addrV":"Algiers, Algeria","ct.hours":"Hours","ct.hoursV":"Sun–Thu · 9:00–17:00","ct.support":"Support","ct.supportV":"Reply within 1 business day",
+    "ct.name":"Name","ct.mail":"Email","ct.subj":"Subject","ct.msg":"Message","ct.send":"Send message","ct.sent":"Message sent — thank you!",
+    "ft.desc":"Software that makes everything easy — from your stock to your wallet.","ft.apps":"Apps","ft.company":"Company","ft.rights":"All rights reserved","ft.hosted":"Hosting"
+  }
 };
-const CATS={
-  food:{c:"#ffb020",ic:"i-basket"},shop:{c:"#ff4d8d",ic:"i-bag"},trans:{c:"#2fd4ff",ic:"i-car"},
-  bills:{c:"#8b7bff",ic:"i-file"},fun:{c:"#3ddc84",ic:"i-play"},other:{c:"#9fb0c8",ic:"i-tag"},
-  salary:{c:"#3ddc84",ic:"i-coin"},free:{c:"#2fd4ff",ic:"i-spark"}
+
+const LOCALE = {ar:"ar-DZ", fr:"fr-FR", en:"en-US"};
+let curLang = localStorage.getItem('ep-lang') || 'ar';
+
+function t(key){
+  return (I18N[curLang] && I18N[curLang][key]) || I18N.ar[key] || key;
+}
+
+function applyLang(lang){
+  if(!I18N[lang]) lang = 'ar';
+  curLang = lang;
+  localStorage.setItem('ep-lang', lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+    el.placeholder = t(el.dataset.i18nPh);
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el=>{
+    el.title = t(el.dataset.i18nTitle);
+  });
+  document.querySelectorAll('.langBtn').forEach(b=>{
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  });
+  document.querySelectorAll('[data-n]').forEach(el=>renderCount(el));
+  rebuildMarquee();
+  renderStock();
+  renderBill();
+  renderWallet();
+  refreshFaqChevrons();
+}
+
+function refreshFaqChevrons(){ /* chevron rotation handled by CSS on .open */ }
+
+function fmtNum(n, opts){
+  try{ return new Intl.NumberFormat(LOCALE[curLang], opts).format(n); }
+  catch(e){ return String(n); }
+}
+function fmtMoney(n){ return fmtNum(n, {minimumFractionDigits:0, maximumFractionDigits:2}); }
+
+/* ================= TOAST ================= */
+const toastWrap = document.getElementById('toastWrap');
+function toast(msg, type='info', opts={}){
+  if(!toastWrap) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  const icMap = {ok:'i-check', info:'i-info', warn:'i-alert', danger:'i-x'};
+  el.innerHTML = `
+    <div class="tIc"><svg class="ic"><use href="#${icMap[type]||'i-info'}"/></svg></div>
+    <div class="tMsg">${msg}</div>
+    ${opts.undo ? '<button class="tUndo">'+t('st.undo')+'</button>' : ''}
+    <button class="tX" aria-label="close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="tBar" style="animation-duration:${opts.dur||3600}ms"></div>`;
+  toastWrap.appendChild(el);
+  const close = ()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 300); };
+  el.querySelector('.tX').addEventListener('click', close);
+  const bar = el.querySelector('.tBar');
+  bar.addEventListener('animationend', close);
+  if(opts.undo){
+    el.querySelector('.tUndo').addEventListener('click', ()=>{ opts.undo(); close(); });
+  }
+}
+
+/* ================= COUNT UP ================= */
+function renderCount(el){
+  const target = parseFloat(el.dataset.n);
+  const kind = el.dataset.kind;
+  const dur = 1400;
+  const start = performance.now();
+  const from = 0;
+  function frame(now){
+    const p = Math.min(1, (now - start)/dur);
+    const eased = 1 - Math.pow(1-p, 3);
+    const v = from + (target - from) * eased;
+    let out;
+    if(kind === 'compact'){
+      out = v >= 1000 ? (v/1000).toFixed(1).replace(/\.0$/,'') + 'k' : Math.round(v).toString();
+    } else if(kind === 'dec'){
+      out = v.toFixed(1);
+    } else if(kind === 'pct'){
+      out = v.toFixed(1) + '%';
+    } else {
+      out = Math.round(v).toString();
+    }
+    el.textContent = curLang==='ar' ? out : out;
+    if(p < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= MARQUEE ================= */
+function rebuildMarquee(){
+  const track = document.getElementById('mqTrack');
+  if(!track) return;
+  const items = curLang==='ar'
+    ? ['مسح الباركود','فواتير TVA','مستودعات متعددة','تقارير فورية','عمل دون اتصال','محفظة شخصية','ثلاث لغات','تحديثات مستمرة']
+    : curLang==='fr'
+    ? ['Scan code-barres','Factures TVA','Multi-entrepôts','Rapports instantanés','Hors ligne','Portefeuille','Trois langues','Mises à jour']
+    : ['Barcode scan','VAT invoices','Multi-warehouse','Live reports','Offline','Personal wallet','Three languages','Continuous updates'];
+  const icons = ['i-barcode','i-file','i-box','i-pie','i-wifiOff','i-wallet','i-globe','i-sync'];
+  const group = document.createElement('div');
+  group.className = 'mqGroup';
+  items.forEach((txt,i)=>{
+    const it = document.createElement('div');
+    it.className = 'mqItem';
+    it.innerHTML = `<svg class="ic"><use href="#${icons[i]}"/></svg><span>${txt}</span>`;
+    group.appendChild(it);
+  });
+  track.innerHTML = '';
+  track.appendChild(group);
+  track.appendChild(group.cloneNode(true));
+}
+
+/* ================= STOCK ================= */
+const CATS = {
+  ar: {food:'طعام', transport:'نقل', shopping:'تسوّق', bills:'فواتير', other:'أخرى'},
+  fr: {food:'Alimentation', transport:'Transport', shopping:'Achats', bills:'Factures', other:'Autres'},
+  en: {food:'Food', transport:'Transport', shopping:'Shopping', bills:'Bills', other:'Other'}
 };
-const EXP_CATS=["food","shop","trans","bills","fun","other"], INC_CATS=["salary","free","other"];
-const RATES={MAD:1,EUR:0.092,USD:0.10}, SYM={MAD:"د.م.",EUR:"€",USD:"$"};
-const REPO={org:"https://github.com/easyprog",stock:"https://github.com/easyprog/easystock/releases",wallet:"https://github.com/easyprog/easywallet/releases"};
-const REL={stock:{ver:"3.2.1",date:"2026-11-28",size:"24.6",keys:["rel.s1","rel.s2","rel.s3","rel.s4","rel.s5","rel.s6"],sym:"sym-stock",nameKey:"stock.name",latin:"EASYSTOCK",target:"easystock"},
-           wallet:{ver:"2.7.0",date:"2026-11-12",size:"18.3",keys:["rel.w1","rel.w2","rel.w3","rel.w4","rel.w5","rel.w6"],sym:"sym-wallet",nameKey:"wallet.name",latin:"EASYWALLET",target:"easywallet"}};
 
-/* ================= FORMATTERS ================= */
-const fmtInt=v=>new Intl.NumberFormat(LOC[state.lang],{maximumFractionDigits:0}).format(v);
-const fmtMoney=v=>{const c=state.wallet.cur;return new Intl.NumberFormat(LOC[state.lang],{style:"currency",currency:c,maximumFractionDigits:c==="MAD"?0:2,minimumFractionDigits:0}).format(v*RATES[c]);};
-const fmtMAD=v=>new Intl.NumberFormat(LOC[state.lang],{style:"currency",currency:"MAD",maximumFractionDigits:0}).format(v);
-const fmtDate=ts=>new Intl.DateTimeFormat(LOC[state.lang],{day:"numeric",month:"short"}).format(ts);
-const fmtDateFull=ts=>new Intl.DateTimeFormat(LOC[state.lang],{day:"numeric",month:"long",year:"numeric"}).format(ts);
-const noteTxt=n=>typeof n==="string"?n:(n&&n[state.lang])||"";
-const pName=p=>p.name[state.lang]||p.name.ar;
+let stock = [
+  {id:1, name:'لوحة مفاتيح', cat:'shopping', qty:42, price:4500, sku:'KB-001'},
+  {id:2, name:'ماوس لاسلكي', cat:'shopping', qty:8, price:2200, sku:'MS-002'},
+  {id:3, name:'شاحن USB-C', cat:'other', qty:0, price:1500, sku:'CH-003'},
+  {id:4, name:'دفتر ملاحظات', cat:'other', qty:120, price:350, sku:'NB-004'},
+  {id:5, name:'قهوة 250غ', cat:'food', qty:15, price:800, sku:'CF-005'},
+  {id:6, name:'ورق A4', cat:'bills', qty:3, price:600, sku:'PP-006'}
+];
 
-/* ================= SOUND ================= */
-let AC=null,master=null;
-function ensureAudio(){if(!state.sound)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.07;master.connect(AC.destination);}catch(e){return null}}if(AC.state==="suspended")AC.resume();return AC;}
-function tone(f,d,type,t0,vol){const ctx=ensureAudio();if(!ctx)return;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.value=f;const now=ctx.currentTime+(t0||0);g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(vol||1,now+.012);g.gain.exponentialRampToValueAtTime(.001,now+d);o.connect(g);g.connect(master);o.start(now);o.stop(now+d+.05);}catch(e){}}
-function play(k){if(!state.sound)return;
-  if(k==="click")tone(720,.07,"triangle",0,.5);
-  else if(k==="pop"){tone(520,.09,"sine",0,.8);tone(880,.12,"sine",.05,.6);}
-  else if(k==="ok"){tone(660,.12,"sine",0,.8);tone(990,.18,"sine",.09,.7);}
-  else if(k==="warn")tone(220,.2,"sawtooth",0,.35);
-  else if(k==="chord"){tone(523,.3,"sine",0,.7);tone(659,.3,"sine",.06,.6);tone(784,.4,"sine",.12,.6);}
-}
-document.addEventListener("pointerdown",()=>{if(state.sound)ensureAudio();},{once:true});
+let stFilter = 'all';
+let stSort = {key:'name', dir:'asc'};
+let stSearch = '';
+let editingQty = null;
 
-/* ================= TOASTS ================= */
-function toast(type,msg,undo){
-  const wrap=$("#toasts");
-  while(wrap.children.length>=3)wrap.firstChild.remove();
-  const el=document.createElement("div");
-  el.className="toast "+type;el.setAttribute("role","status");
-  const ic=type==="ok"?"i-check":type==="info"?"i-info":"i-alert";
-  const life=undo?6000:4200;
-  el.innerHTML=`<span class="tIc"><svg class="ic"><use href="#${ic}"/></svg></span><span class="tMsg">${esc(msg)}</span>${undo?`<button class="tUndo" type="button">${esc(t("toast.undo"))}</button>`:""}<button class="tX" type="button" aria-label="×"><svg class="ic"><use href="#i-x"/></svg></button><i class="tBar" style="animation-duration:${life}ms"></i>`;
-  const kill=()=>{if(!el.isConnected)return;el.classList.add("out");setTimeout(()=>el.remove(),300);};
-  const timer=setTimeout(kill,life);
-  el.querySelector(".tX").addEventListener("click",()=>{clearTimeout(timer);kill();});
-  if(undo)el.querySelector(".tUndo").addEventListener("click",()=>{clearTimeout(timer);undo();kill();});
-  wrap.appendChild(el);
+function catName(k){ return (CATS[curLang]||CATS.ar)[k] || k; }
+
+function stockStatus(p){
+  if(p.qty <= 0) return 'out';
+  if(p.qty <= 5) return 'low';
+  return 'ok';
 }
 
-/* ================= SELECT BUILDERS ================= */
-function fillSelect(sel,items,keep){
-  const prev=keep?sel.value:null;
-  sel.innerHTML=items.map(([v,label])=>`<option value="${esc(v)}">${esc(label)}</option>`).join("");
-  if(prev&&items.some(i=>i[0]===prev))sel.value=prev;
-}
-function buildSelects(){
-  fillSelect($("#stCat"),[["all",t("st.allCats")],["el",t("st.cat.el")],["ac",t("st.cat.ac")],["st",t("st.cat.st")],["ne",t("st.cat.ne")]],true);
-  fillSelect($("#nfCat"),[["el",t("st.cat.el")],["ac",t("st.cat.ac")],["st",t("st.cat.st")],["ne",t("st.cat.ne")]],true);
-  fillSelect($("#ivProduct"),state.products.map(p=>[p.id,`${pName(p)} · ${p.sku}`]),true);
-  const cats=state.wallet.type==="exp"?EXP_CATS:INC_CATS;
-  fillSelect($("#wCat"),cats.map(c=>[c,t("wl.cat."+c)]),true);
-  $("#wCurSym").textContent=SYM[state.wallet.cur];
+function fillCatSelects(){
+  const stCat = document.getElementById('stCat');
+  const nfCat = document.getElementById('nfCat');
+  const opts = Object.keys(CATS[curLang]).map(k=>`<option value="${k}">${catName(k)}</option>`).join('');
+  if(stCat) stCat.innerHTML = `<option value="all">${t('st.allCats')}</option>` + opts;
+  if(nfCat) nfCat.innerHTML = opts;
+  if(stCat) stCat.value = stFilter;
 }
 
-/* ================= STOCK RENDER ================= */
-function statusOf(p){return p.qty===0?"out":p.qty<=state.minQty?"low":"ok";}
-function renderStockStats(){
-  $("#stItems").textContent=fmtInt(state.products.length);
-  $("#stValue").textContent=fmtMAD(state.products.reduce((s,p)=>s+p.qty*p.price,0));
-  $("#stAlerts").textContent=fmtInt(state.products.filter(p=>statusOf(p)!=="ok").length);
+function getVisibleStock(){
+  let arr = stock.slice();
+  if(stSearch){
+    const q = stSearch.toLowerCase();
+    arr = arr.filter(p=> p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+  }
+  if(stFilter !== 'all') arr = arr.filter(p=> p.cat === stFilter);
+  const dir = stSort.dir === 'asc' ? 1 : -1;
+  arr.sort((a,b)=>{
+    let va, vb;
+    if(stSort.key === 'name'){ va = a.name; vb = b.name; }
+    else if(stSort.key === 'qty'){ va = a.qty; vb = b.qty; }
+    else if(stSort.key === 'val'){ va = a.qty*a.price; vb = b.qty*b.price; }
+    if(typeof va === 'string') return va.localeCompare(vb, LOCALE[curLang]) * dir;
+    return (va - vb) * dir;
+  });
+  return arr;
 }
-function renderStockTable(){
-  const{search,cat,sortKey,sortDir}=state.stockUI;
-  let rows=state.products.filter(p=>(cat==="all"||p.cat===cat)&&(pName(p).toLowerCase().includes(search.toLowerCase())||p.sku.toLowerCase().includes(search.toLowerCase())));
-  rows.sort((a,b)=>{let r=0;if(sortKey==="name")r=pName(a).localeCompare(pName(b),LOC[state.lang]);else if(sortKey==="qty")r=a.qty-b.qty;else r=a.qty*a.price-b.qty*b.price;return r*sortDir;});
-  $$(".thBtn").forEach(b=>b.closest("th").setAttribute("aria-sort",b.dataset.sort===sortKey?(sortDir===1?"ascending":"descending"):"none"));
-  const body=$("#stBody");
-  if(!rows.length){body.innerHTML=`<tr><td colspan="7"><div class="empty"><svg class="ic"><use href="#i-search"/></svg><b>${esc(t("st.empty"))}</b><small>${esc(t("st.emptyHint"))}</small></div></td></tr>`;return;}
-  body.innerHTML=rows.map(p=>{const st=statusOf(p);return `<tr data-id="${p.id}" class="${p.id===state.newProdId?"newRow":""}">
-    <td><div class="pName">${esc(pName(p))}</div><div class="pCat">${esc(t("st.cat."+p.cat))}</div></td>
-    <td class="hideSm"><span class="sku num">${p.sku}</span></td>
-    <td><span class="stepper"><button class="stBtn" type="button" data-act="dec" title="${esc(t("st.dec"))}" aria-label="${esc(t("st.dec"))}"><svg class="ic"><use href="#i-minus"/></svg></button><span class="stVal">${fmtInt(p.qty)}</span><button class="stBtn" type="button" data-act="inc" title="${esc(t("st.inc"))}" aria-label="${esc(t("st.inc"))}"><svg class="ic"><use href="#i-plus"/></svg></button></span></td>
-    <td><bdi class="num">${fmtMAD(p.price)}</bdi></td>
-    <td><bdi class="num" style="font-weight:800">${fmtMAD(p.qty*p.price)}</bdi></td>
-    <td><span class="statusChip ${st}">${esc(t("st."+st))}</span></td>
-    <td><span class="rowBtns"><button class="rowBtn" type="button" data-act="toInv" ${p.qty===0?"disabled":""} title="${esc(t("st.toInv"))}" aria-label="${esc(t("st.toInv"))}"><svg class="ic"><use href="#i-filePlus"/></svg></button><button class="rowBtn danger" type="button" data-act="del" title="${esc(t("st.del"))}" aria-label="${esc(t("st.del"))}"><svg class="ic"><use href="#i-trash"/></svg></button></span></td>
-  </tr>`;}).join("");
-  state.newProdId=null;
-}
-function renderStock(){renderStockStats();renderStockTable();}
 
-/* ================= INVOICE ================= */
-const lineQty=pid=>{const l=state.invoice.lines.find(l=>l.pid===pid);return l?l.qty:0;};
-const invTotals=()=>{const sub=state.invoice.lines.reduce((s,l)=>{const p=state.products.find(p=>p.id===l.pid);return s+(p?p.price*l.qty:0);},0);const tv=sub*state.invoice.tva/100;return{sub,tv,total:sub+tv};};
-function renderInvoice(){
-  const lines=state.invoice.lines;
-  $("#lineCount").textContent=fmtInt(lines.length);
-  $("#ivEmpty").style.display=lines.length?"none":"block";
-  $("#ivBody").innerHTML=lines.map(l=>{const p=state.products.find(p=>p.id===l.pid);if(!p)return"";return `<tr data-id="${p.id}">
-    <td><div class="pName">${esc(pName(p))}</div><span class="sku num">${p.sku}</span></td>
-    <td><span class="stepper"><button class="stBtn" type="button" data-act="ldec" aria-label="${esc(t("st.dec"))}"><svg class="ic"><use href="#i-minus"/></svg></button><span class="stVal">${fmtInt(l.qty)}</span><button class="stBtn" type="button" data-act="linc" aria-label="${esc(t("st.inc"))}"><svg class="ic"><use href="#i-plus"/></svg></button></span></td>
-    <td><bdi class="num">${fmtMAD(p.price)}</bdi></td>
-    <td><bdi class="num" style="font-weight:800">${fmtMAD(p.price*l.qty)}</bdi></td>
-    <td><button class="rowBtn danger" type="button" data-act="lrm" title="${esc(t("iv.rm"))}" aria-label="${esc(t("iv.rm"))}"><svg class="ic"><use href="#i-x"/></svg></button></td>
-  </tr>`;}).join("");
-  const{sub,tv,total}=invTotals();
-  $("#ivSub").textContent=fmtMAD(sub);$("#ivTvaAmt").textContent=fmtMAD(tv);$("#ivTotal").textContent=fmtMAD(total);
-  $("#ivRate").textContent=`(${state.invoice.tva}%)`;
-  fillSelect($("#ivProduct"),state.products.map(p=>[p.id,`${pName(p)} · ${p.sku}`]),true);
+function renderStock(){
+  fillCatSelects();
+  const body = document.getElementById('stBody');
+  if(!body) return;
+  const arr = getVisibleStock();
+  const items = stock.length;
+  const value = stock.reduce((s,p)=> s + p.qty*p.price, 0);
+  const alerts = stock.filter(p=> stockStatus(p) !== 'ok').length;
+  const sItems = document.getElementById('stItems');
+  const sVal = document.getElementById('stValue');
+  const sAl = document.getElementById('stAlerts');
+  if(sItems) sItems.textContent = fmtNum(items);
+  if(sVal) sVal.textContent = fmtMoney(value);
+  if(sAl) sAl.textContent = fmtNum(alerts);
+
+  const prodSel = document.getElementById('blProd');
+  if(prodSel){
+    prodSel.innerHTML = stock.filter(p=>p.qty>0).map(p=>`<option value="${p.id}">${p.name} (${p.qty})</option>`).join('') || `<option value="">—</option>`;
+  }
+
+  if(arr.length === 0){
+    body.innerHTML = `<tr><td colspan="7"><div class="empty"><svg class="ic"><use href="#i-box"/></svg><b>${t('st.emptyTitle')}</b><small>${t('st.emptySub')}</small></div></td></tr>`;
+    return;
+  }
+  body.innerHTML = arr.map(p=>{
+    const st = stockStatus(p);
+    const stLabel = t('st.status.'+st);
+    return `<tr data-id="${p.id}">
+      <td><div class="pName">${p.name}</div><div class="pCat">${catName(p.cat)}</div></td>
+      <td class="hideSm"><span class="sku">${p.sku}</span></td>
+      <td>
+        <div class="stepper">
+          <button class="stBtn" data-act="dec" data-id="${p.id}" aria-label="-"><svg class="ic"><use href="#i-minus"/></svg></button>
+          <span class="stVal num">${p.qty}</span>
+          <button class="stBtn" data-act="inc" data-id="${p.id}" aria-label="+"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </td>
+      <td class="num">${fmtMoney(p.price)}</td>
+      <td class="num">${fmtMoney(p.qty*p.price)}</td>
+      <td><span class="statusChip ${st}">${stLabel}</span></td>
+      <td>
+        <div class="rowBtns">
+          <button class="rowBtn" data-act="addbill" data-id="${p.id}" title="${t('st.tabBill')}"><svg class="ic"><use href="#i-filePlus"/></svg></button>
+          <button class="rowBtn danger" data-act="del" data-id="${p.id}" title="delete"><svg class="ic"><use href="#i-trash"/></svg></button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+  updateSortIndicators();
 }
-function addLine(pid,qty){
-  const p=state.products.find(p=>p.id===pid);if(!p)return false;
-  const avail=p.qty-lineQty(pid);
-  if(avail<=0||qty<=0){toast("warn",t("toast.qtyLow"));play("warn");return false;}
-  qty=Math.min(qty,avail);
-  const l=state.invoice.lines.find(l=>l.pid===pid);
-  if(l)l.qty+=qty;else state.invoice.lines.push({pid,qty});
-  renderInvoice();play("pop");return true;
+
+function updateSortIndicators(){
+  document.querySelectorAll('[data-sort]').forEach(btn=>{
+    const th = btn.closest('th');
+    if(!th) return;
+    if(btn.dataset.sort === stSort.key) th.setAttribute('aria-sort', stSort.dir === 'asc' ? 'ascending' : 'descending');
+    else th.setAttribute('aria-sort', 'none');
+  });
 }
-function switchTab(tab){
-  state.stockUI.tab=tab;
-  $$(".tab").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
-  $("#tabInv").hidden=tab!=="inv";$("#tabBill").hidden=tab!=="bill";
+
+function changeQty(id, delta){
+  const p = stock.find(x=>x.id === id);
+  if(!p) return;
+  const old = p.qty;
+  p.qty = Math.max(0, p.qty + delta);
+  if(p.qty !== old){
+    renderStock();
+    if(p.qty <= 0 && old > 0) toast(t('st.status.out') + ' · ' + p.name, 'warn');
+    else if(p.qty <= 5 && p.qty > 0 && old > 5) toast(t('st.qtyLow') + ' · ' + p.name, 'warn');
+  }
 }
-function issueInvoice(){
-  if(!state.invoice.lines.length){toast("warn",t("toast.invEmpty"));play("warn");return;}
-  const{sub,tv,total}=invTotals();
-  const client=$("#ivClient").value.trim()||t("iv.clientDefault");
-  const deltas=state.invoice.lines.map(l=>({pid:l.pid,qty:l.qty}));
-  const lines=state.invoice.lines.map(l=>{const p=state.products.find(p=>p.id===l.pid);return{name:pName(p),sku:p.sku,qty:l.qty,price:p.price};});
-  deltas.forEach(d=>{const p=state.products.find(p=>p.id===d.pid);if(p)p.qty=Math.max(0,p.qty-d.qty);});
-  state.lastInvoice={num:`EP-2026-${String(state.invoice.num).padStart(4,"0")}`,date:Date.now(),client,lines,tva:state.invoice.tva,sub,tv,total};
-  state.invoice.num++;state.invoice.lines=[];
-  renderStock();renderInvoice();
-  openModal({type:"invoice"});
-  play("chord");
-  toast("ok",t("toast.invIssued"),()=>{deltas.forEach(d=>{const p=state.products.find(p=>p.id===d.pid);if(p)p.qty+=d.qty;});renderStock();renderInvoice();toast("info",t("toast.invUndone"));play("ok");});
+
+function deleteProduct(id){
+  const idx = stock.findIndex(x=>x.id === id);
+  if(idx < 0) return;
+  const removed = stock[idx];
+  stock.splice(idx,1);
+  renderStock();
+  toast(t('st.deleted') + ' · ' + removed.name, 'danger', {
+    undo: ()=>{ stock.splice(idx, 0, removed); renderStock(); }
+  });
 }
-function invoiceHTML(inv){
-  const dir=state.lang==="ar"?"rtl":"ltr",L=LOC[state.lang];
-  const money=v=>new Intl.NumberFormat(L,{style:"currency",currency:"MAD",maximumFractionDigits:0}).format(v);
-  const rows=inv.lines.map(l=>`<tr><td>${esc(l.name)}<br><small style="color:#68788f">${l.sku}</small></td><td style="text-align:center">${l.qty}</td><td>${money(l.price)}</td><td style="font-weight:700">${money(l.price*l.qty)}</td></tr>`).join("");
-  return `<!DOCTYPE html><html lang="${state.lang}" dir="${dir}"><head><meta charset="UTF-8"><title>${inv.num}</title><style>
-  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#101826;margin:0;padding:36px;background:#fff}
-  .sheet{max-width:720px;margin:auto;border:2px solid #0a5cff;border-radius:14px;padding:30px}
-  .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a5cff;padding-bottom:16px;margin-bottom:18px}
-  .brand{font-size:26px;font-weight:900;font-style:italic}.brand .b{color:#0a5cff}
-  .meta{text-align:${dir==="rtl"?"left":"right"};font-size:13px;color:#44546b}.meta b{display:block;font-size:16px;color:#0a5cff}
-  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
-  th{background:#0a5cff;color:#fff;padding:9px 10px;text-align:start;font-size:12px}
-  td{padding:9px 10px;border-bottom:1px solid #dbe4f0}
-  .tots{margin-top:16px;margin-inline-start:auto;width:270px;font-size:14px}
-  .tots div{display:flex;justify-content:space-between;padding:5px 0}
-  .grand{border-top:2px solid #0a5cff;font-weight:900;font-size:17px;color:#0a5cff}
-  .thanks{text-align:center;color:#68788f;font-size:12px;margin-top:22px}
-  .badge{display:inline-block;background:#e8f7ee;color:#0c7a43;border:1px solid #9adcb4;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
-  </style></head><body><div class="sheet">
-  <div class="top"><div><div class="brand">Easy<span class="b">Prog</span></div><small style="color:#68788f">EASYSTOCK · ${esc(t("stock.tag"))}</small></div>
-  <div class="meta"><b>${inv.num}</b>${esc(t("iv.date"))}: ${new Intl.DateTimeFormat(L,{day:"numeric",month:"long",year:"numeric"}).format(inv.date)}<br><span class="badge">${esc(t("iv.statusIssued"))}</span></div></div>
-  <div>${esc(t("iv.client"))}: <b>${esc(inv.client)}</b></div>
-  <table><thead><tr><th>${esc(t("iv.th.product"))}</th><th>${esc(t("iv.qty"))}</th><th>${esc(t("st.th.price"))}</th><th>${esc(t("iv.th.total"))}</th></tr></thead><tbody>${rows}</tbody></table>
-  <div class="tots"><div><span>${esc(t("iv.sub"))}</span><span>${money(inv.sub)}</span></div><div><span>${esc(t("iv.tvaAmt"))} (${inv.tva}%)</span><span>${money(inv.tv)}</span></div><div class="grand"><span>${esc(t("iv.total"))}</span><span>${money(inv.total)}</span></div></div>
-  <div class="thanks">${esc(t("iv.thanks"))}</div></div></body></html>`;
+
+function addProduct(e){
+  e.preventDefault();
+  const name = document.getElementById('nfName').value.trim();
+  const cat = document.getElementById('nfCat').value;
+  const qty = parseInt(document.getElementById('nfQty').value, 10) || 0;
+  const price = parseFloat(document.getElementById('nfPrice').value) || 0;
+  if(!name){
+    document.getElementById('nfName').classList.add('invalid');
+    setTimeout(()=>document.getElementById('nfName').classList.remove('invalid'), 400);
+    return;
+  }
+  const id = Math.max(0, ...stock.map(p=>p.id)) + 1;
+  const sku = 'SKU-' + String(id).padStart(3,'0');
+  stock.push({id, name, cat, qty, price, sku});
+  document.getElementById('stForm').hidden = true;
+  document.getElementById('stForm').reset();
+  renderStock();
+  toast(t('st.added') + ' · ' + name, 'ok');
 }
-function printInvoice(){
-  if(!state.lastInvoice)return;
-  const f=document.createElement("iframe");
-  f.style.cssText="position:fixed;width:0;height:0;border:0;visibility:hidden";
-  f.srcdoc=invoiceHTML(state.lastInvoice);
-  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){}setTimeout(()=>f.remove(),2500);};
-  document.body.appendChild(f);play("click");
+
+/* ================= BILL ================= */
+let billLines = [];
+function newInvNo(){
+  const n = (parseInt(localStorage.getItem('ep-inv')||'1',10)) || 1;
+  return 'INV-2026-' + String(n).padStart(3,'0');
 }
-function downloadBlob(content,name,type){
-  const url=URL.createObjectURL(new Blob([content],{type}));
-  const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),4000);
+
+let billClient = '';
+function renderBill(){
+  const body = document.getElementById('billBody');
+  if(!body) return;
+  const lc = document.getElementById('lineCount');
+  if(lc) lc.textContent = String(billLines.length);
+  if(billLines.length === 0){
+    body.innerHTML = `<tr><td colspan="5"><div class="empty"><svg class="ic"><use href="#i-file"/></svg><b>${t('st.billEmpty')}</b></div></td></tr>`;
+  } else {
+    body.innerHTML = billLines.map((l,idx)=>`
+      <tr>
+        <td>${l.name}</td>
+        <td class="num">${l.qty}</td>
+        <td class="num">${fmtMoney(l.price)}</td>
+        <td class="num">${fmtMoney(l.qty*l.price)}</td>
+        <td><button class="rowBtn danger" data-act="billdel" data-idx="${idx}"><svg class="ic"><use href="#i-trash"/></svg></button></td>
+      </tr>`).join('');
+  }
+  const sub = billLines.reduce((s,l)=> s + l.qty*l.price, 0);
+  const tva = sub * 0.19;
+  const grand = sub + tva;
+  const elSub = document.getElementById('blSub');
+  const elTva = document.getElementById('blTva');
+  const elGr = document.getElementById('blGrand');
+  if(elSub) elSub.textContent = fmtMoney(sub);
+  if(elTva) elTva.textContent = fmtMoney(tva);
+  if(elGr) elGr.textContent = fmtMoney(grand);
 }
-function downloadInvoice(){if(!state.lastInvoice)return;downloadBlob(invoiceHTML(state.lastInvoice),`EasyStock-Invoice-${state.lastInvoice.num}.html`,"text/html;charset=utf-8");toast("ok",t("toast.invDl"));play("ok");}
-function downloadNotes(app){
-  const r=REL[app];
-  const txt=`EASY PROG — ${r.latin} v${r.ver}\n${r.date}\n${"=".repeat(40)}\n${t("rel.notesTitle")}\n\n${r.keys.map(k=>"• "+t(k)).join("\n")}\n\n${REPO[app]}\n`;
-  downloadBlob(txt,`${r.latin}-v${r.ver}-ReleaseNotes.txt`,"text/plain;charset=utf-8");
-  toast("ok",t("toast.notesDl"));play("ok");
+
+function addBillLine(){
+  const sel = document.getElementById('blProd');
+  const qtyIn = document.getElementById('blQty');
+  if(!sel || !sel.value) return;
+  const p = stock.find(x=>x.id === parseInt(sel.value,10));
+  if(!p) return;
+  const qty = Math.max(1, parseInt(qtyIn.value,10) || 1);
+  if(qty > p.qty){
+    toast(t('st.noStock') + ' · ' + p.name, 'danger');
+    return;
+  }
+  const existing = billLines.find(l=>l.pid === p.id);
+  if(existing){
+    if(existing.qty + qty > p.qty){ toast(t('st.noStock') + ' · ' + p.name, 'danger'); return; }
+    existing.qty += qty;
+  } else {
+    billLines.push({pid:p.id, name:p.name, qty, price:p.price});
+  }
+  renderBill();
 }
-function copyText(txt){
-  const done=()=>{toast("ok",t("toast.copied"));play("ok");};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}else fallback();
-  function fallback(){try{const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done();}catch(e){}}
+
+function issueBill(){
+  const client = document.getElementById('bfClient').value.trim();
+  if(!client){ toast(t('st.noClient'), 'warn'); document.getElementById('bfClient').focus(); return; }
+  if(billLines.length === 0){ toast(t('st.billEmpty'), 'warn'); return; }
+  // deduct
+  billLines.forEach(l=>{
+    const p = stock.find(x=>x.id === l.pid);
+    if(p) p.qty = Math.max(0, p.qty - l.qty);
+  });
+  const invNo = document.getElementById('bfInvNo').value;
+  const date = document.getElementById('bfDate').value || new Date().toISOString().slice(0,10);
+  const sub = billLines.reduce((s,l)=> s + l.qty*l.price, 0);
+  const tva = sub * 0.19;
+  const grand = sub + tva;
+
+  const content = `
+    <div class="invPaper">
+      <div class="invTop">
+        <div>
+          <div class="wordmark"><b class="wmEasy">Easy</b><b class="wmProg">Prog</b></div>
+          <div style="font-size:.78rem;color:var(--dim);margin-top:4px">EASYSTOCK</div>
+        </div>
+        <div class="invMeta">
+          <span class="statusIssued"><svg class="ic"><use href="#i-check"/></svg>${t('st.issued')}</span>
+          <b>${invNo}</b>
+          <span class="num">${date}</span>
+        </div>
+      </div>
+      <div class="invClient"><span>${t('st.f.client')}:</span> <b>${client}</b></div>
+      <table class="invTbl">
+        <thead><tr><th>${t('st.th.product')}</th><th>${t('st.th.qty2')}</th><th>${t('st.th.price2')}</th><th>${t('st.th.total')}</th></tr></thead>
+        <tbody>${billLines.map(l=>`<tr><td>${l.name}</td><td class="num">${l.qty}</td><td class="num">${fmtMoney(l.price)}</td><td class="num">${fmtMoney(l.qty*l.price)}</td></tr>`).join('')}</tbody>
+      </table>
+      <div class="invTots">
+        <div class="totRow"><span>${t('st.subtotal')}</span><b>${fmtMoney(sub)}</b></div>
+        <div class="totRow"><span>${t('st.tva')}</span><b>${fmtMoney(tva)}</b></div>
+        <div class="totRow grand"><span>${t('st.grand')}</span><b>${fmtMoney(grand)}</b></div>
+      </div>
+      <div class="invThanks">Easy Prog — ${t('ft.rights')}</div>
+    </div>
+    <div class="mActs">
+      <button class="btn ghost sm" id="mPrint"><svg class="ic"><use href="#i-printer"/></svg><span>Print</span></button>
+      <button class="btn ghost sm" id="mCloseAct"><svg class="ic"><use href="#i-check"/></svg><span>${t('rel.close')}</span></button>
+    </div>`;
+
+  openModal(`<h3 class="mSection"><svg class="ic"><use href="#i-file"/></svg>${invNo}</h3>` + content);
+  const mp = document.getElementById('mPrint');
+  if(mp) mp.addEventListener('click', ()=>window.print());
+  const mc = document.getElementById('mCloseAct');
+  if(mc) mc.addEventListener('click', closeModal);
+
+  // increment invoice no
+  const n = (parseInt(localStorage.getItem('ep-inv')||'1',10)) || 1;
+  localStorage.setItem('ep-inv', String(n+1));
+  const next = document.getElementById('bfInvNo');
+  if(next) next.value = 'INV-2026-' + String(n+1).padStart(3,'0');
+
+  // reset lines but keep client
+  billLines = [];
+  renderBill();
+  renderStock();
+  toast(t('st.issued'), 'ok');
 }
 
 /* ================= WALLET ================= */
-const wSums=()=>{let inc=0,exp=0;state.wallet.txs.forEach(x=>x.type==="inc"?inc+=x.amt:exp+=x.amt);return{inc,exp,bal:state.wallet.base+inc-exp};};
-function renderWalletCard(){
-  const{inc,exp,bal}=wSums();
-  const b=$("#wCardBal");b.textContent=fmtMoney(bal);b.classList.toggle("neg",bal<0);
-  $("#wInc").textContent=fmtMoney(inc);$("#wExp").textContent=fmtMoney(exp);
-  $("#wCurSym").textContent=SYM[state.wallet.cur];
+const WCATS = {
+  ar: {food:'طعام', transport:'نقل', shopping:'تسوّق', bills:'فواتير', other:'أخرى', salary:'راتب', gift:'هدية'},
+  fr: {food:'Alimentation', transport:'Transport', shopping:'Achats', bills:'Factures', other:'Autres', salary:'Salaire', gift:'Cadeau'},
+  en: {food:'Food', transport:'Transport', shopping:'Shopping', bills:'Bills', other:'Other', salary:'Salary', gift:'Gift'}
+};
+const CAT_COLORS = {food:'#ffb020', transport:'#2fd4ff', shopping:'#ff4d8d', bills:'#8b7bff', other:'#2fd980', salary:'#7bf0b4', gift:'#19a0ff'};
+const CAT_ICONS = {food:'i-basket', transport:'i-car', shopping:'i-bag', bills:'i-file', other:'i-tag', salary:'i-coin', gift:'i-spark'};
+
+let wallet = [
+  {id:1, kind:'inc', label:'Salaire', amount:85000, cat:'salary', date:'2026-01-02'},
+  {id:2, kind:'exp', label:'Courses', amount:6500, cat:'food', date:'2026-01-04'},
+  {id:3, kind:'exp', label:'Taxi', amount:1200, cat:'transport', date:'2026-01-05'},
+  {id:4, kind:'exp', label:'Internet', amount:3200, cat:'bills', date:'2026-01-06'}
+];
+let wKind = 'exp';
+let wFilter = 'all';
+let wCurrency = 'DZD';
+
+function wcName(k){ return (WCATS[curLang]||WCATS.ar)[k] || k; }
+
+function fillWalletCats(){
+  const sel = document.getElementById('wCatSel');
+  if(!sel) return;
+  sel.innerHTML = Object.keys(WCATS[curLang]).map(k=>`<option value="${k}">${wcName(k)}</option>`).join('');
 }
-function pulseBalance(){const b=$("#wCardBal");b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse");}
-function renderWalletList(){
-  const f=state.wallet.filter;
-  const txs=state.wallet.txs.filter(x=>f==="all"||x.type===f);
-  const ul=$("#wList");
-  if(!txs.length){ul.innerHTML=`<li><div class="empty"><svg class="ic"><use href="#i-wallet"/></svg><b>${esc(t("wl.noTx"))}</b></div></li>`;return;}
-  ul.innerHTML=txs.map(x=>{const c=CATS[x.cat]||CATS.other;const note=noteTxt(x.note);return `<li class="tx ${x.id===state.newTxId?"newTx":""}" data-id="${x.id}">
-    <span class="txIc" style="--c:${c.c}"><svg class="ic"><use href="#${c.ic}"/></svg></span>
-    <span class="txMain"><b>${esc(t("wl.cat."+x.cat))}</b><small>${esc(note||fmtDate(x.ts))}${note?" · "+fmtDate(x.ts):""}</small></span>
-    <bdi class="txAmt ${x.type}">${x.type==="inc"?"+":"−"}${fmtMoney(x.amt)}</bdi>
-    <button class="txDel" type="button" title="${esc(t("wl.del"))}" aria-label="${esc(t("wl.del"))}"><svg class="ic"><use href="#i-trash"/></svg></button>
-  </li>`;}).join("");
-  state.newTxId=null;
+
+function walletTotals(){
+  const inc = wallet.filter(t=>t.kind==='inc').reduce((s,t)=>s+t.amount,0);
+  const exp = wallet.filter(t=>t.kind==='exp').reduce((s,t)=>s+t.amount,0);
+  return {inc, exp, bal: inc - exp};
 }
-const DONUT_R=52,DONUT_C=2*Math.PI*52;
-function initDonut(){
-  $("#donutSegs").innerHTML=EXP_CATS.map(c=>`<circle class="donutSeg" data-cat="${c}" cx="70" cy="70" r="${
+
+function renderWallet(){
+  fillWalletCats();
+  const {inc, exp, bal} = walletTotals();
+  const elBal = document.getElementById('wBal');
+  const elInc = document.getElementById('wInc');
+  const elExp = document.getElementById('wExp');
+  if(elBal){
+    elBal.textContent = fmtMoney(bal) + ' ' + wCurrency;
+    elBal.classList.toggle('neg', bal < 0);
+  }
+  if(elInc) elInc.textContent = fmtMoney(inc);
+  if(elExp) elExp.textContent = fmtMoney(exp);
+  const sym = document.getElementById('wSym');
+  if(sym) sym.textContent = wCurrency;
+
+  // list
+  const list = document.getElementById('txList');
+  if(list){
+    let arr = wallet.slice();
+    if(wFilter !== 'all') arr = arr.filter(t=>t.kind === wFilter);
+    arr.sort((a,b)=> (b.date||'').localeCompare(a.date||'') || b.id - a.id);
+    if(arr.length === 0){
+      list.innerHTML = `<li><div class="empty"><svg class="ic"><use href="#i-wallet"/></svg><b>${t('wallet.empty')}</b></div></li>`;
+    } else {
+      list.innerHTML = arr.map(tx=>{
+        const color = CAT_COLORS[tx.cat] || '#2fd4ff';
+        const icon = CAT_ICONS[tx.cat] || 'i-tag';
+        const sign = tx.kind==='inc' ? '+' : '−';
+        return `<li class="tx" data-id="${tx.id}">
+          <div class="txIc" style="--c:${color}"><svg class="ic"><use href="#${icon}"/></svg></div>
+          <div class="txMain"><b>${tx.label}</b><small>${wcName(tx.cat)} · ${tx.date||''}</small></div>
+          <div class="txAmt ${tx.kind}">${sign} ${fmtMoney(tx.amount)}</div>
+          <button class="txDel" data-act="wdel" data-id="${tx.id}"><svg class="ic"><use href="#i-trash"/></svg></button>
+        </li>`;
+      }).join('');
+    }
+  }
+
+  // donut
+  const segs = document.getElementById('donutSegs');
+  const legend = document.getElementById('legend');
+  const total = document.getElementById('donutTotal');
+  if(segs){
+    const byCat = {};
+    wallet.filter(t=>t.kind==='exp').forEach(t=>{
+      byCat[t.cat] = (byCat[t.cat]||0) + t.amount;
+    });
+    const totalExp = Object.values(byCat).reduce((s,v)=>s+v,0);
+    const entries = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+    const C = 2 * Math.PI * 70;
+    let offset = 0;
+    segs.innerHTML = '';
+    if(totalExp === 0){
+      segs.innerHTML = `<circle cx="100" cy="100" r="70" fill="none" stroke="rgba(29,51,85,.6)" stroke-width="20"/>`;
+    } else {
+      entries.forEach(([cat, val])=>{
+        const frac = val / totalExp;
+        const dash = frac * C;
+        const color = CAT_COLORS[cat] || '#2fd4ff';
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx','100'); c.setAttribute('cy','100'); c.setAttribute('r','70');
+        c.setAttribute('fill','none');
+        c.setAttribute('stroke', color);
+        c.setAttribute('stroke-width','20');
+        c.setAttribute('stroke-dasharray', `${dash} ${C-dash}`);
+        c.setAttribute('stroke-dashoffset', String(-offset));
+        c.setAttribute('class','donutSeg');
+        c.dataset.cat = cat;
+        segs.appendChild(c);
+        offset += dash;
+      });
+    }
+    if(total) total.textContent = fmtMoney(totalExp);
+    if(legend){
+      legend.innerHTML = entries.map(([cat, val])=>{
+        const pct = totalExp ? ((val/totalExp)*100).toFixed(0) : 0;
+        return `<li class="lgRow" data-cat="${cat}">
+          <span class="lgDot" style="--c:${CAT_COLORS[cat]||'#2fd4ff'}"></span>
+          <span>${wcName(cat)}</span>
+          <b>${fmtMoney(val)}</b>
+          <em>${pct}%</em>
+        </li>`;
+      }).join('');
+    }
+  }
+}
+
+function addWalletTx(e){
+  e.preventDefault();
+  const label = document.getElementById('wLabel').value.trim();
+  const amount = parseFloat(document.getElementById('wAmt').value);
+  const cat = document.getElementById('wCatSel').value;
+  if(!label || !(amount > 0)){
+    toast(t('wallet.needLabel'), 'warn');
+    return;
+  }
+  const id = Math.max(0, ...wallet.map(t=>t.id)) + 1;
+  const tx = {id, kind:wKind, label, amount, cat, date:new Date().toISOString().slice(0,10)};
+  wallet.unshift(tx);
+  document.getElementById('wForm').reset();
+  // restore kind button state
+  renderWallet();
+  // new animation
+  const first = document.querySelector('.tx[data-id="'+id+'"]');
+  if(first) first.classList.add('newTx');
+  toast(t('wallet.saved'), 'ok');
+}
+
+/* ================= MODAL ================= */
+const overlay = document.getElementById('overlay');
+const mContent = document.getElementById('mContent');
+function openModal(html){
+  if(!overlay) return;
+  mContent.innerHTML = html;
+  overlay.hidden = false;
+  requestAnimationFrame(()=> overlay.classList.add('show'));
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  if(!overlay) return;
+  overlay.classList.remove('show');
+  setTimeout(()=>{ overlay.hidden = true; document.body.style.overflow = ''; }, 250);
+}
+document.getElementById('mClose')?.addEventListener('click', closeModal);
+overlay?.addEventListener('click', e=>{ if(e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeModal(); });
+
+/* ================= RELEASE MODAL ================= */
+function openRelease(which){
+  const isStock = which === 'stock';
+  const title = isStock ? 'EasyStock' : 'EasyWallet';
+  const ver = isStock ? 'v3.2.0' : 'v2.0.4';
+  const sym = isStock ? 'sym-stock' : 'sym-wallet';
+  const items = isStock
+    ? [t('rel.s1'), t('rel.s2'), t('rel.s3')]
+    : [t('rel.w1'), t('rel.w2'), t('rel.w3')];
+  openModal(`
+    <div class="mHead">
+      <div class="relBadge"><svg viewBox="0 0 320 310"><use href="#${sym}"/></svg></div>
+      <div><h3 id="mTitle">${title}</h3><span class="latinPlate">${ver}</span></div>
+    </div>
+    <div class="mMeta">
+      <span class="metaChip"><svg class="ic"><use href="#i-cal"/></svg><span class="num">${isStock?'2026-01-14':'2026-01-09'}</span></span>
+      <span class="metaChip"><svg class="ic"><use href="#i-download"/></svg><span class="num">${isStock?'1.2k':'3.4k'}</span></span>
+    </div>
+    <div class="mSection"><svg class="ic"><use href="#i-info"/></svg>${t('rel.title')}</div>
+    <ul class="clList">${items.map(x=>`<li><svg class="ic"><use href="#i-check"/></svg><span>${x}</span></li>`).join('')}</ul>
+    <div class="mActs">
+      <button class="btn primary sm"><svg class="ic"><use href="#i-download"/></svg><span>${t('rel.dl')}</span></button>
+      <button class="btn ghost sm" id="mCloseAct"><span>${t('rel.close')}</span></button>
+    </div>`);
+  document.getElementById('mCloseAct')?.addEventListener('click', closeModal);
+}
+
+/* ================= NAV / SCROLL ================= */
+const navBar = document.getElementById('navBar');
+const progress = document.getElementById('progress');
+const backTop = document.getElementById('backTop');
+const navLinks = [...document.querySelectorAll('.navLink')];
+const sections = ['home','apps','features','releases','faq','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+
+function onScroll(){
+  const y = window.scrollY;
+  if(navBar) navBar.classList.toggle('scrolled', y > 20);
+  if(backTop) backTop.classList.toggle('show', y > 600);
+  if(progress){
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (h>0 ? Math.min(1, y/h) : 0) + ')';
+  }
+  // active link
+  let active = 'home';
+  sections.forEach(s=>{
+    if(s.getBoundingClientRect().top <= 140) active = s.id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.toggle('on', a.getAttribute('href') === '#'+active);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+backTop?.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+/* burger */
+const burger = document.getElementById('burger');
+const navPanel = document.getElementById('navPanel');
+burger?.addEventListener('click', ()=>{
+  const open = navPanel.classList.toggle('open');
+  burger.setAttribute('aria-expanded', String(open));
+});
+navPanel?.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=>{
+  navPanel.classList.remove('open');
+  burger?.setAttribute('aria-expanded','false');
+}));
+
+/* ================= FAQ ================= */
+document.querySelectorAll('.faqQ').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const item = btn.closest('.faqItem');
+    const open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});
+
+/* ================= CONTACT ================= */
+document.getElementById('ctForm')?.addEventListener('submit', e=>{
+  e.preventDefault();
+  toast(t('ct.sent'), 'ok');
+  e.target.reset();
+});
+
+/* ================= SOUND ================= */
+const sndBtn = document.getElementById('sndBtn');
+let soundOn = localStorage.getItem('ep-sound') !== 'off';
+function refreshSound(){
+  if(!sndBtn) return;
+  sndBtn.classList.toggle('off', !soundOn);
+  sndBtn.setAttribute('aria-pressed', String(soundOn));
+  document.getElementById('sndOn')?.classList.toggle('hide', !soundOn);
+  document.getElementById('sndOff')?.classList.toggle('hide', soundOn);
+}
+sndBtn?.addEventListener('click', ()=>{
+  soundOn = !soundOn;
+  localStorage.setItem('ep-sound', soundOn ? 'on' : 'off');
+  refreshSound();
+});
+refreshSound();
+
+/* ================= REVEAL ================= */
+function initReveal(){
+  const els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(el=>el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:0.12});
+  els.forEach(el=>io.observe(el));
+}
+
+/* ================= WIRING ================= */
+function wire(){
+  // lang
+  document.querySelectorAll('.langBtn').forEach(b=>{
+    b.addEventListener('click', ()=>applyLang(b.dataset.lang));
+  });
+
+  // tabs
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+      tab.classList.add('on'); tab.setAttribute('aria-selected','true');
+      const which = tab.dataset.tab;
+      const inv = document.getElementById('tabInv');
+      const bill = document.getElementById('tabBill');
+      if(which === 'inv'){ inv.hidden = false; bill.hidden = true; }
+      else { inv.hidden = true; bill.hidden = false; }
+    });
+  });
+
+  // stock search/cat/new form
+  document.getElementById('stSearch')?.addEventListener('input', e=>{
+    stSearch = e.target.value;
+    renderStock();
+  });
+  document.getElementById('stCat')?.addEventListener('change', e=>{
+    stFilter = e.target.value;
+    renderStock();
+  });
+  document.getElementById('stNewBtn')?.addEventListener('click', ()=>{
+    const f = document.getElementById('stForm');
+    f.hidden = !f.hidden;
+    if(!f.hidden) document.getElementById('nfName')?.focus();
+  });
+  document.getElementById('nfCancel')?.addEventListener('click', ()=>{
+    document.getElementById('stForm').hidden = true;
+  });
+  document.getElementById('stForm')?.addEventListener('submit', addProduct);
+
+  // sort buttons
+  document.querySelectorAll('[data-sort]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const key = btn.dataset.sort;
+      if(stSort.key === key) stSort.dir = stSort.dir === 'asc' ? 'desc' : 'asc';
+      else { stSort.key = key; stSort.dir = 'asc'; }
+      renderStock();
+    });
+  });
+
+  // table row actions (delegation)
+  document.getElementById('stBody')?.addEventListener('click', e=>{
+    const b = e.target.closest('[data-act]');
+    if(!b) return;
+    const id = parseInt(b.dataset.id,10);
+    const act = b.dataset.act;
+    if(act === 'inc') changeQty(id, +1);
+    else if(act === 'dec') changeQty(id, -1);
+    else if(act === 'del') deleteProduct(id);
+    else if(act === 'addbill'){
+      const p = stock.find(x=>x.id === id);
+      if(!p) return;
+      if(p.qty <= 0){ toast(t('st.noStock') + ' · ' + p.name, 'danger'); return; }
+      // ensure invoice tab
+      document.querySelector('.tab[data-tab="bill"]')?.click();
+      const sel = document.getElementById('blProd');
+      if(sel){ sel.value = String(p.id); }
+      const q = document.getElementById('blQty');
+      if(q) q.value = '1';
+      addBillLine();
+      const card = document.getElementById('demoStock');
+      card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    }
+  });
+
+  // bill
+  document.getElementById('blAdd')?.addEventListener('click', addBillLine);
+  document.getElementById('billBody')?.addEventListener('click', e=>{
+    const b = e.target.closest('[data-act="billdel"]');
+    if(!b) return;
+    const idx = parseInt(b.dataset.idx,10);
+    billLines.splice(idx,1);
+    renderBill();
+  });
+  document.getElementById('ivIssue')?.addEventListener('click', issueBill);
+
+  // wallet seg
+  document.querySelectorAll('.segBtn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      wKind = b.dataset.kind;
+      document.querySelectorAll('.segBtn').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+  // currency
+  document.getElementById('wCur')?.addEventListener('change', e=>{
+    wCurrency = e.target.value;
+    renderWallet();
+  });
+  // filters
+  document.querySelectorAll('.fChip').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      wFilter = b.dataset.f;
+      document.querySelectorAll('.fChip').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      renderWallet();
+    });
+  });
+  // form
+  document.getElementById('wForm')?.addEventListener('submit', addWalletTx);
+  // delete tx
+  document.getElementById('txList')?.addEventListener('click', e=>{
+    const b = e.target.closest('[data-act="wdel"]');
+    if(!b) return;
+    const id = parseInt(b.dataset.id,10);
+    const idx = wallet.findIndex(t=>t.id === id);
+    if(idx < 0) return;
+    const removed = wallet[idx];
+    wallet.splice(idx,1);
+    renderWallet();
+    toast(t('wallet.deleted'), 'danger', {
+      undo: ()=>{ wallet.splice(idx, 0, removed); renderWallet(); }
+    });
+  });
+  // donut hover
+  document.getElementById('donutSegs')?.addEventListener('mouseover', e=>{
+    const seg = e.target.closest('.donutSeg');
+    if(!seg) return;
+    const cat = seg.dataset.cat;
+    document.querySelectorAll('.lgRow').forEach(r=>r.classList.toggle('hl', r.dataset.cat === cat));
+    seg.classList.add('hl');
+  });
+  document.getElementById('donutSegs')?.addEventListener('mouseout', e=>{
+    const seg = e.target.closest('.donutSeg');
+    if(!seg) return;
+    seg.classList.remove('hl');
+    document.querySelectorAll('.lgRow').forEach(r=>r.classList.remove('hl'));
+  });
+  document.getElementById('legend')?.addEventListener('mouseover', e=>{
+    const row = e.target.closest('.lgRow');
+    if(!row) return;
+    const cat = row.dataset.cat;
+    document.querySelectorAll('.donutSeg').forEach(s=>s.classList.toggle('hl', s.dataset.cat === cat));
+  });
+  document.getElementById('legend')?.addEventListener('mouseout', ()=>{
+    document.querySelectorAll('.donutSeg').forEach(s=>s.classList.remove('hl'));
+  });
+
+  // releases
+  document.querySelectorAll('[data-release]').forEach(b=>{
+    b.addEventListener('click', ()=>openRelease(b.dataset.release));
+  });
+
+  // invoice date default
+  const bfDate = document.getElementById('bfDate');
+  if(bfDate && !bfDate.value) bfDate.value = new Date().toISOString().slice(0,10);
+  const bfInv = document.getElementById('bfInvNo');
+  if(bfInv) bfInv.value = 'INV-2026-' + String((parseInt(localStorage.getItem('ep-inv')||'1',10))||1).padStart(3,'0');
+
+  // year
+  const y = document.getElementById('year');
+  if(y) y.textContent = new Date().getFullYear();
+
+  // hero tilt
+  const tilt = document.getElementById('logoTilt');
+  const wrapL = document.getElementById('heroLogoWrap');
+  if(tilt && wrapL && window.matchMedia('(hover:hover)').matches){
+    wrapL.addEventListener('mousemove', e=>{
+      const r = wrapL.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      tilt.style.transform = `rotateY(${px*10}deg) rotateX(${-py*8}deg)`;
+    });
+    wrapL.addEventListener('mouseleave', ()=>{
+      tilt.style.transform = '';
+    });
+  }
+
+  // hero canvas particles (light)
+  const canvas = document.getElementById('heroFx');
+  if(canvas && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const ctx = canvas.getContext('2d');
+    let W, H, parts = [];
+    function size(){
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      canvas.width = W*dpr; canvas.height = H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function init(){
+      parts = [];
+      const n = Math.min(70, Math.floor(W*H/22000));
+      for(let i=0;i<n;i++){
+        parts.push({
+          x: Math.random()*W, y: Math.random()*H,
+          vx: (Math.random()-0.5)*0.25, vy: (Math.random()-0.5)*0.25,
+          r: Math.random()*1.6 + 0.4
+        });
+      }
+    }
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      parts.forEach(p=>{
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = 'rgba(47,212,255,.55)';
+        ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    }
+    size(); init(); tick();
+    window.addEventListener('resize', ()=>{ size(); init(); });
+  }
+}
+
+/* ================= INIT ================= */
+function init(){
+  applyLang(curLang);
+  wire();
+  renderStock();
+  renderBill();
+  renderWallet();
+  initReveal();
+  // ready
+  requestAnimationFrame(()=> document.body.classList.add('ready'));
+  // counts
+  document.querySelectorAll('[data-n]').forEach(el=>renderCount(el));
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>

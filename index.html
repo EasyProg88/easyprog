@@ -32,6 +32,7 @@
   --glowB:0 0 0 1px rgba(47,212,255,.25),0 10px 34px -8px rgba(10,102,255,.55);
 }
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
 body{
@@ -507,7 +508,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
 @keyframes tbar{from{width:100%}to{width:0}}
 /* ============ MODAL ============ */
 #overlay{position:fixed;inset:0;z-index:100;background:rgba(3,6,14,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:22px;opacity:0;transition:opacity .25s;overflow-y:auto}
-#overlay.show{opacity:1}
+#overlay[hidden]{display:none!important}
+#overlay:not(.show){pointer-events:none}
+#overlay.show{opacity:1;pointer-events:auto}
 .modal{position:relative;width:min(680px,100%);max-height:calc(100svh - 44px);overflow-y:auto;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,#101f38,#0a1428);box-shadow:0 0 0 1px rgba(47,212,255,.15),0 40px 90px -20px rgba(0,0,0,.9);padding:30px;transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.3,1.1)}
 #overlay.show .modal{transform:none}
 #mClose{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:.2s;background:rgba(7,14,30,.7);z-index:2}
@@ -1203,10 +1206,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
     </div>
     <div class="ctGrid">
       <div class="ctInfo rv">
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-mail"/></svg></div><div><small data-i18n="ct.email">البريد</small><a href="mailto:contact@easyprog.dz">contact@easyprog.dz</a></div></div>
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-pin"/></svg></div><div><small data-i18n="ct.addr">العنوان</small><b data-i18n="ct.addrV">الجزائر العاصمة، الجزائر</b></div></div>
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-clock"/></svg></div><div><small data-i18n="ct.hours">ساعات العمل</small><b data-i18n="ct.hoursV">الأحد–الخميس · 9:00–17:00</b></div></div>
-        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-headset"/></svg></div><div><small data-i18n="ct.support">الدعم</small><b data-i18n="ct.supportV">رد خلال يوم عمل</b></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-mail"/></svg></div><div><small data-i18n="ct.email">البريد</small><a href="">easy.prog@outlook.com</a></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-pin"/></svg></div><div><small data-i18n="ct.addr">العنوان</small><b data-i18n="ct.addrV">الجزائر </b></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-clock"/></svg></div><div><small data-i18n="ct.hours">ساعات العمل</small><b data-i18n="ct.hoursV">الأحدالخميس </b></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-headset"/></svg></div><div><small data-i18n="ct.support">الدعم</small><b data-i18n="ct.supportV"> رد سريع</b></div></div>
       </div>
       <form class="ctForm rv" id="ctForm" style="--d:.1s">
         <div class="ctRow">
@@ -1230,7 +1233,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
         <p data-i18n="ft.desc">برمجيات تُسهّل كل شيء — من مخزونك إلى محفظتك.</p>
         <div class="socialRow">
           <a class="socialBtn" href="#" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
-          <a class="socialBtn" href="mailto:contact@easyprog.dz" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+          <a class="socialBtn" href="mailto:easy.prog@outlook.com" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
         </div>
       </div>
       <div class="ftCol">

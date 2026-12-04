@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إيزي بروغ — برمجيات تُسهّل كل شيء</title>
+<meta name="description" content="Easy Prog — EasyStock (Stock + Facturation) & EasyWallet. Trilingual company page: AR / FR / EN.">
+<meta name="theme-color" content="#060b18">
+<meta property="og:title" content="Easy Prog — EasyStock & EasyWallet">
+<meta property="og:description" content="Software that makes everything easy. Stock, invoicing and personal finance.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071127'/%3E%3Cpath d='M14 40C18 20 40 12 52 20C42 16 26 22 20 38Z' fill='%232fd4ff'/%3E%3Ccircle cx='30' cy='34' r='13' fill='none' stroke='%23dfe7f0' stroke-width='7'/%3E%3Cpath d='M17 32h26' stroke='%230a66ff' stroke-width='5'/%3E%3Cpath d='M40 24h10l4 4v10l-4 4h-6l-2 8h-6z' fill='%230a66ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg0:#04070f; --bg1:#070d1d; --bg2:#0a1428;
+  --surf:#0c1729; --surf2:#101f38; --line:#1d3355; --line2:#2a4a7c;
+  --blue:#0a66ff; --blue2:#19a0ff; --cyan:#2fd4ff; --ice:#bfe9ff;
+  --ch1:#f6f9fd; --ch2:#cdd8e6; --ch3:#93a5bb; --ch4:#5d6f86;
+  --gold:#ffb020; --magenta:#ff4d8d; --violet:#8b7bff;
+  --green:#2fd980; --red:#ff3b5c; --amber:#ffb020;
+  --ink:#eaf2fc; --mut:#9db1cc; --dim:#647a9c;
+  --navH:74px; --rad:16px;
+  --gBtn:linear-gradient(180deg,#39b1ff 0%,#0f7bff 45%,#0a5cff 100%);
+  --gChrome:linear-gradient(160deg,#ffffff 0%,#dfe7f0 34%,#97a7bb 50%,#6a7b90 56%,#e6edf5 76%,#b9c6d6 100%);
+  --gBlueTxt:linear-gradient(180deg,#9fe2ff 0%,#2fb4ff 45%,#0a66ff 100%);
+  --gBanner:linear-gradient(180deg,#2fb9ff 0%,#0a5cff 60%,#083a9e 100%);
+  --shadow:0 18px 50px -18px rgba(3,10,28,.9);
+  --glowB:0 0 0 1px rgba(47,212,255,.25),0 10px 34px -8px rgba(10,102,255,.55);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  background:var(--bg0); color:var(--ink);
+  font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;
+  font-size:16px; line-height:1.75; min-height:100vh;
+}
+::selection{background:rgba(10,102,255,.55); color:#fff}
+/* custom scrollbars — brand */
+*{scrollbar-width:thin; scrollbar-color:#0f7bff #0a1428}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#0a1428;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#2fb9ff,#0a5cff);border-radius:8px;border:2px solid #0a1428}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#7fd8ff,#19a0ff)}
+::-webkit-scrollbar-corner{background:#0a1428}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:.95rem;color:var(--ink)}
+img,svg{display:block;max-width:100%}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.orb{font-family:"Orbitron","Cairo",sans-serif}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+.skip{position:fixed;top:-60px;inset-inline-start:16px;z-index:200;background:var(--gBtn);color:#fff;padding:8px 18px;border-radius:10px;font-weight:800;transition:top .2s}
+.skip:focus{top:12px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:24px}
+section[id],article[id]{scroll-margin-top:calc(var(--navH) + 22px)}
+/* ============ BACKGROUND ============ */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:
+  radial-gradient(1200px 700px at 85% -10%,#0b1e42 0%,transparent 60%),
+  radial-gradient(900px 600px at -10% 40%,#071a3a 0%,transparent 55%),
+  linear-gradient(180deg,var(--bg0),var(--bg1) 40%,var(--bg0))}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.b1{width:56vw;height:56vw;top:-22vw;inset-inline-end:-14vw;background:radial-gradient(circle,rgba(10,102,255,.34),transparent 65%);animation:drift1 34s ease-in-out infinite alternate}
+.b2{width:44vw;height:44vw;top:34%;inset-inline-start:-16vw;background:radial-gradient(circle,rgba(47,212,255,.20),transparent 65%);animation:drift2 40s ease-in-out infinite alternate}
+.b3{width:36vw;height:36vw;bottom:-12vw;inset-inline-end:6vw;background:radial-gradient(circle,rgba(139,123,255,.17),transparent 65%);animation:drift3 46s ease-in-out infinite alternate}
+.b4{width:22vw;height:22vw;top:58%;inset-inline-start:30vw;background:radial-gradient(circle,rgba(255,176,32,.10),transparent 65%);animation:drift2 52s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(-9vw,10vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(8vw,-8vh) scale(.9)}}
+@keyframes drift3{to{transform:translate(-7vw,-9vh) scale(1.15)}}
+.grain{position:fixed;inset:-40px;z-index:40;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E")}
+#progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,#0a5cff,#2fd4ff 55%,#ffb020);transform-origin:left;transform:scaleX(0)}
+[dir="rtl"] #progress{transform-origin:right}
+main{position:relative;z-index:1}
+/* ============ NAV ============ */
+.navBar{position:fixed;top:0;inset-inline:0;z-index:50;height:var(--navH);transition:background .3s,border-color .3s,box-shadow .3s;border-bottom:1px solid transparent}
+.navBar.scrolled{background:rgba(6,11,24,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+.navInner{max-width:1240px;margin-inline:auto;height:100%;padding-inline:22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand svg{width:42px;height:34px;filter:drop-shadow(0 3px 8px rgba(10,102,255,.5))}
+.wordmark{display:inline-flex;font-weight:900;font-style:italic;transform:skewX(-7deg);letter-spacing:.4px;line-height:1;filter:drop-shadow(0 2px 0 rgba(3,9,22,.95)) drop-shadow(0 5px 12px rgba(10,90,255,.3));font-size:1.3rem}
+.wmEasy{background:var(--gChrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wmProg{background:var(--gBlueTxt);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.navLinks{display:flex;gap:4px;margin-inline:auto}
+.navLink{position:relative;padding:9px 13px;border-radius:10px;color:var(--mut);font-weight:700;font-size:.92rem;transition:color .2s,background .2s}
+.navLink:hover{color:var(--ice);background:rgba(25,160,255,.09)}
+.navLink.on{color:#fff}
+.navLink.on::after{content:"";position:absolute;bottom:2px;inset-inline:14px;height:3px;border-radius:3px;background:linear-gradient(90deg,#2fd4ff,#0a5cff);box-shadow:0 0 10px rgba(47,212,255,.8)}
+.navActs{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.langSeg{display:flex;background:rgba(13,26,48,.9);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.langBtn{padding:5px 11px;border-radius:8px;font-weight:800;font-size:.8rem;color:var(--mut);transition:.2s;line-height:1.4}
+.langBtn:hover{color:var(--ice)}
+.langBtn.on{background:var(--gBtn);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 10px -3px rgba(10,102,255,.8)}
+.sndBtn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:rgba(13,26,48,.9);display:grid;place-items:center;color:var(--cyan);transition:.2s}
+.sndBtn:hover{border-color:var(--line2);box-shadow:var(--glowB)}
+.sndBtn.off{color:var(--dim)}
+.sndBtn .ic{width:20px;height:20px}
+.hide{display:none!important}
+#burger{display:none;width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:rgba(13,26,48,.9);place-items:center;color:var(--ice)}
+#burger .ic{width:22px;height:22px}
+.navPanel{position:fixed;top:var(--navH);inset-inline:0;z-index:49;background:rgba(6,11,24,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 22px 20px;display:none;flex-direction:column;gap:4px;transform:translateY(-8px);opacity:0;transition:.25s}
+.navPanel.open{transform:none;opacity:1}
+.navPanel .navLink{padding:12px 14px;font-size:1rem}
+.navPanel .btn{margin-top:10px;justify-content:center}
+/* ============ BUTTONS / CHIPS ============ */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 24px;border-radius:13px;font-weight:800;font-size:.95rem;line-height:1.4;transition:transform .18s,box-shadow .18s,filter .18s;border:1px solid transparent;white-space:nowrap}
+.btn .ic{width:19px;height:19px;flex-shrink:0}
+.btn.primary{background:var(--gBtn);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(3,20,60,.5),0 10px 26px -8px rgba(10,102,255,.75)}
+.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 34px -8px rgba(10,140,255,.85)}
+.btn.primary:active{transform:translateY(0)}
+.btn.chrome{background:linear-gradient(180deg,#f2f6fb,#c3cfdd 55%,#9fb0c4);color:#0b1526;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(60,75,95,.5),0 8px 22px -8px rgba(160,180,205,.4)}
+.btn.chrome:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.ghost{border-color:var(--line2);color:var(--ice);background:rgba(16,31,56,.6)}
+.btn.ghost:hover{border-color:var(--cyan);box-shadow:var(--glowB);transform:translateY(-2px)}
+.btn.sm{padding:8px 16px;font-size:.85rem;border-radius:10px}
+.btn.sm .ic{width:16px;height:16px}
+.btn.gold{background:linear-gradient(180deg,#ffd769,#ffb020 55%,#e08900);color:#3a2400;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(120,70,0,.45),0 10px 26px -8px rgba(255,176,32,.55)}
+.btn.gold:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ic.fill{fill:currentColor;stroke:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(14,27,50,.75);font-size:.82rem;font-weight:700;color:var(--ice)}
+.chip .ic{width:15px;height:15px;color:var(--cyan)}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;font-size:.8rem;font-weight:800;letter-spacing:.5px;color:var(--cyan);border:1px solid rgba(47,212,255,.35);background:rgba(47,212,255,.07);box-shadow:0 0 18px -6px rgba(47,212,255,.5)}
+.kicker .ic{width:14px;height:14px}
+.secHead{text-align:center;max-width:760px;margin:0 auto 52px}
+.h2{font-size:clamp(1.7rem,3.4vw,2.55rem);font-weight:900;line-height:1.3;margin:16px 0 10px}
+.h2 .chrome{background:var(--gChrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(3,9,22,.9))}
+.h2 .blue{background:var(--gBlueTxt);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 10px rgba(10,102,255,.5))}
+.sub{color:var(--mut);font-size:1.02rem}
+.swooshUnder{width:170px;height:16px;margin:6px auto 0;color:var(--blue2)}
+section{padding:96px 0;position:relative}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--navH) + 40px) 0 0;overflow:clip}
+#heroFx{position:absolute;inset:0;z-index:0;pointer-events:none}
+.floor{position:absolute;bottom:-4%;inset-inline:-20%;height:46%;z-index:0;pointer-events:none;opacity:.3;
+  background:linear-gradient(rgba(47,212,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(47,212,255,.14) 1px,transparent 1px);
+  background-size:56px 56px;transform:perspective(640px) rotateX(63deg);transform-origin:top;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 26%,#000 72%,transparent);mask-image:linear-gradient(180deg,transparent,#000 26%,#000 72%,transparent)}
+.heroGrid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.heroCopy{max-width:600px}
+.heroBadge{margin-bottom:18px}
+.heroBadge .chip{border-color:rgba(255,176,32,.45);color:#ffd769;background:rgba(255,176,32,.08)}
+.heroBadge .chip .ic{color:var(--gold)}
+.heroKicker{display:block;color:var(--cyan);font-weight:800;font-size:.92rem;letter-spacing:.6px;margin-bottom:10px}
+.heroTitle{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:900;line-height:1.22;letter-spacing:-.5px}
+.heroTitle .l1{display:block;background:var(--gChrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 rgba(3,9,22,.95)) drop-shadow(0 10px 24px rgba(150,175,205,.25))}
+.heroTitle .l2{display:block;background:var(--gBlueTxt);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 rgba(3,9,22,.95)) drop-shadow(0 12px 30px rgba(10,102,255,.55))}
+.heroSub{color:var(--mut);margin:20px 0 28px;font-size:1.06rem;max-width:54ch}
+.heroCtas{display:flex;gap:14px;flex-wrap:wrap}
+.heroStats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:58px;border:1px solid var(--line);border-radius:18px;background:rgba(10,20,40,.6);backdrop-filter:blur(8px);overflow:hidden;box-shadow:var(--shadow)}
+.hStat{padding:20px 14px;text-align:center;position:relative}
+.hStat + .hStat::before{content:"";position:absolute;inset-inline-start:0;top:22%;bottom:22%;width:1px;background:linear-gradient(180deg,transparent,var(--line2),transparent)}
+.hNum{font-family:"Orbitron","Cairo",sans-serif;font-size:clamp(1.3rem,2.4vw,1.9rem);font-weight:900;background:var(--gChrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(10,102,255,.4));direction:ltr;unicode-bidi:isolate}
+.hLbl{color:var(--dim);font-size:.8rem;font-weight:700;margin-top:2px}
+.logoStage{position:relative;display:flex;flex-direction:column;align-items:center;perspective:950px}
+.stageGlow{position:absolute;bottom:6%;width:74%;height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(10,120,255,.55),transparent 70%);filter:blur(18px);animation:pulseGlow 4.5s ease-in-out infinite}
+@keyframes pulseGlow{50%{opacity:.55;transform:scaleX(1.12)}}
+#logoTilt{will-change:transform;transform-style:preserve-3d;display:flex;flex-direction:column;align-items:center}
+.monoWrap{width:min(44vw,470px);-webkit-box-reflect:below 6px linear-gradient(transparent 68%,rgba(255,255,255,.13))}
+.monoWrap svg{width:100%;height:auto;filter:drop-shadow(0 18px 44px rgba(8,60,160,.55))}
+.heroWM{font-size:clamp(2.4rem,4.6vw,3.6rem);margin-top:-6px}
+.heroSwoosh{width:min(320px,60%);height:26px;margin-top:6px;color:var(--blue2)}
+.floatChip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:13px;font-size:.82rem;font-weight:800;color:var(--ice);background:rgba(12,24,46,.85);border:1px solid var(--line2);box-shadow:var(--glowB);backdrop-filter:blur(6px);animation:floaty 6s ease-in-out infinite alternate}
+.floatChip .ic{width:17px;height:17px;color:var(--cyan)}
+.fc1{top:8%;inset-inline-start:-4%;animation-delay:.2s}
+.fc2{top:38%;inset-inline-end:-7%;animation-delay:1.4s}
+.fc2 .ic{color:var(--gold)}
+.fc3{bottom:16%;inset-inline-start:-2%;animation-delay:2.6s}
+.fc3 .ic{color:var(--green)}
+@keyframes floaty{to{transform:translateY(-14px)}}
+.scrollHint{position:relative;z-index:2;margin:34px auto 0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--dim);font-size:.78rem;font-weight:700}
+.mouse{width:24px;height:38px;border:2px solid var(--line2);border-radius:13px;position:relative}
+.mouse::after{content:"";position:absolute;top:7px;inset-inline-start:50%;width:4px;height:8px;margin-inline-start:-2px;border-radius:3px;background:var(--cyan);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(9px);opacity:.3}}
+/* marquee */
+.mq{position:relative;z-index:2;margin-top:44px;border-block:1px solid var(--line);background:rgba(8,15,32,.7);overflow:hidden;padding:13px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqTrack{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq:hover .mqTrack{animation-play-state:paused}
+.mqGroup{display:flex;align-items:center;flex-shrink:0}
+.mqItem{display:flex;align-items:center;gap:12px;padding-inline:22px;font-weight:900;font-size:1rem;letter-spacing:.5px;background:var(--gChrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap}
+.mqItem .ic{width:13px;height:13px;color:var(--blue2);-webkit-text-fill-color:initial}
+@keyframes mq{to{transform:translateX(-50%)}}
+.divider{position:relative;z-index:1;height:70px;margin:-35px 0;color:var(--blue);opacity:.5;pointer-events:none}
+.divider svg{width:100%;height:100%}
+.divider.flip{transform:scaleY(-1)}
+/* entrance */
+.rise{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.16,.8,.26,1);transition-delay:var(--d,0s)}
+body.ready .rise{opacity:1;transform:none}
+.logoRise{opacity:0;transform:scale(.86);transition:opacity 1.1s ease .35s,transform 1.1s cubic-bezier(.16,.8,.26,1) .35s}
+body.ready .logoRise{opacity:1;transform:none}
+/* ============ APP PANELS ============ */
+#apps{background:radial-gradient(900px 480px at 50% 0%,rgba(10,80,220,.12),transparent 65%)}
+.appPanel{margin-bottom:84px}
+.appPanel:last-child{margin-bottom:0}
+.appHead{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:center;margin-bottom:26px}
+.badgeWrap{position:relative}
+.badgeWrap::before{content:"";position:absolute;inset:12% 6%;border-radius:50%;background:radial-gradient(circle,rgba(10,110,255,.4),transparent 70%);filter:blur(22px)}
+.badgeWrap.gold::before{background:radial-gradient(circle,rgba(255,176,32,.28),rgba(10,110,255,.3) 55%,transparent 75%)}
+.badgeWrap svg{position:relative;width:100%;height:auto;filter:drop-shadow(0 14px 30px rgba(5,20,55,.7));transition:transform .4s cubic-bezier(.2,.8,.3,1.4)}
+.appPanel:hover .badgeWrap svg{transform:translateY(-6px) rotate(-1.2deg)}
+.appTitleRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.appTitleRow h3{font-size:clamp(1.5rem,2.6vw,2.05rem);font-weight:900;background:var(--gChrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 rgba(3,9,22,.9))}
+.latinPlate{font-family:"Orbitron",sans-serif;font-weight:900;font-style:italic;font-size:.95rem;letter-spacing:1.5px;padding:5px 15px;border-radius:9px;background:linear-gradient(180deg,#2a3444,#05070d);border:1px solid var(--line2);color:var(--ch2);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);direction:ltr}
+.tagChip{padding:5px 14px;border-radius:99px;font-size:.8rem;font-weight:800;color:#fff;background:var(--gBanner);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px -4px rgba(10,102,255,.8)}
+.tagChip.gold{background:linear-gradient(180deg,#ffd769,#f09c00);color:#3a2400}
+.appDesc{color:var(--mut);max-width:66ch;margin-bottom:16px}
+.chipList{display:flex;flex-wrap:wrap;gap:9px;list-style:none}
+.demoCard{position:relative;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,31,56,.72),rgba(9,17,34,.9));box-shadow:var(--shadow);overflow:hidden}
+.demoCard::before{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:linear-gradient(90deg,transparent,#2fd4ff 30%,#0a5cff 70%,transparent)}
+.demoCard.goldEdge::before{background:linear-gradient(90deg,transparent,#ffb020 30%,#0a5cff 75%,transparent)}
+.demoCard.flash{animation:flashCard 1.2s ease}
+@keyframes flashCard{0%,60%{box-shadow:0 0 0 2px var(--cyan),0 0 44px -4px rgba(47,212,255,.8)}}
+.demoTop{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line);background:rgba(7,13,29,.6)}
+.liveDot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(47,217,128,.7);animation:live 2s infinite}
+@keyframes live{70%{box-shadow:0 0 0 9px rgba(47,217,128,0)}}
+.demoTop b{font-size:.95rem}
+.demoTop .hint{color:var(--dim);font-size:.82rem}
+.demoBody{padding:22px}
+/* tabs */
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.tab{display:inline-flex;align-items:center;gap:9px;padding:10px 20px;border-radius:12px;font-weight:800;font-size:.92rem;color:var(--mut);border:1px solid transparent;transition:.2s}
+.tab .ic{width:18px;height:18px}
+.tab:hover{color:var(--ice);background:rgba(25,160,255,.08)}
+.tab.on{color:#fff;background:var(--gBtn);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px -6px rgba(10,102,255,.8)}
+.tabBadge{min-width:22px;height:22px;padding-inline:6px;border-radius:99px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:.75rem;font-weight:900;direction:ltr}
+.tab.on .tabBadge{background:rgba(255,255,255,.28)}
+/* stat chips */
+.statRow{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.statChip{flex:1;min-width:150px;display:flex;align-items:center;gap:12px;padding:13px 17px;border-radius:14px;border:1px solid var(--line);background:rgba(10,20,40,.7)}
+.statChip .ic{width:22px;height:22px;color:var(--cyan)}
+.statChip.warn .ic{color:var(--gold)}
+.statChip b{font-family:"Orbitron","Cairo",sans-serif;font-size:1.06rem;font-weight:700;display:block;line-height:1.3;direction:ltr;unicode-bidi:isolate;text-align:start}
+.statChip small{color:var(--dim);font-size:.74rem;font-weight:700;display:block;line-height:1.3}
+.statChip.warn b{color:#ffd769}
+/* toolbar / inputs */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.searchWrap{position:relative;flex:1;min-width:210px}
+.searchWrap .ic{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--dim);pointer-events:none}
+.inp,.sel{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,14,30,.9);color:var(--ink);transition:border-color .2s,box-shadow .2s;font-weight:600}
+.inp::placeholder{color:var(--dim);font-weight:500}
+.inp:focus,.sel:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(25,160,255,.22)}
+.searchWrap .inp{padding-inline-start:40px}
+.sel{appearance:none;-webkit-appearance:none;padding-inline-end:36px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232fd4ff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+[dir="rtl"] .sel{background-position:left 13px center}
+.sel option{background:#0c1729;color:var(--ink)}
+.toolbar .sel{width:auto;min-width:160px}
+input[type="number"]{-moz-appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none}
+.numIn{direction:ltr;text-align:center}
+.invalid{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(255,59,92,.22)!important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* new product form */
+.newForm{display:grid;grid-template-columns:2fr 1.2fr .8fr .9fr auto auto;gap:10px;padding:16px;border:1px dashed var(--line2);border-radius:14px;margin-bottom:16px;background:rgba(25,160,255,.05);animation:slideDown .3s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}}
+/* table */
+.tableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:rgba(7,13,29,.55)}
+.tbl{width:100%;border-collapse:collapse;min-width:620px}
+.tbl th{padding:12px 14px;text-align:start;font-size:.76rem;font-weight:800;color:var(--dim);letter-spacing:.4px;border-bottom:1px solid var(--line);background:rgba(10,20,40,.8);white-space:nowrap}
+.thBtn{display:inline-flex;align-items:center;gap:6px;color:inherit;font-weight:inherit;font-size:inherit;letter-spacing:inherit}
+.thBtn .ic{width:13px;height:13px;opacity:.55;transition:.2s}
+.thBtn:hover{color:var(--cyan)}
+th[aria-sort="ascending"] .thBtn{color:var(--cyan)}
+th[aria-sort="ascending"] .ic{opacity:1;transform:scaleY(-1)}
+th[aria-sort="descending"] .thBtn{color:var(--cyan)}
+th[aria-sort="descending"] .ic{opacity:1}
+.tbl td{padding:11px 14px;border-bottom:1px solid rgba(29,51,85,.5);font-size:.9rem;vertical-align:middle}
+.tbl tbody tr{transition:background .15s}
+.tbl tbody tr:hover{background:rgba(25,160,255,.06)}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr.newRow{animation:rowIn .8s ease}
+@keyframes rowIn{0%{background:rgba(47,217,128,.22)}}
+.pName{font-weight:800;line-height:1.4}
+.pCat{color:var(--dim);font-size:.73rem;font-weight:700}
+.sku{font-family:"Orbitron",sans-serif;font-size:.72rem;color:var(--ch3);letter-spacing:1px}
+.stepper{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:2px;background:rgba(7,14,30,.8)}
+.stBtn{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--cyan);transition:.15s}
+.stBtn:hover{background:rgba(25,160,255,.18)}
+.stBtn:active{transform:scale(.9)}
+.stBtn .ic{width:14px;height:14px}
+.stVal{min-width:34px;text-align:center;font-weight:900;font-size:.92rem;direction:ltr}
+.statusChip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.statusChip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.statusChip.ok{color:#7bf0b4;background:rgba(47,217,128,.12);border:1px solid rgba(47,217,128,.35)}
+.statusChip.low{color:#ffd769;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4)}
+.statusChip.out{color:#ff8ba0;background:rgba(255,59,92,.12);border:1px solid rgba(255,59,92,.4)}
+.rowBtns{display:flex;gap:6px}
+.rowBtn{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);color:var(--mut);transition:.15s;background:rgba(10,20,40,.6)}
+.rowBtn .ic{width:16px;height:16px}
+.rowBtn:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px -3px rgba(47,212,255,.6)}
+.rowBtn.danger:hover{color:#ff8ba0;border-color:var(--red);box-shadow:0 0 12px -3px rgba(255,59,92,.6)}
+.rowBtn:disabled{opacity:.32;cursor:not-allowed;box-shadow:none}
+.empty{padding:38px 20px;text-align:center;color:var(--dim)}
+.empty .ic{width:42px;height:42px;margin:0 auto 10px;opacity:.5}
+.empty b{display:block;color:var(--mut);font-size:.95rem}
+.empty small{font-size:.8rem}
+/* invoice */
+.billGrid{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.billForm{display:flex;flex-direction:column;gap:13px;padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(10,20,40,.6)}
+.field label{display:block;font-size:.78rem;font-weight:800;color:var(--mut);margin-bottom:6px}
+.addLineRow{display:grid;grid-template-columns:1fr 74px;gap:9px}
+.addLineRow .btn{grid-column:1/-1;justify-content:center}
+.billLines{min-width:0}
+.billFoot{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.totals{min-width:250px;flex:1;max-width:340px}
+.totRow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:.92rem;color:var(--mut)}
+.totRow b{color:var(--ink);font-weight:800}
+.totRow.grand{margin-top:8px;padding-top:12px;border-top:1px dashed var(--line2);font-size:1.05rem;color:var(--ink);font-weight:900}
+.totRow.grand b{font-family:"Orbitron","Cairo",sans-serif;font-size:1.35rem;background:var(--gBlueTxt);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* ============ WALLET ============ */
+.walletGrid{display:grid;grid-template-columns:340px 1fr 300px;grid-template-areas:"card list chart";gap:22px;align-items:start}
+.wCardCol{grid-area:card}.wListCol{grid-area:list}.wChartCol{grid-area:chart}
+.bankCard{position:relative;border-radius:18px;padding:20px 22px;min-height:196px;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#0e2a5e 0%,#0a5cff 52%,#19b6ff 100%);
+  border:1px solid rgba(191,233,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -14px 30px rgba(3,18,55,.55),0 18px 40px -14px rgba(10,102,255,.7)}
+.bankCard::after{content:"";position:absolute;top:-60%;inset-inline-start:-30%;width:55%;height:220%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,55%{transform:translateX(-160%) rotate(22deg)}85%,100%{transform:translateX(340%) rotate(22deg)}}
+.bcTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.bcChip{width:40px;height:30px;border-radius:6px;background:linear-gradient(160deg,#ffe08a,#ffb020 60%,#c77800);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);position:relative}
+.bcChip::after{content:"";position:absolute;inset:6px 5px;border:1px solid rgba(120,70,0,.55);border-radius:3px}
+.bcTop .ic{width:22px;height:22px;opacity:.85}
+.bcMono{width:52px;height:40px;opacity:.95}
+.bcNum{font-family:"Orbitron",sans-serif;font-size:1.02rem;letter-spacing:2.5px;direction:ltr;text-shadow:0 2px 3px rgba(3,15,45,.7);margin-bottom:14px}
+.bcBottom{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.bcHolder small{display:block;font-size:.66rem;opacity:.75;font-weight:700;letter-spacing:.5px}
+.bcHolder b{font-family:"Orbitron",sans-serif;font-size:.82rem;letter-spacing:1.5px;direction:ltr}
+.bcBal{text-align:end}
+.bcBal small{display:block;font-size:.68rem;opacity:.8;font-weight:700}
+.bcBal b{font-family:"Orbitron","Cairo",sans-serif;font-size:1.5rem;font-weight:900;direction:ltr;unicode-bidi:isolate;text-shadow:0 2px 6px rgba(3,15,45,.8);transition:color .3s}
+.bcBal b.neg{color:#ffb3c0}
+.bcBal b.pulse{animation:balPulse .6s ease}
+@keyframes balPulse{35%{transform:scale(1.12);text-shadow:0 0 22px rgba(255,255,255,.9)}}
+.curRow{display:flex;align-items:center;gap:10px;margin-top:14px}
+.curRow label{font-size:.76rem;font-weight:800;color:var(--dim);white-space:nowrap}
+.wTotals{display:flex;gap:10px;margin-top:14px}
+.wtChip{flex:1;padding:11px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(10,20,40,.7)}
+.wtChip small{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;color:var(--dim)}
+.wtChip small .ic{width:13px;height:13px}
+.wtChip b{font-family:"Orbitron","Cairo",sans-serif;font-size:1rem;direction:ltr;unicode-bidi:isolate;display:block;text-align:start}
+.wtChip.inc b{color:#7bf0b4}.wtChip.inc .ic{color:var(--green)}
+.wtChip.exp b{color:#ff8ba0}.wtChip.exp .ic{color:var(--red)}
+.wAdd{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(10,20,40,.6);display:flex;flex-direction:column;gap:11px}
+.wAdd > b{font-size:.9rem}
+.seg{display:flex;background:rgba(7,14,30,.9);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.segBtn{flex:1;padding:8px 10px;border-radius:8px;font-weight:800;font-size:.85rem;color:var(--mut);transition:.2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.segBtn .ic{width:15px;height:15px}
+.segBtn.on.exp{background:linear-gradient(180deg,#ff6d88,#e11d48);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.segBtn.on.inc{background:linear-gradient(180deg,#3ee08c,#0ea55c);color:#04220f;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.amtWrap{position:relative}
+.amtWrap .inp{padding-inline-end:58px;font-family:"Orbitron","Cairo",sans-serif;font-weight:700}
+.amtSym{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:var(--dim);font-weight:800;font-size:.82rem;pointer-events:none}
+/* tx list */
+.wListHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.wListHead b{font-size:.95rem}
+.fChips{display:flex;gap:6px}
+.fChip{padding:5px 13px;border-radius:99px;font-size:.76rem;font-weight:800;color:var(--mut);border:1px solid var(--line);transition:.2s}
+.fChip:hover{color:var(--ice)}
+.fChip.on{color:#fff;background:var(--gBtn);border-color:transparent;box-shadow:0 3px 10px -3px rgba(10,102,255,.8)}
+.txList{list-style:none;max-height:432px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-inline-end:6px}
+.tx{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;border:1px solid var(--line);background:rgba(10,20,40,.65);transition:border-color .2s,transform .2s}
+.tx:hover{border-color:var(--line2);transform:translateX(var(--tx,3px))}
+[dir="rtl"] .tx{--tx:-3px}
+.tx.newTx{animation:txIn .55s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes txIn{from{opacity:0;transform:translateY(-12px) scale(.96)}}
+.txIc{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;color:var(--c,#2fd4ff);background:color-mix(in srgb,var(--c,#2fd4ff) 14%,transparent);border:1px solid color-mix(in srgb,var(--c,#2fd4ff) 40%,transparent)}
+.txIc .ic{width:19px;height:19px}
+.txMain{flex:1;min-width:0}
+.txMain b{display:block;font-size:.88rem;line-height:1.4}
+.txMain small{color:var(--dim);font-size:.73rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txAmt{font-weight:900;font-size:.92rem;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.txAmt.inc{color:#7bf0b4}.txAmt.exp{color:#ff8ba0}
+.txDel{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--dim);opacity:0;transition:.2s;flex-shrink:0}
+.tx:hover .txDel,.txDel:focus-visible{opacity:1}
+.txDel:hover{color:#ff8ba0;background:rgba(255,59,92,.14)}
+.txDel .ic{width:15px;height:15px}
+@media (hover:none){.txDel{opacity:.7}}
+/* donut */
+.wChartCol{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(10,20,40,.6)}
+.wChartCol > b{font-size:.95rem;display:block;margin-bottom:14px}
+.donutWrap{position:relative;width:190px;margin:0 auto 16px}
+.donutWrap svg{width:100%;height:auto}
+.donutSeg{fill:none;stroke-width:20;transition:stroke-dasharray .7s cubic-bezier(.3,.7,.3,1),stroke-dashoffset .7s cubic-bezier(.3,.7,.3,1),stroke-width .2s,opacity .3s;cursor:pointer}
+.donutSeg:hover,.donutSeg.hl{stroke-width:25}
+.donutCenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.donutCenter b{font-family:"Orbitron","Cairo",sans-serif;font-size:1.05rem;direction:ltr;unicode-bidi:isolate;line-height:1.35}
+.donutCenter small{color:var(--dim);font-size:.7rem;font-weight:800}
+.legend{list-style:none;display:flex;flex-direction:column;gap:7px}
+.lgRow{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:9px;font-size:.8rem;transition:background .2s}
+.lgRow.hl{background:rgba(25,160,255,.1)}
+.lgDot{width:11px;height:11px;border-radius:4px;flex-shrink:0;box-shadow:0 0 8px -1px var(--c)}
+.lgRow span{flex:1;font-weight:700;color:var(--mut)}
+.lgRow b{direction:ltr;unicode-bidi:isolate;font-size:.78rem}
+.lgRow em{font-style:normal;color:var(--dim);font-size:.72rem;min-width:34px;text-align:end;direction:ltr}
+/* ============ FEATURES ============ */
+#features{background:radial-gradient(800px 420px at 50% 20%,rgba(47,212,255,.07),transparent 65%)}
+.featGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.featCard{position:relative;padding:26px 24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,31,56,.65),rgba(9,17,34,.85));transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
+.featCard::before{content:"";position:absolute;top:0;inset-inline:20%;height:1px;background:linear-gradient(90deg,transparent,rgba(191,233,255,.6),transparent)}
+.featCard:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:var(--glowB)}
+.fcIdx{position:absolute;top:16px;inset-inline-end:20px;font-family:"Orbitron",sans-serif;font-size:.8rem;font-weight:700;color:var(--dim);opacity:.7;direction:ltr}
+.fcIc{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;margin-bottom:16px;color:var(--cyan);background:linear-gradient(160deg,rgba(47,212,255,.16),rgba(10,102,255,.14));border:1px solid rgba(47,212,255,.35);box-shadow:0 8px 20px -8px rgba(10,140,255,.6)}
+.fcIc .ic{width:25px;height:25px}
+.featCard:nth-child(2) .fcIc{color:#7bf0b4;border-color:rgba(47,217,128,.4);background:linear-gradient(160deg,rgba(47,217,128,.14),rgba(10,102,255,.1))}
+.featCard:nth-child(3) .fcIc{color:#ffd769;border-color:rgba(255,176,32,.4);background:linear-gradient(160deg,rgba(255,176,32,.14),rgba(10,102,255,.1))}
+.featCard:nth-child(4) .fcIc{color:var(--violet);border-color:rgba(139,123,255,.45);background:linear-gradient(160deg,rgba(139,123,255,.16),rgba(10,102,255,.1))}
+.featCard:nth-child(5) .fcIc{color:var(--magenta);border-color:rgba(255,77,141,.4);background:linear-gradient(160deg,rgba(255,77,141,.14),rgba(10,102,255,.1))}
+.featCard h4{font-size:1.08rem;font-weight:900;margin-bottom:7px}
+.featCard p{color:var(--mut);font-size:.88rem}
+/* ============ RELEASES ============ */
+#releases{background:radial-gradient(900px 500px at 50% 100%,rgba(10,80,220,.1),transparent 65%)}
+.relGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.relCard{position:relative;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,31,56,.7),rgba(9,17,34,.9));padding:26px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.relCard::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,#2fd4ff,#0a5cff)}
+.relCard.gold::before{background:linear-gradient(90deg,#ffb020,#0a5cff)}
+.relCard:hover{transform:translateY(-4px);box-shadow:var(--glowB)}
+.relHead{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.relBadge{width:86px;flex-shrink:0}
+.relBadge svg{width:100%;height:auto;filter:drop-shadow(0 8px 16px rgba(5,20,55,.7))}
+.relHead h3{font-size:1.2rem;font-weight:900;line-height:1.35}
+.relHead .latinPlate{font-size:.7rem;padding:3px 10px;display:inline-block;margin-top:4px}
+.verPlate{margin-inline-start:auto;font-family:"Orbitron",sans-serif;font-weight:900;font-size:.95rem;padding:8px 15px;border-radius:11px;color:#fff;background:var(--gBanner);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px -5px rgba(10,102,255,.8);direction:ltr;white-space:nowrap}
+.relCard.gold .verPlate{background:linear-gradient(180deg,#ffd769,#f09c00);color:#3a2400}
+.metaRow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.metaChip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:.74rem;font-weight:800;color:var(--mut);border:1px solid var(--line);background:rgba(7,14,30,.7)}
+.metaChip .ic{width:13px;height:13px;color:var(--cyan)}
+.metaChip .num{font-size:.74rem}
+.clList{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px}
+.clList li{display:flex;gap:10px;font-size:.87rem;color:var(--mut);line-height:1.6}
+.clList .ic{width:16px;height:16px;color:var(--green);margin-top:5px}
+.relActs{display:flex;gap:10px;flex-wrap:wrap}
+/* ============ FAQ ============ */
+.faqList{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faqItem{border:1px solid var(--line);border-radius:15px;background:rgba(12,23,41,.7);overflow:hidden;transition:border-color .25s}
+.faqItem.open{border-color:var(--line2);box-shadow:0 8px 26px -14px rgba(10,102,255,.5)}
+.faqQ{width:100%;display:flex;align-items:center;gap:14px;padding:18px 22px;font-weight:800;font-size:.98rem;text-align:start;transition:color .2s}
+.faqQ:hover{color:var(--ice)}
+.faqQ .ic{width:18px;height:18px;color:var(--cyan);transition:transform .3s;margin-inline-start:auto}
+.faqItem.open .faqQ .ic{transform:rotate(180deg)}
+.faqA{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.3,.7,.3,1)}
+.faqItem.open .faqA{grid-template-rows:1fr}
+.faqA > div{overflow:hidden}
+.faqA p{padding:0 22px 20px;color:var(--mut);font-size:.9rem}
+/* ============ CONTACT ============ */
+#contact{background:radial-gradient(800px 460px at 50% 0%,rgba(10,80,220,.13),transparent 65%)}
+.ctGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
+.ctInfo{padding:28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(16,31,56,.8),rgba(9,17,34,.9));position:relative;overflow:hidden}
+.ctInfo::before{content:"";position:absolute;top:-40%;inset-inline-end:-30%;width:70%;height:90%;border-radius:50%;background:radial-gradient(circle,rgba(10,110,255,.25),transparent 70%);filter:blur(20px)}
+.infoRow{position:relative;display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid rgba(29,51,85,.5)}
+.infoRow:last-of-type{border-bottom:0}
+.infoRow .fcIc{width:46px;height:46px;margin:0;flex-shrink:0}
+.infoRow .fcIc .ic{width:21px;height:21px}
+.infoRow small{display:block;color:var(--dim);font-size:.74rem;font-weight:800}
+.infoRow b,.infoRow a{font-size:.95rem;font-weight:800;color:var(--ink)}
+.infoRow a:hover{color:var(--cyan)}
+.ctForm{padding:28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,31,56,.7),rgba(9,17,34,.9));display:flex;flex-direction:column;gap:15px}
+.ctForm .field{flex:1}
+.ctRow{display:flex;gap:14px}
+textarea.inp{min-height:130px;resize:vertical;line-height:1.7}
+/* ============ FOOTER ============ */
+footer{position:relative;z-index:1;border-top:1px solid var(--line);background:rgba(5,9,20,.9);padding:56px 0 0;margin-top:40px}
+.ftGrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:40px}
+.ftBrand .wordmark{font-size:1.6rem}
+.ftBrand p{color:var(--mut);font-size:.9rem;margin:12px 0 18px;max-width:34ch}
+.socialRow{display:flex;gap:10px}
+.socialBtn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:.2s;background:rgba(12,23,41,.7)}
+.socialBtn:hover{color:var(--cyan);border-color:var(--cyan);box-shadow:var(--glowB);transform:translateY(-2px)}
+.socialBtn .ic{width:19px;height:19px}
+.ftCol h5{font-size:.85rem;font-weight:900;color:var(--ch3);letter-spacing:.6px;margin-bottom:14px}
+.ftLinks{list-style:none;display:flex;flex-direction:column;gap:9px}
+.ftLinks a,.ftLinks button{color:var(--mut);font-size:.9rem;font-weight:700;transition:color .2s;display:inline-flex;align-items:center;gap:8px;text-align:start}
+.ftLinks a:hover,.ftLinks button:hover{color:var(--cyan)}
+.ftLinks .ic{width:14px;height:14px;color:var(--blue2)}
+.ftBottom{border-top:1px solid var(--line);padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ftBottom small{color:var(--dim);font-size:.8rem;font-weight:700}
+.hostChip{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:99px;border:1px solid var(--line);font-size:.74rem;font-weight:800;color:var(--mut)}
+.hostChip .ic{width:14px;height:14px;color:var(--cyan)}
+.hostChip .num{font-size:.74rem;color:var(--ice)}
+#backTop{position:fixed;bottom:24px;inset-inline-end:24px;z-index:70;width:48px;height:48px;border-radius:14px;background:var(--gBtn);color:#fff;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 28px -8px rgba(10,102,255,.8);opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s}
+#backTop.show{opacity:1;transform:none;pointer-events:auto}
+#backTop:hover{filter:brightness(1.12)}
+#backTop .ic{width:20px;height:20px}
+/* ============ TOASTS ============ */
+.toastWrap{position:fixed;bottom:24px;inset-inline-start:24px;z-index:110;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 48px))}
+.toast{position:relative;display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;background:rgba(10,20,40,.96);border:1px solid var(--line2);box-shadow:0 16px 40px -12px rgba(0,0,0,.85);overflow:hidden;animation:toastIn .4s cubic-bezier(.2,.8,.3,1.2);backdrop-filter:blur(8px)}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.95)}}
+.toast.out{animation:toastOut .3s ease forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.95)}}
+.tIc{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0}
+.tIc .ic{width:17px;height:17px}
+.toast.ok .tIc{color:#7bf0b4;background:rgba(47,217,128,.15);border:1px solid rgba(47,217,128,.4)}
+.toast.info .tIc{color:var(--cyan);background:rgba(47,212,255,.13);border:1px solid rgba(47,212,255,.4)}
+.toast.warn .tIc{color:#ffd769;background:rgba(255,176,32,.13);border:1px solid rgba(255,176,32,.4)}
+.toast.danger .tIc{color:#ff8ba0;background:rgba(255,59,92,.13);border:1px solid rgba(255,59,92,.4)}
+.tMsg{flex:1;font-size:.86rem;font-weight:700;line-height:1.5}
+.tUndo{padding:6px 14px;border-radius:9px;font-size:.78rem;font-weight:900;color:#fff;background:var(--gBtn);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);white-space:nowrap}
+.tUndo:hover{filter:brightness(1.12)}
+.tX{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--dim);flex-shrink:0}
+.tX:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.tX .ic{width:13px;height:13px}
+.tBar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:linear-gradient(90deg,#2fd4ff,#0a5cff);animation:tbar linear forwards}
+@keyframes tbar{from{width:100%}to{width:0}}
+/* ============ MODAL ============ */
+#overlay{position:fixed;inset:0;z-index:100;background:rgba(3,6,14,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:22px;opacity:0;transition:opacity .25s;overflow-y:auto}
+#overlay.show{opacity:1}
+.modal{position:relative;width:min(680px,100%);max-height:calc(100svh - 44px);overflow-y:auto;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,#101f38,#0a1428);box-shadow:0 0 0 1px rgba(47,212,255,.15),0 40px 90px -20px rgba(0,0,0,.9);padding:30px;transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.3,1.1)}
+#overlay.show .modal{transform:none}
+#mClose{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:.2s;background:rgba(7,14,30,.7);z-index:2}
+#mClose:hover{color:#fff;border-color:var(--red);box-shadow:0 0 14px -3px rgba(255,59,92,.6)}
+#mClose .ic{width:17px;height:17px}
+.mHead{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding-inline-end:44px}
+.mHead .relBadge{width:74px}
+.mHead h3{font-size:1.3rem;font-weight:900;line-height:1.4}
+.mMeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.mSection{font-size:.82rem;font-weight:900;color:var(--cyan);letter-spacing:.5px;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.mSection .ic{width:15px;height:15px}
+.mActs{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.invPaper{border:1px solid var(--line2);border-radius:14px;background:rgba(7,13,29,.6);padding:22px;margin-top:6px}
+.invTop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--line2)}
+.invTop .wordmark{font-size:1.35rem}
+.invMeta{text-align:end;font-size:.8rem;color:var(--mut)}
+.invMeta b{display:block;font-family:"Orbitron",sans-serif;color:var(--ice);font-size:.95rem;direction:ltr}
+.invClient{font-size:.9rem;margin-bottom:14px;color:var(--mut)}
+.invClient b{color:var(--ink)}
+.invTbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.invTbl th{text-align:start;padding:8px 10px;color:var(--dim);font-size:.72rem;border-bottom:1px solid var(--line2)}
+.invTbl td{padding:8px 10px;border-bottom:1px solid rgba(29,51,85,.4)}
+.invTots{margin-top:14px;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.invTots .totRow{width:min(280px,100%)}
+.invThanks{margin-top:16px;text-align:center;color:var(--dim);font-size:.78rem;font-weight:700}
+.statusIssued{display:inline-flex;align-items:center;gap:7px;padding:4px 13px;border-radius:99px;font-size:.74rem;font-weight:900;color:#7bf0b4;background:rgba(47,217,128,.12);border:1px solid rgba(47,217,128,.4)}
+.statusIssued .ic{width:13px;height:13px}
+/* noscript */
+.noscript{position:relative;z-index:5;background:#3a2400;color:#ffd769;text-align:center;padding:12px 20px;font-weight:800;font-size:.9rem}
+/* ============ RESPONSIVE ============ */
+@media (max-width:1120px){
+  .walletGrid{grid-template-columns:1fr 1fr;grid-template-areas:"card chart" "list list"}
+  .featGrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  .navLinks{display:none}
+  #burger{display:grid}
+  .navPanel{display:flex}
+  .heroGrid{grid-template-columns:1fr;gap:30px;text-align:center}
+  .heroCopy{margin-inline:auto}
+  .heroCtas{justify-content:center}
+  .heroSub{margin-inline:auto}
+  .logoStage{order:-1;margin-top:8px}
+  .monoWrap{width:min(72vw,330px)}
+  .floatChip{display:none}
+  .heroStats{grid-template-columns:repeat(2,1fr)}
+  .hStat:nth-child(3)::before{display:none}
+  .hStat:nth-child(n+3){border-top:1px solid var(--line)}
+  .appHead{grid-template-columns:170px 1fr;gap:22px}
+  .relGrid{grid-template-columns:1fr}
+  .ctGrid{grid-template-columns:1fr}
+  .scrollHint{display:none}
+}
+@media (max-width:860px){
+  .billGrid{grid-template-columns:1fr}
+  .newForm{grid-template-columns:1fr 1fr}
+  .ftGrid{grid-template-columns:1fr 1fr}
+  .ftBrand{grid-column:1/-1}
+}
+@media (max-width:760px){
+  section{padding:72px 0}
+  .walletGrid{grid-template-columns:1fr;grid-template-areas:"card" "chart" "list"}
+  .appHead{grid-template-columns:1fr;text-align:center}
+  .badgeWrap{width:180px;margin-inline:auto}
+  .appTitleRow,.chipList{justify-content:center}
+  .appDesc{margin-inline:auto}
+  .featGrid{grid-template-columns:1fr}
+  .demoBody{padding:16px}
+  .ctRow{flex-direction:column;gap:15px}
+  .toastWrap{inset-inline:16px;max-width:none}
+  .billFoot{flex-direction:column;align-items:stretch}
+  .totals{max-width:none}
+  #ivIssue{justify-content:center}
+}
+@media (max-width:600px){
+  .navActs .btn{display:none}
+  .tbl{min-width:520px}
+  .tbl .hideSm{display:none}
+  .langBtn{padding:5px 8px}
+  .brand .wordmark{font-size:1.1rem}
+  .modal{padding:22px 18px}
+  .statChip{min-width:calc(50% - 6px)}
+}
+@media (max-width:460px){
+  .wrap{padding-inline:16px}
+  .heroStats{grid-template-columns:1fr 1fr}
+  .newForm{grid-template-columns:1fr}
+  .heroCtas .btn{flex:1;justify-content:center}
+  .fChips{width:100%}
+}
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .mqTrack{animation:none}
+}
+/* print */
+@media print{
+  .navBar,.navPanel,.bg,.grain,#progress,#backTop,.toastWrap,#overlay,.mq,.floor,#heroFx,.scrollHint,.divider{display:none!important}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG DEFS: gradients, icons, brand symbols ============ -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+  <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#dfe7f0"/><stop offset=".5" stop-color="#97a7bb"/><stop offset=".56" stop-color="#6a7b90"/><stop offset=".76" stop-color="#e6edf5"/><stop offset="1" stop-color="#b9c6d6"/>
+  </linearGradient>
+  <linearGradient id="gChromeV" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cdd8e6"/><stop offset=".55" stop-color="#8fa0b5"/><stop offset="1" stop-color="#e8eef6"/>
+  </linearGradient>
+  <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4dc3ff"/><stop offset=".5" stop-color="#0f7bff"/><stop offset="1" stop-color="#0a4fd6"/>
+  </linearGradient>
+  <linearGradient id="gBlueD" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#19b6ff"/><stop offset=".6" stop-color="#0a5cff"/><stop offset="1" stop-color="#083a9e"/>
+  </linearGradient>
+  <linearGradient id="gSwoosh" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7fd8ff"/><stop offset=".55" stop-color="#19a0ff"/><stop offset="1" stop-color="#0a5cff"/>
+  </linearGradient>
+  <linearGradient id="gCyan" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c9f4ff"/><stop offset="1" stop-color="#19b6ff"/>
+  </linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#c77800"/>
+  </linearGradient>
+  <linearGradient id="gCarton" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f5b45a"/><stop offset="1" stop-color="#d98a26"/>
+  </linearGradient>
+  <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3444"/><stop offset="1" stop-color="#05070d"/>
+  </linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a5a74"/><stop offset="1" stop-color="#131c2e"/>
+  </linearGradient>
+  <radialGradient id="gLaser" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#ff5c74"/><stop offset=".5" stop-color="#ff1e3c"/><stop offset="1" stop-color="#ff1e3c" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="fGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- ===== icons ===== -->
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-chevD" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-arrowUp" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M4 5v14M8 5v14M12 5v14M16 5v14M20 5v14" stroke-width="1.6"/><path d="M6 5v14M14 5v14" stroke-width="2.6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h6M10 16h6"/></symbol>
+  <symbol id="i-filePlus" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M12 11v6M9 14h6"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 16H3v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6h-4M7 13h10v8H7z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v4h16v-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-sndOn" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-sndOff" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4zM17 9l5 6M22 9l-5 6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3zM9 12l2 2 4-4"/></symbol>
+  <symbol id="i-wifiOff" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 13.5a6 6 0 0 1 5-1.5M5 10a10 10 0 0 1 4-2.3M12 5c3.5 0 7 1.2 9.5 3.5M12 18h.01"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 13a8 8 0 0 0 14.9 3M20 4v4h-4M4 20v-4h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18c-3-3.5-3-14.5 0-18z"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14a8 8 0 0 1 16 0M3 14h4v6H4a1 1 0 0 1-1-1v-5zM21 14h-4v6h3a1 1 0 0 0 1-1v-5z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6zM21 10h-6a2 2 0 0 0 0 4h6M16.5 12h.01"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9V3zM15 3a6 6 0 0 1 6 6h-6V3z"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 10h16l-2 9H6l-2-9zM9 10l3-6 3 6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16H3v-4l2-5h14l2 5v4h-2M7 16h10"/><circle cx="7.5" cy="16.5" r="1.7"/><circle cx="16.5" cy="16.5" r="1.7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 6l10 6-10 6z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 4h7l9 9-7 7-9-9V4z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.8 0-3 .9-3 2s1 1.6 3 2 3 .9 3 2-1.2 2-3 2c-1.3 0-2.4-.5-3-1.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1 6.1-5.5-2.9-5.5 2.9 1-6.1L3 9.5l6.3-.9L12 3z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5l8-1.1v7.1H3V5.5zM13 4.1L21 3v8.5h-8V4.1zM3 12.5h8v7.1l-8-1.1v-6zM13 12.5h8V21l-8-1.1v-7.4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0H7zM7.5 10v7a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5v-7M4.5 10.5v5M19.5 10.5v5M9.5 18.5v2.5M14.5 18.5v2.5M8.5 5.5L7 3.5M15.5 5.5L17 3.5M10 7.5h.01M14 7.5h.01"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.7 12.9c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.86-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2-.05 1.7-.8 3.2-.8s1.9.8 3.2.77c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.03-.01-2.5-1-2.5-3.8zM14.4 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.65-2.8 1.4-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.8-1.4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 10h9a5 5 0 1 1 0 10h-3M4 10l4-4M4 10l4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 19 18H7z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M8.5 9.5a5 5 0 0 1 0 5M11.5 7.5a8 8 0 0 1 0 9M14.5 5.5a11 11 0 0 1 0 13"/></symbol>
+
+  <!-- ===== EP monogram ===== -->
+  <symbol id="sym-ep" viewBox="0 0 560 430">
+    <ellipse cx="280" cy="392" rx="180" ry="16" fill="#0a5cff" opacity=".22"/>
+    <g filter="url(#fGlow)">
+      <path d="M92 196 C140 62 384 18 506 92 C420 56 224 66 152 172 Z" fill="url(#gSwoosh)"/>
+      <path d="M470 246 C424 380 178 424 56 350 C144 386 340 376 410 268 Z" fill="url(#gSwoosh)"/>
+    </g>
+    <path d="M110 182 C160 76 370 40 480 96" fill="none" stroke="#bfe9ff" stroke-width="2.5" opacity=".7"/>
+    <path d="M452 262 C404 366 200 400 92 348" fill="none" stroke="#bfe9ff" stroke-width="2.5" opacity=".6"/>
+    <!-- e -->
+    <g transform="translate(205,218) skewX(-13)">
+      <path d="M96 42 A106 82 0 1 1 104 -12 L -102 -12" fill="none" stroke="#0a1428" stroke-width="42" stroke-linecap="round" opacity=".9"/>
+      <path d="M96 42 A106 82 0 1 1 104 -12 L -102 -12" fill="none" stroke="url(#gChrome)" stroke-width="32" stroke-linecap="round"/>
+      <path d="M84 36 A92 70 0 1 1 90 -10 L -88 -10" fill="none" stroke="url(#gCyan)" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      <path d="M-96 -34 A100 78 0 0 1 60 -74" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <!-- P -->
+    <g transform="translate(318,112) skewX(-7)">
+      <path d="M22 252 L62 6 H192 L232 46 V138 L192 178 H104 L84 252 Z M112 62 H166 L182 78 V108 L166 124 H98 Z" fill="#0a1428" fill-rule="evenodd" transform="translate(6,8)" opacity=".85"/>
+      <path d="M22 252 L62 6 H192 L232 46 V138 L192 178 H104 L84 252 Z M112 62 H166 L182 78 V108 L166 124 H98 Z" fill="url(#gBlueD)" fill-rule="evenodd" stroke="#bfe9ff" stroke-width="3.5"/>
+      <path d="M66 14 H188 L224 50" fill="none" stroke="#9fe2ff" stroke-width="5" opacity=".9"/>
+      <path d="M56 196 L172 74" stroke="url(#gCyan)" stroke-width="15" stroke-linecap="round"/>
+      <path d="M56 196 L172 74" stroke="#eafaff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g fill="#ffffff">
+      <path d="M150 96l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" opacity=".95"><animate attributeName="opacity" values=".95;.2;.95" dur="3.2s" repeatCount="indefinite"/></path>
+      <path d="M470 150l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".8"><animate attributeName="opacity" values=".8;.15;.8" dur="4.1s" repeatCount="indefinite"/></path>
+      <path d="M110 300l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".7"><animate attributeName="opacity" values=".7;.1;.7" dur="3.7s" repeatCount="indefinite"/></path>
+    </g>
+  </symbol>
+
+  <!-- ===== EasyStock badge ===== -->
+  <symbol id="sym-stock" viewBox="0 0 320 310">
+    <path d="M40 120 C70 40 220 16 292 62 C230 36 110 46 66 108 Z" fill="url(#gSwoosh)" filter="url(#fGlow)"/>
+    <path d="M282 160 C258 232 130 254 60 214 C112 234 214 226 252 172 Z" fill="url(#gSwoosh)" opacity=".9"/>
+    <use href="#sym-ep" x="82" y="4" width="160" height="123"/>
+    <!-- warehouse -->
+    <g transform="translate(148,118)">
+      <rect x="0" y="38" width="140" height="92" fill="#e9eef5" stroke="#9fb0c4" stroke-width="2"/>
+      <g stroke="#c6d0dd" stroke-width="2"><path d="M14 42v84M28 42v84M112 42v84M126 42v84"/></g>
+      <path d="M-12 40 L70 -2 L152 40 Z" fill="url(#gBlueD)" stroke="#bfe9ff" stroke-width="2.5"/>
+      <rect x="34" y="56" width="76" height="74" fill="#0a1428" stroke="#19b6ff" stroke-width="3"/>
+      <path d="M34 82h76M34 106h76" stroke="#19b6ff" stroke-width="2.5"/>
+      <g fill="url(#gCarton)" stroke="#8a5a14" stroke-width="1.4">
+        <rect x="40" y="66" width="16" height="14"/><rect x="60" y="68" width="14" height="12"/><rect x="82" y="64" width="18" height="16"/>
+        <rect x="44" y="90" width="18" height="14"/><rect x="70" y="92" width="16" height="12"/><rect x="90" y="88" width="14" height="16"/>
+        <rect x="48" y="114" width="16" height="14"/><rect x="72" y="116" width="20" height="12"/>
+      </g>
+    </g>
+    <!-- carton stack -->
+    <g stroke="#8a5a14" stroke-width="1.6">
+      <rect x="26" y="150" width="52" height="42" fill="url(#gCarton)"/>
+      <rect x="40" y="112" width="46" height="38" fill="url(#gCarton)"/>
+      <rect x="80" y="156" width="48" height="38" fill="url(#gCarton)"/>
+      <path d="M52 150v42M63 112v38M104 156v38" stroke="#f7d9a8" stroke-width="4"/>
+    </g>
+    <g stroke="#1c1206" stroke-width="1.6"><path d="M32 168v14M36 168v14M40 168v14M45 168v14M49 168v14"/><path d="M88 170v14M92 170v14M97 170v14M101 170v14"/></g>
+    <!-- scanner -->
+    <g transform="translate(96,132)">
+      <path d="M0 14 Q0 2 14 2 H50 Q60 2 60 12 V26 Q60 34 50 34 H36 L30 66 Q29 72 22 72 H14 Q8 72 9 65 L14 34 Q0 32 0 22 Z" fill="url(#gSteel)" stroke="#0a0f1c" stroke-width="2"/>
+      <path d="M6 8 Q10 5 16 5 H48" stroke="#8fa0b5" stroke-width="2.5" fill="none"/>
+      <circle cx="52" cy="18" r="7" fill="url(#gLaser)"/>
+      <circle cx="52" cy="18" r="3" fill="#ff5c74"><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
+      <path d="M58 18 L96 30" stroke="#ff1e3c" stroke-width="2" opacity=".8"><animate attributeName="opacity" values=".8;.2;.8" dur="1.6s" repeatCount="indefinite"/></path>
+    </g>
+    <!-- barcode tag -->
+    <g transform="translate(258,158) rotate(6)">
+      <rect x="0" y="0" width="46" height="60" rx="5" fill="#f2f5f9" stroke="#9fb0c4" stroke-width="2"/>
+      <g stroke="#101826" stroke-width="2"><path d="M8 10v32M13 10v32M17 10v32M22 10v32M26 10v32M31 10v32M36 10v32"/></g>
+      <path d="M8 48h30" stroke="#647a9c" stroke-width="3"/>
+    </g>
+    <!-- banner -->
+    <path d="M18 226 Q160 204 302 226 L294 272 Q160 292 26 272 Z" fill="url(#gBlueD)" stroke="#bfe9ff" stroke-width="3"/>
+    <path d="M26 230 Q160 210 294 230" fill="none" stroke="#9fe2ff" stroke-width="2.5" opacity=".8"/>
+    <text x="160" y="256" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="34" fill="#ffffff" stroke="#06265e" stroke-width="5" paint-order="stroke">المخزون</text>
+    <path d="M64 266 L256 266 L246 296 L74 296 Z" fill="url(#gPlate)" stroke="#3a4a63" stroke-width="2"/>
+    <text x="160" y="289" text-anchor="middle" font-family="Orbitron,Cairo,sans-serif" font-weight="900" font-style="italic" font-size="21" fill="url(#gChromeV)" letter-spacing="3">STOCK</text>
+    <path d="M60 300 C130 310 220 308 284 296 C220 316 120 316 60 300 Z" fill="url(#gSwoosh)"/>
+  </symbol>
+
+  <!-- ===== EasyWallet badge ===== -->
+  <symbol id="sym-wallet" viewBox="0 0 320 310">
+    <path d="M40 120 C70 40 220 16 292 62 C230 36 110 46 66 108 Z" fill="url(#gSwoosh)" filter="url(#fGlow)"/>
+    <path d="M282 160 C258 232 130 254 60 214 C112 234 214 226 252 172 Z" fill="url(#gSwoosh)" opacity=".9"/>
+    <use href="#sym-ep" x="82" y="4" width="160" height="123"/>
+    <!-- cards peeking -->
+    <g transform="translate(120,118)">
+      <rect x="14" y="0" width="78" height="34" rx="5" transform="rotate(-8 53 17)" fill="#e9eef5" stroke="#9fb0c4" stroke-width="2"/>
+      <rect x="30" y="4" width="78" height="34" rx="5" transform="rotate(4 69 21)" fill="url(#gCyan)" stroke="#0a5cff" stroke-width="2"/>
+      <rect x="36" y="14" width="60" height="6" transform="rotate(4 66 17)" fill="#0a1428" opacity=".65"/>
+    </g>
+    <!-- receipt -->
+    <g transform="translate(238,140) rotate(8)">
+      <path d="M0 6 L6 0 L12 6 L18 0 L24 6 L30 0 L36 6 L42 0 L48 6 V78 H0 Z" fill="#f2f5f9" stroke="#9fb0c4" stroke-width="2"/>
+      <g stroke="#8fa0b5" stroke-width="3"><path d="M8 20h32M8 32h32M8 44h24M8 56h32"/></g>
+      <path d="M8 68h18" stroke="#0a5cff" stroke-width="3.5"/>
+    </g>
+    <!-- coins -->
+    <g>
+      <g fill="url(#gGold)" stroke="#8a5a00" stroke-width="1.6">
+        <ellipse cx="52" cy="196" rx="24" ry="8"/><rect x="28" y="176" width="48" height="20"/><ellipse cx="52" cy="176" rx="24" ry="8"/>
+        <rect x="28" y="160" width="48" height="16"/><ellipse cx="52" cy="160" rx="24" ry="8"/>
+        <ellipse cx="88" cy="200" rx="22" ry="7"/><rect x="66" y="184" width="44" height="16"/><ellipse cx="88" cy="184" rx="22" ry="7"/>
+      </g>
+      <circle cx="104" cy="182" r="26" fill="url(#gGold)" stroke="#8a5a00" stroke-width="2.5"/>
+      <circle cx="104" cy="182" r="19" fill="none" stroke="#8a5a00" stroke-width="1.8" opacity=".7"/>
+      <text x="104" y="192" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="27" fill="#7a4d00">$</text>
+    </g>
+    <!-- wallet -->
+    <g transform="translate(112,146)">
+      <rect x="0" y="10" width="140" height="76" rx="14" fill="url(#gBlueD)" stroke="#0a2a66" stroke-width="3"/>
+      <path d="M0 30 Q0 12 18 12 H120 Q136 12 138 26" fill="none" stroke="#9fe2ff" stroke-width="2.5" opacity=".8"/>
+      <path d="M6 22 H134 M6 74 H134" stroke="#bfe9ff" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>
+      <path d="M96 34 H140 V62 H96 Q86 62 86 48 Q86 34 96 34 Z" fill="url(#gBlue)" stroke="#0a2a66" stroke-width="2.5"/>
+      <circle cx="102" cy="48" r="7" fill="url(#gChromeV)" stroke="#5d6f86" stroke-width="1.6"/>
+    </g>
+    <!-- banner -->
+    <path d="M18 226 Q160 204 302 226 L294 272 Q160 292 26 272 Z" fill="url(#gBlueD)" stroke="#bfe9ff" stroke-width="3"/>
+    <path d="M26 230 Q160 210 294 230" fill="none" stroke="#9fe2ff" stroke-width="2.5" opacity=".8"/>
+    <text x="160" y="256" text-anchor="middle" font-family="Cairo,sans-serif" font-weight="900" font-size="34" fill="#ffffff" stroke="#06265e" stroke-width="5" paint-order="stroke">المحفظة</text>
+    <path d="M64 266 L256 266 L246 296 L74 296 Z" fill="url(#gPlate)" stroke="#3a4a63" stroke-width="2"/>
+    <text x="160" y="289" text-anchor="middle" font-family="Orbitron,Cairo,sans-serif" font-weight="900" font-style="italic" font-size="21" fill="url(#gChromeV)" letter-spacing="3">WALLET</text>
+    <path d="M60 300 C130 310 220 308 284 296 C220 316 120 316 60 300 Z" fill="url(#gSwoosh)"/>
+  </symbol>
+
+  <symbol id="sym-swoosh" viewBox="0 0 1440 90">
+    <path d="M0 62 C360 12 1080 12 1440 62 C1080 34 360 34 0 62 Z" fill="url(#gSwoosh)"/>
+    <path d="M120 56 C480 24 960 24 1320 56" fill="none" stroke="#bfe9ff" stroke-width="1.6" opacity=".55"/>
+  </symbol>
+</defs>
+</svg>
+
+<a class="skip" href="#apps" data-i18n="skip">تخطَّ إلى المحتوى</a>
+<noscript><div class="noscript">هذه الصفحة تحتاج جافاسكربت للتجارب الحيّة · Cette page nécessite JavaScript · This page requires JavaScript.</div></noscript>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="navBar" id="navBar">
+  <div class="navInner">
+    <a class="brand" href="#home" aria-label="Easy Prog">
+      <svg viewBox="0 0 560 430" aria-hidden="true"><use href="#sym-ep"/></svg>
+      <span class="wordmark"><b class="wmEasy">Easy</b><b class="wmProg">Prog</b></span>
+    </a>
+    <nav class="navLinks" aria-label="Main">
+      <a class="navLink on" href="#home" data-i18n="nav.home">الرئيسية</a>
+      <a class="navLink" href="#apps" data-i18n="nav.apps">التطبيقات</a>
+      <a class="navLink" href="#features" data-i18n="nav.features">المزايا</a>
+      <a class="navLink" href="#releases" data-i18n="nav.releases">الإصدارات</a>
+      <a class="navLink" href="#faq" data-i18n="nav.faq">الأسئلة</a>
+      <a class="navLink" href="#contact" data-i18n="nav.contact">تواصل</a>
+    </nav>
+    <div class="navActs">
+      <div class="langSeg" role="group" id="langSeg" data-i18n-title="nav.lang" aria-label="اللغة">
+        <button class="langBtn on" data-lang="ar" aria-pressed="true">ع</button>
+        <button class="langBtn" data-lang="fr" aria-pressed="false">FR</button>
+        <button class="langBtn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="sndBtn" id="sndBtn" aria-pressed="true" data-i18n-title="sound.title" aria-label="الصوت">
+        <svg class="ic" id="sndOn"><use href="#i-sndOn"/></svg>
+        <svg class="ic hide" id="sndOff"><use href="#i-sndOff"/></svg>
+      </button>
+      <a class="btn primary sm" href="#apps"><svg class="ic"><use href="#i-bolt"/></svg><span data-i18n="nav.cta">جرّب الآن</span></a>
+      <button id="burger" data-i18n-title="nav.menu" aria-label="القائمة" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="navPanel" id="navPanel">
+  <a class="navLink" href="#home" data-i18n="nav.home">الرئيسية</a>
+  <a class="navLink" href="#apps" data-i18n="nav.apps">التطبيقات</a>
+  <a class="navLink" href="#features" data-i18n="nav.features">المزايا</a>
+  <a class="navLink" href="#releases" data-i18n="nav.releases">الإصدارات</a>
+  <a class="navLink" href="#faq" data-i18n="nav.faq">الأسئلة</a>
+  <a class="navLink" href="#contact" data-i18n="nav.contact">تواصل</a>
+  <a class="btn primary" href="#apps"><svg class="ic"><use href="#i-bolt"/></svg><span data-i18n="nav.cta">جرّب الآن</span></a>
+</div>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <canvas id="heroFx" aria-hidden="true"></canvas>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="heroGrid">
+      <div class="heroCopy">
+        <div class="heroBadge rise" style="--d:.05s"><span class="chip"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="hero.badge">إصدارات 2026 متاحة الآن</span></span></div>
+        <span class="heroKicker rise" style="--d:.12s" data-i18n="hero.kicker">شركة إيزي بروغ للبرمجيات</span>
+        <h1 class="heroTitle rise" style="--d:.2s">
+          <span class="l1" data-i18n="hero.t1">صلابة المعدن.</span>
+          <span class="l2" data-i18n="hero.t2">سهولة الاستخدام.</span>
+        </h1>
+        <p class="heroSub rise" style="--d:.3s" data-i18n="hero.sub">إيزي بروغ شركة برمجيات تطوّر تطبيقين متكاملين: «إيزي ستوك» لإدارة المخزون والفوترة، و«إيزي والِت» لإدارة أموالك الشخصية. جرّبهما مباشرة هنا — بثلاث لغات، وبدون تسجيل.</p>
+        <div class="heroCtas rise" style="--d:.4s">
+          <a class="btn primary" href="#apps"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="hero.cta1">جرّب التطبيقات الآن</span></a>
+          <a class="btn ghost" href="#contact"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="hero.cta2">تواصل معنا</span></a>
+        </div>
+      </div>
+      <div class="logoStage logoRise" id="heroLogoWrap">
+        <div class="stageGlow" aria-hidden="true"></div>
+        <div id="logoTilt">
+          <div class="monoWrap"><svg viewBox="0 0 560 430" role="img" data-i18n-title="aria.logo" aria-label="شعار إيزي بروغ"><use href="#sym-ep"/></svg></div>
+          <span class="wordmark heroWM" aria-hidden="true"><b class="wmEasy">Easy</b><b class="wmProg">Prog</b></span>
+          <svg class="heroSwoosh" viewBox="0 0 1440 90" aria-hidden="true"><use href="#sym-swoosh"/></svg>
+        </div>
+        <div class="floatChip fc1"><svg class="ic"><use href="#i-barcode"/></svg><span data-i18n="chip.barcode">مسح الباركود</span></div>
+        <div class="floatChip fc2"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="chip.tva">فواتير TVA</span></div>
+        <div class="floatChip fc3"><svg class="ic"><use href="#i-pie"/></svg><span data-i18n="chip.reports">تقارير فورية</span></div>
+      </div>
+    </div>
+    <div class="heroStats rise" style="--d:.55s" id="heroStats">
+      <div class="hStat"><div class="hNum" data-n="12400" data-kind="compact">0</div><div class="hLbl" data-i18n="hero.s1l">تحميل شهرياً</div></div>
+      <div class="hStat"><div class="hNum" data-n="4.8" data-kind="dec">0</div><div class="hLbl" data-i18n="hero.s2l">متوسط التقييم</div></div>
+      <div class="hStat"><div class="hNum" data-n="3" data-kind="plain">0</div><div class="hLbl" data-i18n="hero.s3l">لغات مدعومة</div></div>
+      <div class="hStat"><div class="hNum" data-n="99.9" data-kind="pct">0</div><div class="hLbl" data-i18n="hero.s4l">جاهزية الخدمة</div></div>
+    </div>
+    <div class="scrollHint rise" style="--d:.7s"><div class="mouse"></div><span data-i18n="hero.scroll">مرّر للاكتشاف</span></div>
+  </div>
+  <div class="mq" aria-hidden="true"><div class="mqTrack" id="mqTrack"></div></div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><use href="#sym-swoosh"/></svg></div>
+
+<!-- ============ APPS ============ -->
+<section id="apps">
+  <div class="wrap">
+    <div class="secHead rv">
+      <span class="kicker"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="apps.kicker">تطبيقاتنا</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="apps.t1">تطبيقان يغطّيان</span> <span class="blue" data-i18n="apps.t2">عملك ويومك</span></h2>
+      <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
+      <p class="sub" data-i18n="apps.sub">من رفّ المستودع إلى جيبك — منظومة واحدة بتصميم واحد. جرّب التجربتين الحيّتين أدناه.</p>
+    </div>
+
+    <!-- ===== EASYSTOCK ===== -->
+    <article class="appPanel rv" id="easystock">
+      <div class="appHead">
+        <div class="badgeWrap"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-stock"/></svg></div>
+        <div class="appIntro">
+          <div class="appTitleRow">
+            <h3 data-i18n="stock.name">إيزي ستوك</h3>
+            <span class="latinPlate">EASYSTOCK</span>
+            <span class="tagChip" data-i18n="stock.tag">المخزون + الفوترة</span>
+          </div>
+          <p class="appDesc" data-i18n="stock.desc">مسح الباركود، تتبّع الكميات، تنبيهات النفاد، وفواتير احترافية بضريبة القيمة المضافة — كل ذلك في واجهة واحدة سريعة، تعمل حتى دون اتصال.</p>
+          <ul class="chipList">
+            <li class="chip"><svg class="ic"><use href="#i-barcode"/></svg><span data-i18n="stock.f1">مسح الباركود</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="stock.f2">فواتير TVA</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-alert"/></svg><span data-i18n="stock.f3">تنبيهات النفاد</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="stock.f4">مستودعات متعددة</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-pie"/></svg><span data-i18n="stock.f5">تقارير فورية</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-wifiOff"/></svg><span data-i18n="stock.f6">عمل دون اتصال</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="demoCard" id="demoStock">
+        <div class="demoTop"><span class="liveDot"></span><b data-i18n="demo.live">تجربة حيّة — جرّب بنفسك</b><span class="hint" data-i18n="demo.stockHint">أضف منتجات، عدّل الكميات، وأصدر فاتورة حقيقية تُخصم من المخزون.</span></div>
+        <div class="demoBody">
+          <div class="tabs" role="tablist">
+            <button class="tab on" data-tab="inv" role="tab" aria-selected="true"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="st.tabInv">المخزون</span></button>
+            <button class="tab" data-tab="bill" role="tab" aria-selected="false"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="st.tabBill">الفاتورة</span><span class="tabBadge" id="lineCount">0</span></button>
+          </div>
+          <!-- inventory tab -->
+          <div id="tabInv">
+            <div class="statRow">
+              <div class="statChip"><svg class="ic"><use href="#i-box"/></svg><div><b id="stItems">0</b><small data-i18n="st.statItems">الأصناف</small></div></div>
+              <div class="statChip"><svg class="ic"><use href="#i-coin"/></svg><div><b id="stValue">0</b><small data-i18n="st.statValue">قيمة المخزون</small></div></div>
+              <div class="statChip warn"><svg class="ic"><use href="#i-alert"/></svg><div><b id="stAlerts">0</b><small data-i18n="st.statAlerts">تنبيهات</small></div></div>
+            </div>
+            <div class="toolbar">
+              <div class="searchWrap"><svg class="ic"><use href="#i-search"/></svg><input class="inp" id="stSearch" type="search" data-i18n-ph="st.search" placeholder="ابحث عن منتج أو رمز…"></div>
+              <select class="sel" id="stCat" data-i18n-title="st.filterT" aria-label="تصفية"></select>
+              <button class="btn chrome sm" id="stNewBtn" type="button"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="st.new">منتج جديد</span></button>
+            </div>
+            <form class="newForm" id="stForm" hidden>
+              <div class="field"><label for="nfName" data-i18n="st.f.name">اسم المنتج</label><input class="inp" id="nfName" data-i18n-ph="st.f.namePh" placeholder="مثال: لوحة مفاتيح"></div>
+              <div class="field"><label for="nfCat" data-i18n="st.f.cat">التصنيف</label><select class="sel" id="nfCat"></select></div>
+              <div class="field"><label for="nfQty" data-i18n="st.f.qty">الكمية</label><input class="inp numIn" id="nfQty" type="number" min="0" value="10"></div>
+              <div class="field"><label for="nfPrice" data-i18n="st.f.price">السعر</label><input class="inp numIn" id="nfPrice" type="number" min="0" step="1" placeholder="0"></div>
+              <button class="btn primary sm" type="submit" style="align-self:end"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="st.f.add">إضافة</span></button>
+              <button class="btn ghost sm" type="button" id="nfCancel" style="align-self:end" data-i18n="st.f.cancel">إلغاء</button>
+            </form>
+            <div class="tableWrap">
+              <table class="tbl">
+                <thead><tr>
+                  <th aria-sort="none"><button class="thBtn" type="button" data-sort="name"><span data-i18n="st.th.name">المنتج</span><svg class="ic"><use href="#i-sort"/></svg></button></th>
+                  <th class="hideSm"><span data-i18n="st.th.sku">الرمز</span></th>
+                  <th aria-sort="none"><button class="thBtn" type="button" data-sort="qty"><span data-i18n="st.th.qty">الكمية</span><svg class="ic"><use href="#i-sort"/></svg></button></th>
+                  <th><span data-i18n="st.th.price">السعر</span></th>
+                  <th aria-sort="none"><button class="thBtn" type="button" data-sort="val"><span data-i18n="st.th.val">القيمة</span><svg class="ic"><use href="#i-sort"/></svg></button></th>
+                  <th><span data-i18n="st.th.status">الحالة</span></th>
+                  <th><span data-i18n="st.th.act">إجراءات</span></th>
+                </tr></thead>
+                <tbody id="stBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- invoice tab -->
+          <div id="tabBill" hidden>
+            <div class="billGrid">
+              <div class="billForm">
+                <div class="field"><label for="ivClient" data-i18n="iv.client">اسم العميل</label><input class="inp" id="ivClient" data-i18n-ph="iv.clientPh" placeholder="عميل نقدي"></div>
+                <div class="field"><label for="ivTva" data-i18n="iv.tva">ضريبة القيمة المضافة</label>
+                  <select class="sel" id="ivTva"><option value="0">0%</option><option value="10">10%</option><option value="20" selected>20%</option></select>
+                </div>
+                <form id="ivAddForm">
+                  <div class="field" style="margin-bottom:9px"><label for="ivProduct" data-i18n="iv.product">المنتج</label><select class="sel" id="ivProduct"></select></div>
+                  <div class="addLineRow">
+                    <div class="field"><label for="ivQty" data-i18n="iv.qty">الكمية</label><input class="inp numIn" id="ivQty" type="number" min="1" value="1"></div>
+                    <button class="btn primary sm" type="submit" style="align-self:end"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="iv.addLine">إضافة بند</span></button>
+                  </div>
+                </form>
+              </div>
+              <div class="billLines">
+                <div class="tableWrap">
+                  <table class="tbl" style="min-width:460px">
+                    <thead><tr>
+                      <th><span data-i18n="iv.th.product">البند</span></th>
+                      <th><span data-i18n="st.th.qty">الكمية</span></th>
+                      <th><span data-i18n="st.th.price">السعر</span></th>
+                      <th><span data-i18n="iv.th.total">المجموع</span></th>
+                      <th></th>
+                    </tr></thead>
+                    <tbody id="ivBody"></tbody>
+                  </table>
+                </div>
+                <div class="empty" id="ivEmpty"><svg class="ic"><use href="#i-file"/></svg><b data-i18n="iv.empty">الفاتورة فارغة</b><small data-i18n="iv.emptyHint">أضف بنوداً من النموذج أو من جدول المخزون.</small></div>
+              </div>
+            </div>
+            <div class="billFoot">
+              <div class="totals">
+                <div class="totRow"><span data-i18n="iv.sub">المجموع دون ضريبة</span><b class="num" id="ivSub">0</b></div>
+                <div class="totRow"><span><span data-i18n="iv.tvaAmt">الضريبة</span> <bdi class="num" id="ivRate">(20%)</bdi></span><b class="num" id="ivTvaAmt">0</b></div>
+                <div class="totRow grand"><span data-i18n="iv.total">الإجمالي المستحق</span><b class="num" id="ivTotal">0</b></div>
+              </div>
+              <button class="btn primary" id="ivIssue" type="button"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="iv.issue">إصدار الفاتورة</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== EASYWALLET ===== -->
+    <article class="appPanel rv" id="easywallet">
+      <div class="appHead">
+        <div class="badgeWrap gold"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-wallet"/></svg></div>
+        <div class="appIntro">
+          <div class="appTitleRow">
+            <h3 data-i18n="wallet.name">إيزي والِت</h3>
+            <span class="latinPlate">EASYWALLET</span>
+            <span class="tagChip gold" data-i18n="wallet.tag">محفظة شخصية</span>
+          </div>
+          <p class="appDesc" data-i18n="wallet.desc">سجّل دخلك ومصاريفك، صنّف عملياتك، وشاهد أين تذهب أموالك عبر رسوم بيانية فورية — مع بطاقة أنيقة ورصيد لحظي وخصوصية تامة.</p>
+          <ul class="chipList">
+            <li class="chip"><svg class="ic"><use href="#i-pie"/></svg><span data-i18n="wallet.f1">ميزانيات ذكية</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-tag"/></svg><span data-i18n="wallet.f2">تصنيف تلقائي</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-bolt"/></svg><span data-i18n="wallet.f3">رسوم فورية</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet.f4">بطاقات متعددة</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-star"/></svg><span data-i18n="wallet.f5">أهداف ادخار</span></li>
+            <li class="chip"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="wallet.f6">خصوصية تامة</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="demoCard goldEdge" id="demoWallet">
+        <div class="demoTop"><span class="liveDot"></span><b data-i18n="demo.live">تجربة حيّة — جرّب بنفسك</b><span class="hint" data-i18n="demo.walletHint">أضف عملية دخل أو مصروف وشاهد الرصيد والرسم البياني يتحدّثان فوراً.</span></div>
+        <div class="demoBody">
+          <div class="walletGrid">
+            <div class="wCol wCardCol">
+              <div class="bankCard">
+                <div class="bcTop"><div style="display:flex;align-items:center;gap:12px"><div class="bcChip"></div><svg class="ic"><use href="#i-wave"/></svg></div><svg class="bcMono" viewBox="0 0 560 430" aria-hidden="true"><use href="#sym-ep"/></svg></div>
+                <div class="bcNum">•••• •••• •••• 4821</div>
+                <div class="bcBottom">
+                  <div class="bcHolder"><small data-i18n="wl.holder">حامل البطاقة</small><b>EASY WALLET</b></div>
+                  <div class="bcBal"><small data-i18n="wl.balance">الرصيد الحالي</small><b id="wCardBal">0</b></div>
+                </div>
+              </div>
+              <div class="curRow"><label for="wCur" data-i18n="wl.currency">عملة العرض</label><select class="sel" id="wCur">
+                <option value="MAD" data-i18n="wl.cur.mad">درهم مغربي</option>
+                <option value="EUR" data-i18n="wl.cur.eur">يورو</option>
+                <option value="USD" data-i18n="wl.cur.usd">دولار أمريكي</option>
+              </select></div>
+              <div class="wTotals">
+                <div class="wtChip inc"><small><svg class="ic"><use href="#i-arrowUp"/></svg><span data-i18n="wl.income">الدخل</span></small><b id="wInc">0</b></div>
+                <div class="wtChip exp"><small><svg class="ic" style="transform:rotate(180deg)"><use href="#i-arrowUp"/></svg><span data-i18n="wl.expense">المصاريف</span></small><b id="wExp">0</b></div>
+              </div>
+              <form class="wAdd" id="wForm">
+                <b data-i18n="wl.addTitle">عملية جديدة</b>
+                <div class="seg">
+                  <button class="segBtn exp on" type="button" id="wTypeExp"><svg class="ic"><use href="#i-minus"/></svg><span data-i18n="wl.exp">مصروف</span></button>
+                  <button class="segBtn inc" type="button" id="wTypeInc"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="wl.inc">دخل</span></button>
+                </div>
+                <div class="field"><label for="wAmt" data-i18n="wl.amount">المبلغ</label><div class="amtWrap"><input class="inp numIn" id="wAmt" type="number" min="0.01" step="0.01" placeholder="0.00" style="text-align:start"><span class="amtSym" id="wCurSym">د.م.</span></div></div>
+                <div class="field"><label for="wCat" data-i18n="wl.category">التصنيف</label><select class="sel" id="wCat"></select></div>
+                <div class="field"><label for="wNote" data-i18n="wl.note">ملاحظة (اختياري)</label><input class="inp" id="wNote" data-i18n-ph="wl.notePh" placeholder="مثال: تسوق أسبوعي"></div>
+                <button class="btn primary" type="submit" style="justify-content:center"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="wl.add">إضافة العملية</span></button>
+              </form>
+            </div>
+            <div class="wCol wListCol">
+              <div class="wListHead"><b data-i18n="wl.listTitle">آخر العمليات</b>
+                <div class="fChips" id="wFilters">
+                  <button class="fChip on" type="button" data-wf="all" data-i18n="wl.all">الكل</button>
+                  <button class="fChip" type="button" data-wf="inc" data-i18n="wl.inc">دخل</button>
+                  <button class="fChip" type="button" data-wf="exp" data-i18n="wl.expense">المصاريف</button>
+                </div>
+              </div>
+              <ul class="txList" id="wList"></ul>
+            </div>
+            <div class="wCol wChartCol">
+              <b data-i18n="wl.chartTitle">توزيع المصاريف</b>
+              <div class="donutWrap">
+                <svg viewBox="0 0 140 140" id="donut" role="img" data-i18n-title="aria.donut" aria-label="رسم توزيع المصاريف">
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#1d3355" stroke-width="20"/>
+                  <g transform="rotate(-90 70 70)" id="donutSegs"></g>
+                </svg>
+                <div class="donutCenter"><b id="donutTotal">0</b><small id="donutLbl" data-i18n="wl.expense">المصاريف</small></div>
+              </div>
+              <ul class="legend" id="wLegend"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="divider flip" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><use href="#sym-swoosh"/></svg></div>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="secHead rv">
+      <span class="kicker"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="feat.kicker">لماذا إيزي بروغ</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="feat.t1">معايير واحدة</span> <span class="blue" data-i18n="feat.t2">لكل تطبيقاتنا</span></h2>
+      <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
+      <p class="sub" data-i18n="feat.sub">هوية تقنية موحّدة: سرعة، أمان، وموثوقية في كل سطر برمجي.</p>
+    </div>
+    <div class="featGrid">
+      <div class="featCard rv" style="--d:0s"><span class="fcIdx">01</span><div class="fcIc"><svg class="ic"><use href="#i-bolt"/></svg></div><h4 data-i18n="feat.1t">أداء صاروخي</h4><p data-i18n="feat.1d">واجهات مبنية للسرعة: استجابة أقل من 100 مللي ثانية حتى مع آلاف السجلات.</p></div>
+      <div class="featCard rv" style="--d:.08s"><span class="fcIdx">02</span><div class="fcIc"><svg class="ic"><use href="#i-shield"/></svg></div><h4 data-i18n="feat.2t">أمان بمعايير البنوك</h4><p data-i18n="feat.2d">تشفير كامل للبيانات محلياً، وقفل بالتوقيع الحيوي على الأجهزة المحمولة.</p></div>
+      <div class="featCard rv" style="--d:.16s"><span class="fcIdx">03</span><div class="fcIc"><svg class="ic"><use href="#i-wifiOff"/></svg></div><h4 data-i18n="feat.3t">يعمل دون اتصال</h4><p data-i18n="feat.3d">كل العمليات تُحفظ محلياً أولاً، ثم تُزامن تلقائياً عند عودة الشبكة.</p></div>
+      <div class="featCard rv" style="--d:.24s"><span class="fcIdx">04</span><div class="fcIc"><svg class="ic"><use href="#i-cloud"/></svg></div><h4 data-i18n="feat.4t">مزامنة سحابية</h4><p data-i18n="feat.4d">نسخ احتياطي مشفّر ومزامنة لحظية بين الحاسوب والهاتف دون فقدان أي سجل.</p></div>
+      <div class="featCard rv" style="--d:.32s"><span class="fcIdx">05</span><div class="fcIc"><svg class="ic"><use href="#i-globe"/></svg></div><h4 data-i18n="feat.5t">ثلاث لغات أصيلة</h4><p data-i18n="feat.5d">عربية، فرنسية، وإنجليزية — بتبديل فوري ودعم كامل للاتجاهين.</p></div>
+      <div class="featCard rv" style="--d:.4s"><span class="fcIdx">06</span><div class="fcIc"><svg class="ic"><use href="#i-headset"/></svg></div><h4 data-i18n="feat.6t">دعم بشري سريع</h4><p data-i18n="feat.6d">فريق حقيقي يرد خلال ساعات، وتحديثات مجانية مدى الحياة للإصدارات الرئيسية.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELEASES ============ -->
+<section id="releases">
+  <div class="wrap">
+    <div class="secHead rv">
+      <span class="kicker"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="rel.kicker">التحميل</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="rel.t1">أحدث</span> <span class="blue" data-i18n="rel.t2">الإصدارات</span></h2>
+      <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
+      <p class="sub" data-i18n="rel.sub">إصدارات موقّعة وجاهزة للتنزيل، مع سجل تغييرات موثّق لكل إصدار.</p>
+    </div>
+    <div class="relGrid">
+      <div class="relCard rv">
+        <div class="relHead">
+          <div class="relBadge"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-stock"/></svg></div>
+          <div><h3 data-i18n="stock.name">إيزي ستوك</h3><span class="latinPlate">EASYSTOCK</span></div>
+          <span class="verPlate">v3.2.1</span>
+        </div>
+        <div class="metaRow">
+          <span class="metaChip"><svg class="ic"><use href="#i-cal"/></svg><bdi class="num">2026-11-28</bdi></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-download"/></svg><bdi class="num">24.6</bdi>&nbsp;<span data-i18n="rel.mb">م.ب</span></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-win"/></svg>Windows</span>
+          <span class="metaChip"><svg class="ic"><use href="#i-android"/></svg>Android</span>
+        </div>
+        <ul class="clList">
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s1">محرك باركود جديد أسرع بثلاث مرات مع دعم الكاميرا.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s2">قوالب فواتير قابلة للتخصيص مع TVA متعددة النسب.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s3">تصدير PDF و Excel بنقرة واحدة.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.s4">تنبيهات نفاد المخزون عبر الإشعارات والبريد.</span></li>
+        </ul>
+        <div class="relActs">
+          <button class="btn primary sm" type="button" data-try="easystock"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="rel.try">تجربة مباشرة</span></button>
+          <button class="btn ghost sm" type="button" data-notes="stock"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="rel.notes">سجل التغييرات</span></button>
+        </div>
+      </div>
+      <div class="relCard gold rv" style="--d:.1s">
+        <div class="relHead">
+          <div class="relBadge"><svg viewBox="0 0 320 310" aria-hidden="true"><use href="#sym-wallet"/></svg></div>
+          <div><h3 data-i18n="wallet.name">إيزي والِت</h3><span class="latinPlate">EASYWALLET</span></div>
+          <span class="verPlate">v2.7.0</span>
+        </div>
+        <div class="metaRow">
+          <span class="metaChip"><svg class="ic"><use href="#i-cal"/></svg><bdi class="num">2026-11-12</bdi></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-download"/></svg><bdi class="num">18.3</bdi>&nbsp;<span data-i18n="rel.mb">م.ب</span></span>
+          <span class="metaChip"><svg class="ic"><use href="#i-android"/></svg>Android</span>
+          <span class="metaChip"><svg class="ic"><use href="#i-apple"/></svg>iOS</span>
+        </div>
+        <ul class="clList">
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w1">ميزانيات شهرية لكل تصنيف مع تنبيهات تجاوز.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w2">عمليات متكررة مجدولة (راتب، اشتراكات، فواتير).</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w3">ودجت الشاشة الرئيسية يعرض الرصيد اليومي.</span></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><span data-i18n="rel.w4">ثيم «كروم داكن» جديد مستوحى من هوية إيزي بروغ.</span></li>
+        </ul>
+        <div class="relActs">
+          <button class="btn gold sm" type="button" data-try="easywallet"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="rel.try">تجربة مباشرة</span></button>
+          <button class="btn ghost sm" type="button" data-notes="wallet"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="rel.notes">سجل التغييرات</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="secHead rv">
+      <span class="kicker"><svg class="ic"><use href="#i-info"/></svg><span data-i18n="faq.kicker">الأسئلة الشائعة</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="faq.t1">كل ما تريد</span> <span class="blue" data-i18n="faq.t2">معرفته</span></h2>
+      <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
+    </div>
+    <div class="faqList rv" id="faqList">
+      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q1">هل التطبيقات مجانية؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a1">توفر إيزي بروغ نسخة مجانية كاملة الوظائف للاستخدام الفردي، مع ترخيص مدفوع للميزات المتقدمة للشركات مثل تعدد المستودعات والمستخدمين.</p></div></div></div>
+      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q2">هل تعمل بدون إنترنت؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a2">نعم. صُمم التطبيقان للعمل دون اتصال أولاً؛ تُحفظ كل العمليات محلياً وتُزامن تلقائياً عند توفر الشبكة.</p></div></div></div>
+      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q3">ما اللغات المدعومة؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a3">العربية والفرنسية والإنجليزية، مع تبديل فوري داخل التطبيق ودعم كامل للكتابة من اليمين إلى اليسار.</p></div></div></div>
+      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q4">هل بياناتي آمنة؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a4">تُشفّر بياناتك على الجهاز وفي السحابة، ولا تُشارك مع أي طرف ثالث. يمكنك تصديرها أو حذفها نهائياً في أي وقت.</p></div></div></div>
+      <div class="faqItem"><button class="faqQ" type="button" aria-expanded="false"><span data-i18n="faq.q5">أين أجد الإصدارات والملفات؟</span><svg class="ic"><use href="#i-chevD"/></svg></button><div class="faqA"><div><p data-i18n="faq.a5">تُنشر جميع الإصدارات الموقعة وسجلات التغييرات على مستودعاتنا في GitHub، وهذه الصفحة نفسها تستضاف عبر GitHub Pages.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="secHead rv">
+      <span class="kicker"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.kicker">تواصل معنا</span></span>
+      <h2 class="h2"><span class="chrome" data-i18n="ct.t1">لنبني شيئاً</span> <span class="blue" data-i18n="ct.t2">سهلاً معاً</span></h2>
+      <svg class="swooshUnder" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><use href="#sym-swoosh"/></svg>
+      <p class="sub" data-i18n="ct.sub">راسلنا للشراكات، الدعم، أو طلب عرض تجريبي مخصص لفريقك.</p>
+    </div>
+    <div class="ctGrid">
+      <div class="ctInfo rv">
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-mail"/></svg></div><div><small data-i18n="ct.emailL">البريد الإلكتروني</small><a href="mailto:contact@easyprog.app" class="num">contact@easyprog.app</a></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-pin"/></svg></div><div><small data-i18n="ct.locL">المقر</small><b data-i18n="ct.locV">الدار البيضاء · المغرب</b></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-clock"/></svg></div><div><small data-i18n="ct.timeL">مدة الرد</small><b data-i18n="ct.timeV">نرد خلال 24 ساعة عمل</b></div></div>
+        <div class="infoRow"><div class="fcIc"><svg class="ic"><use href="#i-github"/></svg></div><div><small>GitHub</small><button type="button" data-copy="org" style="font-weight:800;font-size:.95rem;color:var(--cyan)" class="num">github.com/easyprog</button></div></div>
+      </div>
+      <form class="ctForm rv" style="--d:.1s" id="contactForm" novalidate>
+        <div class="ctRow">
+          <div class="field"><label for="cName" data-i18n="ct.name">الاسم الكامل</label><input class="inp" id="cName" data-i18n-ph="ct.namePh" placeholder="اسمك الكريم"></div>
+          <div class="field"><label for="cEmail" data-i18n="ct.email">بريدك الإلكتروني</label><input class="inp" id="cEmail" type="email" dir="ltr" placeholder="you@example.com" style="text-align:start"></div>
+        </div>
+        <div class="field"><label for="cMsg" data-i18n="ct.msg">رسالتك</label><textarea class="inp" id="cMsg" data-i18n-ph="ct.msgPh" placeholder="أخبرنا عن مشروعك أو استفسارك…"></textarea></div>
+        <button class="btn primary" type="submit" style="justify-content:center"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="ct.send">إرسال الرسالة</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="ftGrid">
+      <div class="ftBrand">
+        <a class="brand" href="#home"><svg viewBox="0 0 560 430" style="width:52px;height:42px" aria-hidden="true"><use href="#sym-ep"/></svg><span class="wordmark"><b class="wmEasy">Easy</b><b class="wmProg">Prog</b></span></a>
+        <p data-i18n="ft.tag">برمجيات تُسهّل الحياة — من المستودع إلى المحفظة.</p>
+        <div class="socialRow">
+          <button class="socialBtn" type="button" data-copy="org" data-i18n-title="ft.repo" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></button>
+          <a class="socialBtn" href="mailto:contact@easyprog.app" data-i18n-title="ct.emailL" aria-label="Email"><svg class="ic"><use href="#i-mail"/></svg></a>
+          <a class="socialBtn" href="#releases" data-i18n-title="nav.releases" aria-label="Releases"><svg class="ic"><use href="#i-download"/></svg></a>
+        </div>
+      </div>
+      <div class="ftCol">
+        <h5 data-i18n="ft.nav">روابط</h5>
+        <ul class="ftLinks">
+          <li><a href="#home"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.home">الرئيسية</span></a></li>
+          <li><a href="#features"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.features">المزايا</span></a></li>
+          <li><a href="#faq"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.faq">الأسئلة</span></a></li>
+          <li><a href="#contact"><svg class="ic"><use href="#i-spark"/></svg><span data-i18n="nav.contact">تواصل</span></a></li>
+        </ul>
+      </div>
+      <div class="ftCol">
+        <h5 data-i18n="ft.apps">التطبيقات</h5>
+        <ul class="ftLinks">
+          <li><a href="#easystock"><svg class="ic"><use href="#i-box"/></svg><span data-i18n="stock.name">إيزي ستوك</span></a></li>
+          <li><a href="#easywallet"><svg class="ic"><use href="#i-wallet"/></svg><span data-i18n="wallet.name">إيزي والِت</span></a></li>
+          <li><a href="#releases"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="nav.releases">الإصدارات</span></a></li>
+          <li><button type="button" data-copy="org"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="ft.repo">نسخ رابط المستودعات</span></button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftBottom">
+      <small data-i18n="ft.rights">© 2026 إيزي بروغ — جميع الحقوق محفوظة.</small>
+      <span class="hostChip"><svg class="ic"><use href="#i-github"/></svg><span data-i18n="ft.hosted">مستضاف عبر</span><bdi class="num">GitHub Pages</bdi></span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" type="button" data-i18n-title="ft.top" aria-label="العودة للأعلى"><svg class="ic"><use href="#i-arrowUp"/></svg></button>
+<div class="toastWrap" id="toasts" aria-live="polite"></div>
+<div id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button id="mClose" type="button" data-i18n-title="iv.close" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= I18N ================= */
+const D={
+ar:{
+"skip":"تخطَّ إلى المحتوى","nav.home":"الرئيسية","nav.apps":"التطبيقات","nav.features":"المزايا","nav.releases":"الإصدارات","nav.faq":"الأسئلة","nav.contact":"تواصل","nav.cta":"جرّب الآن","nav.menu":"القائمة","nav.lang":"اختيار اللغة","sound.title":"كتم / تشغيل الصوت","doc.title":"إيزي بروغ — برمجيات تُسهّل كل شيء",
+"hero.badge":"إصدارات 2026 متاحة الآن","hero.kicker":"شركة إيزي بروغ للبرمجيات","hero.t1":"صلابة المعدن.","hero.t2":"سهولة الاستخدام.","hero.sub":"إيزي بروغ شركة برمجيات تطوّر تطبيقين متكاملين: «إيزي ستوك» لإدارة المخزون والفوترة، و«إيزي والِت» لإدارة أموالك الشخصية. جرّبهما مباشرة هنا — بثلاث لغات، وبدون تسجيل.","hero.cta1":"جرّب التطبيقات الآن","hero.cta2":"تواصل معنا","hero.scroll":"مرّر للاكتشاف","hero.s1l":"تحميل شهرياً","hero.s2l":"متوسط التقييم","hero.s3l":"لغات مدعومة","hero.s4l":"جاهزية الخدمة",
+"chip.barcode":"مسح الباركود","chip.tva":"فواتير TVA","chip.reports":"تقارير فورية",
+"apps.kicker":"تطبيقاتنا","apps.t1":"تطبيقان يغطّيان","apps.t2":"عملك ويومك","apps.sub":"من رفّ المستودع إلى جيبك — منظومة واحدة بتصميم واحد. جرّب التجربتين الحيّتين أدناه.",
+"stock.name":"إيزي ستوك","stock.tag":"المخزون + الفوترة","stock.desc":"مسح الباركود، تتبّع الكميات، تنبيهات النفاد، وفواتير احترافية بضريبة القيمة المضافة — كل ذلك في واجهة واحدة سريعة، تعمل حتى دون اتصال.","stock.f1":"مسح الباركود","stock.f2":"فواتير TVA","stock.f3":"تنبيهات النفاد","stock.f4":"مستودعات متعددة","stock.f5":"تقارير فورية","stock.f6":"عمل دون اتصال",
+"wallet.name":"إيزي والِت","wallet.tag":"محفظة شخصية","wallet.desc":"سجّل دخلك ومصاريفك، صنّف عملياتك، وشاهد أين تذهب أموالك عبر رسوم بيانية فورية — مع بطاقة أنيقة ورصيد لحظي وخصوصية تامة.","wallet.f1":"ميزانيات ذكية","wallet.f2":"تصنيف تلقائي","wallet.f3":"رسوم فورية","wallet.f4":"بطاقات متعددة","wallet.f5":"أهداف ادخار","wallet.f6":"خصوصية تامة",
+"demo.live":"تجربة حيّة — جرّب بنفسك","demo.stockHint":"أضف منتجات، عدّل الكميات، وأصدر فاتورة حقيقية تُخصم من المخزون.","demo.walletHint":"أضف عملية دخل أو مصروف وشاهد الرصيد والرسم البياني يتحدّثان فوراً.",
+"st.tabInv":"المخزون","st.tabBill":"الفاتورة","st.search":"ابحث عن منتج أو رمز…","st.filterT":"تصفية حسب التصنيف","st.allCats":"كل التصنيفات","st.cat.el":"إلكترونيات","st.cat.ac":"ملحقات","st.cat.st":"تخزين","st.cat.ne":"شبكات","st.new":"منتج جديد","st.f.name":"اسم المنتج","st.f.namePh":"مثال: لوحة مفاتيح","st.f.cat":"التصنيف","st.f.qty":"الكمية","st.f.price":"السعر","st.f.add":"إضافة","st.f.cancel":"إلغاء","st.th.name":"المنتج","st.th.sku":"الرمز","st.th.qty":"الكمية","st.th.price":"السعر","st.th.val":"القيمة","st.th.status":"الحالة","st.th.act":"إجراءات","st.ok":"متوفر","st.low":"منخفض","st.out":"نفد","st.empty":"لا نتائج مطابقة","st.emptyHint":"جرّب بحثاً أو تصنيفاً مختلفاً.","st.statItems":"الأصناف","st.statValue":"قيمة المخزون","st.statAlerts":"تنبيهات","st.toInv":"أضف إلى الفاتورة","st.del":"حذف المنتج","st.dec":"إنقاص الكمية","st.inc":"زيادة الكمية",
+"iv.client":"اسم العميل","iv.clientPh":"عميل نقدي","iv.clientDefault":"عميل نقدي","iv.tva":"ضريبة القيمة المضافة","iv.product":"المنتج","iv.qty":"الكمية","iv.addLine":"إضافة بند","iv.th.product":"البند","iv.th.total":"المجموع","iv.sub":"المجموع دون ضريبة","iv.tvaAmt":"الضريبة","iv.total":"الإجمالي المستحق","iv.issue":"إصدار الفاتورة","iv.empty":"الفاتورة فارغة","iv.emptyHint":"أضف بنوداً من النموذج أو من جدول المخزون.","iv.number":"رقم الفاتورة","iv.date":"التاريخ","iv.statusIssued":"فاتورة صادرة","iv.print":"طباعة","iv.download":"تنزيل","iv.close":"إغلاق","iv.thanks":"شكراً لتعاملكم معنا — إيزي بروغ","iv.modalTitle":"معاينة الفاتورة","iv.rm":"حذف البند",
+"wl.balance":"الرصيد الحالي","wl.income":"الدخل","wl.expense":"المصاريف","wl.addTitle":"عملية جديدة","wl.exp":"مصروف","wl.inc":"دخل","wl.amount":"المبلغ","wl.category":"التصنيف","wl.note":"ملاحظة (اختياري)","wl.notePh":"مثال: تسوق أسبوعي","wl.add":"إضافة العملية","wl.listTitle":"آخر العمليات","wl.all":"الكل","wl.chartTitle":"توزيع المصاريف","wl.chartEmpty":"لا مصاريف بعد","wl.holder":"حامل البطاقة","wl.currency":"عملة العرض","wl.cur.mad":"درهم مغربي","wl.cur.eur":"يورو","wl.cur.usd":"دولار أمريكي","wl.del":"حذف العملية","wl.noTx":"لا عمليات مطابقة","wl.cat.food":"طعام","wl.cat.shop":"تسوق","wl.cat.trans":"نقل","wl.cat.bills":"فواتير","wl.cat.fun":"ترفيه","wl.cat.other":"أخرى","wl.cat.salary":"راتب","wl.cat.free":"عمل حر",
+"feat.kicker":"لماذا إيزي بروغ","feat.t1":"معايير واحدة","feat.t2":"لكل تطبيقاتنا","feat.sub":"هوية تقنية موحّدة: سرعة، أمان، وموثوقية في كل سطر برمجي.","feat.1t":"أداء صاروخي","feat.1d":"واجهات مبنية للسرعة: استجابة أقل من 100 مللي ثانية حتى مع آلاف السجلات.","feat.2t":"أمان بمعايير البنوك","feat.2d":"تشفير كامل للبيانات محلياً، وقفل بالتوقيع الحيوي على الأجهزة المحمولة.","feat.3t":"يعمل دون اتصال","feat.3d":"كل العمليات تُحفظ محلياً أولاً، ثم تُزامن تلقائياً عند عودة الشبكة.","feat.4t":"مزامنة سحابية","feat.4d":"نسخ احتياطي مشفّر ومزامنة لحظية بين الحاسوب والهاتف دون فقدان أي سجل.","feat.5t":"ثلاث لغات أصيلة","feat.5d":"عربية، فرنسية، وإنجليزية — بتبديل فوري ودعم كامل للاتجاهين.","feat.6t":"دعم بشري سريع","feat.6d":"فريق حقيقي يرد خلال ساعات، وتحديثات مجانية مدى الحياة للإصدارات الرئيسية.",
+"rel.kicker":"التحميل","rel.t1":"أحدث","rel.t2":"الإصدارات","rel.sub":"إصدارات موقّعة وجاهزة للتنزيل، مع سجل تغييرات موثّق لكل إصدار.","rel.mb":"م.ب","rel.try":"تجربة مباشرة","rel.notes":"سجل التغييرات","rel.notesTitle":"سجل التغييرات الكامل","rel.dlNotes":"تنزيل الملاحظات","rel.copyRepo":"نسخ رابط المستودع","rel.s1":"محرك باركود جديد أسرع بثلاث مرات مع دعم الكاميرا.","rel.s2":"قوالب فواتير قابلة للتخصيص مع TVA متعددة النسب.","rel.s3":"تصدير PDF و Excel بنقرة واحدة.","rel.s4":"تنبيهات نفاد المخزون عبر الإشعارات والبريد.","rel.s5":"إصلاح احتساب الخصومات على الفواتير الجزئية.","rel.s6":"تحسين استهلاك الذاكرة على أجهزة أندرويد القديمة.","rel.w1":"ميزانيات شهرية لكل تصنيف مع تنبيهات تجاوز.","rel.w2":"عمليات متكررة مجدولة (راتب، اشتراكات، فواتير).","rel.w3":"ودجت الشاشة الرئيسية يعرض الرصيد اليومي.","rel.w4":"ثيم «كروم داكن» جديد مستوحى من هوية إيزي بروغ.","rel.w5":"إصلاح مزامنة العمليات عند تبديل المناطق الزمنية.","rel.w6":"تحسين دقة الرسوم البيانية على الشاشات الصغيرة.",
+"faq.kicker":"الأسئلة الشائعة","faq.t1":"كل ما تريد","faq.t2":"معرفته","faq.q1":"هل التطبيقات مجانية؟","faq.a1":"توفر إيزي بروغ نسخة مجانية كاملة الوظائف للاستخدام الفردي، مع ترخيص مدفوع للميزات المتقدمة للشركات مثل تعدد المستودعات والمستخدمين.","faq.q2":"هل تعمل بدون إنترنت؟","faq.a2":"نعم. صُمم التطبيقان للعمل دون اتصال أولاً؛ تُحفظ كل العمليات محلياً وتُزامن تلقائياً عند توفر الشبكة.","faq.q3":"ما اللغات المدعومة؟","faq.a3":"العربية والفرنسية والإنجليزية، مع تبديل فوري داخل التطبيق ودعم كامل للكتابة من اليمين إلى اليسار.","faq.q4":"هل بياناتي آمنة؟","faq.a4":"تُشفّر بياناتك على الجهاز وفي السحابة، ولا تُشارك مع أي طرف ثالث. يمكنك تصديرها أو حذفها نهائياً في أي وقت.","faq.q5":"أين أجد الإصدارات والملفات؟","faq.a5":"تُنشر جميع الإصدارات الموقعة وسجلات التغييرات على مستودعاتنا في GitHub، وهذه الصفحة نفسها تستضاف عبر GitHub Pages.",
+"ct.kicker":"تواصل معنا","ct.t1":"لنبني شيئاً","ct.t2":"سهلاً معاً","ct.sub":"راسلنا للشراكات، الدعم، أو طلب عرض تجريبي مخصص لفريقك.","ct.emailL":"البريد الإلكتروني","ct.locL":"المقر","ct.timeL":"مدة الرد","ct.locV":"الدار البيضاء · المغرب","ct.timeV":"نرد خلال 24 ساعة عمل","ct.name":"الاسم الكامل","ct.namePh":"اسمك الكريم","ct.email":"بريدك الإلكتروني","ct.msg":"رسالتك","ct.msgPh":"أخبرنا عن مشروعك أو استفسارك…","ct.send":"إرسال الرسالة",
+"ft.tag":"برمجيات تُسهّل الحياة — من المستودع إلى المحفظة.","ft.rights":"© 2026 إيزي بروغ — جميع الحقوق محفوظة.","ft.hosted":"مستضاف عبر","ft.nav":"روابط","ft.apps":"التطبيقات","ft.repo":"نسخ رابط المستودعات","ft.top":"العودة للأعلى",
+"toast.pAdd":"تمت إضافة المنتج","toast.pDel":"حُذف المنتج","toast.undo":"تراجع","toast.restored":"تمت الاستعادة","toast.qtyLow":"الكمية المتاحة غير كافية","toast.lineAdded":"أُضيف بند إلى الفاتورة","toast.invEmpty":"أضف بنداً واحداً على الأقل","toast.invIssued":"تم إصدار الفاتورة وخصم الكميات","toast.invUndone":"تم التراجع وخصم الكميات أُعيدت","toast.txDel":"حُذفت العملية","toast.neg":"تنبيه: الرصيد أصبح سالباً","toast.copied":"تم نسخ الرابط","toast.notesDl":"تم تنزيل ملاحظات الإصدار","toast.invDl":"تم تنزيل الفاتورة","toast.formBad":"يرجى ملء الحقول المطلوبة بشكل صحيح","toast.mail":"تم فتح بريدك لإرسال الرسالة","toast.sOn":"الصوت مفعّل","toast.sOff":"الصوت مكتوم","toast.amountBad":"أدخل مبلغاً أكبر من صفر",
+"aria.donut":"رسم بياني دائري لتوزيع المصاريف حسب التصنيف","aria.logo":"شعار إيزي بروغ",
+"mq.1":"المخزون","mq.2":"الفوترة","mq.3":"الباركود","mq.4":"المحفظة","mq.5":"التقارير","mq.6":"المزامنة","mq.7":"تعدد اللغات","mq.8":"دون اتصال"
+},
+fr:{
+"skip":"Aller au contenu","nav.home":"Accueil","nav.apps":"Applications","nav.features":"Atouts","nav.releases":"Versions","nav.faq":"FAQ","nav.contact":"Contact","nav.cta":"Essayer","nav.menu":"Menu","nav.lang":"Choix de la langue","sound.title":"Couper / activer le son","doc.title":"Easy Prog — Des logiciels qui simplifient tout",
+"hero.badge":"Éditions 2026 disponibles","hero.kicker":"Easy Prog · Éditeur de logiciels","hero.t1":"La force du métal.","hero.t2":"La simplicité en plus.","hero.sub":"Easy Prog développe deux applications complémentaires : EasyStock pour le stock et la facturation, et EasyWallet pour vos finances personnelles. Essayez-les ici même — en trois langues, sans inscription.","hero.cta1":"Essayer les applications","hero.cta2":"Nous contacter","hero.scroll":"Faites défiler","hero.s1l":"Téléchargements/mois","hero.s2l":"Note moyenne","hero.s3l":"Langues prises en charge","hero.s4l":"Disponibilité",
+"chip.barcode":"Scan code-barres","chip.tva":"Factures TVA","chip.reports":"Rapports live",
+"apps.kicker":"Nos applications","apps.t1":"Deux apps pour","apps.t2":"votre travail et votre quotidien","apps.sub":"Du rayon de l'entrepôt à votre poche — un seul écosystème, un seul design. Testez les démos live ci-dessous.",
+"stock.name":"EasyStock","stock.tag":"Stock + Facturation","stock.desc":"Scan de code-barres, suivi des quantités, alertes de rupture et factures professionnelles avec TVA — le tout dans une interface rapide qui fonctionne même hors ligne.","stock.f1":"Scan code-barres","stock.f2":"Factures TVA","stock.f3":"Alertes de rupture","stock.f4":"Multi-dépôts","stock.f5":"Rapports instantanés","stock.f6":"Mode hors ligne",
+"wallet.name":"EasyWallet","wallet.tag":"Portefeuille personnel","wallet.desc":"Enregistrez revenus et dépenses, catégorisez vos opérations et voyez où va votre argent grâce à des graphiques instantanés — avec une carte élégante et un solde en temps réel.","wallet.f1":"Budgets intelligents","wallet.f2":"Catégorisation auto","wallet.f3":"Graphiques instantanés","wallet.f4":"Multi-cartes","wallet.f5":"Objectifs d'épargne","wallet.f6":"Confidentialité totale",
+"demo.live":"Démo live — à vous de jouer","demo.stockHint":"Ajoutez des produits, ajustez les quantités et émettez une vraie facture déduite du stock.","demo.walletHint":"Ajoutez un revenu ou une dépense : le solde et le graphique se mettent à jour instantanément.",
+"st.tabInv":"Stock","st.tabBill":"Facture","st.search":"Rechercher un produit ou un code…","st.filterT":"Filtrer par catégorie","st.allCats":"Toutes les catégories","st.cat.el":"Électronique","st.cat.ac":"Accessoires","st.cat.st":"Stockage","st.cat.ne":"Réseau","st.new":"Nouveau produit","st.f.name":"Nom du produit","st.f.namePh":"Ex. : clavier","st.f.cat":"Catégorie","st.f.qty":"Quantité","st.f.price":"Prix","st.f.add":"Ajouter","st.f.cancel":"Annuler","st.th.name":"Produit","st.th.sku":"Code","st.th.qty":"Qté","st.th.price":"Prix","st.th.val":"Valeur","st.th.status":"Statut","st.th.act":"Actions","st.ok":"En stock","st.low":"Bas","st.out":"Rupture","st.empty":"Aucun résultat","st.emptyHint":"Essayez une autre recherche ou catégorie.","st.statItems":"Références","st.statValue":"Valeur du stock","st.statAlerts":"Alertes","st.toInv":"Ajouter à la facture","st.del":"Supprimer le produit","st.dec":"Diminuer la quantité","st.inc":"Augmenter la quantité",
+"iv.client":"Nom du client","iv.clientPh":"Client comptant","iv.clientDefault":"Client comptant","iv.tva":"TVA","iv.product":"Produit","iv.qty":"Qté","iv.addLine":"Ajouter une ligne","iv.th.product":"Ligne","iv.th.total":"Total","iv.sub":"Total HT","iv.tvaAmt":"TVA","iv.total":"Total TTC","iv.issue":"Émettre la facture","iv.empty":"Facture vide","iv.emptyHint":"Ajoutez des lignes depuis le formulaire ou le tableau du stock.","iv.number":"N° de facture","iv.date":"Date","iv.statusIssued":"Facture émise","iv.print":"Imprimer","iv.download":"Télécharger","iv.close":"Fermer","iv.thanks":"Merci de votre confiance — Easy Prog","iv.modalTitle":"Aperçu de la facture","iv.rm":"Retirer la ligne",
+"wl.balance":"Solde actuel","wl.income":"Revenus","wl.expense":"Dépenses","wl.addTitle":"Nouvelle opération","wl.exp":"Dépense","wl.inc":"Revenu","wl.amount":"Montant","wl.category":"Catégorie","wl.note":"Note (optionnel)","wl.notePh":"Ex. : courses hebdo","wl.add":"Ajouter l'opération","wl.listTitle":"Dernières opérations","wl.all":"Tout","wl.chartTitle":"Répartition des dépenses","wl.chartEmpty":"Aucune dépense","wl.holder":"Titulaire","wl.currency":"Devise d'affichage","wl.cur.mad":"Dirham marocain","wl.cur.eur":"Euro","wl.cur.usd":"Dollar US","wl.del":"Supprimer l'opération","wl.noTx":"Aucune opération","wl.cat.food":"Alimentation","wl.cat.shop":"Shopping","wl.cat.trans":"Transport","wl.cat.bills":"Factures","wl.cat.fun":"Loisirs","wl.cat.other":"Autre","wl.cat.salary":"Salaire","wl.cat.free":"Freelance",
+"feat.kicker":"Pourquoi Easy Prog","feat.t1":"Un seul standard","feat.t2":"pour toutes nos apps","feat.sub":"Une identité technique unifiée : vitesse, sécurité et fiabilité dans chaque ligne de code.","feat.1t":"Performance fulgurante","feat.1d":"Des interfaces conçues pour la vitesse : réponse en moins de 100 ms, même avec des milliers d'enregistrements.","feat.2t":"Sécurité bancaire","feat.2d":"Chiffrement complet des données en local et verrouillage biométrique sur mobile.","feat.3t":"Fonctionne hors ligne","feat.3d":"Chaque opération est d'abord enregistrée localement, puis synchronisée dès le retour du réseau.","feat.4t":"Synchronisation cloud","feat.4d":"Sauvegarde chiffrée et synchronisation instantanée entre ordinateur et téléphone, sans perte.","feat.5t":"Trois langues natives","feat.5d":"Arabe, français et anglais — bascule instantanée et prise en charge complète des deux sens d'écriture.","feat.6t":"Support humain rapide","feat.6d":"Une vraie équipe qui répond en quelques heures, et des mises à jour gratuites à vie sur les versions majeures.",
+"rel.kicker":"Téléchargement","rel.t1":"Dernières","rel.t2":"versions","rel.sub":"Des versions signées, prêtes à télécharger, avec un journal des modifications documenté.","rel.mb":"Mo","rel.try":"Démo live","rel.notes":"Journal des modifications","rel.notesTitle":"Journal complet des modifications","rel.dlNotes":"Télécharger les notes","rel.copyRepo":"Copier le lien du dépôt","rel.s1":"Nouveau moteur de code-barres 3× plus rapide, avec prise en charge de la caméra.","rel.s2":"Modèles de factures personnalisables avec TVA multi-taux.","rel.s3":"Export PDF et Excel en un clic.","rel.s4":"Alertes de rupture par notifications et e-mail.","rel.s5":"Correction du calcul des remises sur les factures partielles.","rel.s6":"Réduction de la consommation mémoire sur les anciens appareils Android.","rel.w1":"Budgets mensuels par catégorie avec alertes de dépassement.","rel.w2":"Opérations récurrentes planifiées (salaire, abonnements, factures).","rel.w3":"Widget d'écran d'accueil affichant le solde du jour.","rel.w4":"Nouveau thème « Chrome sombre » inspiré de l'identité Easy Prog.","rel.w5":"Correction de la synchronisation lors des changements de fuseau horaire.","rel.w6":"Graphiques plus précis sur les petits écrans.",
+"faq.kicker":"Questions fréquentes","faq.t1":"Tout ce que vous","faq.t2":"voulez savoir","faq.q1":"Les applications sont-elles gratuites ?","faq.a1":"Easy Prog propose une version gratuite et complète pour un usage personnel, avec une licence payante pour les fonctions entreprise avancées comme le multi-dépôts et le multi-utilisateurs.","faq.q2":"Fonctionnent-elles sans Internet ?","faq.a2":"Oui. Les deux apps sont conçues « offline first » : chaque opération est enregistrée localement puis synchronisée automatiquement dès que le réseau revient.","faq.q3":"Quelles langues sont prises en charge ?","faq.a3":"Arabe, français et anglais, avec bascule instantanée dans l'application et prise en charge complète de l'écriture de droite à gauche.","faq.q4":"Mes données sont-elles en sécurité ?","faq.a4":"Vos données sont chiffrées sur l'appareil et dans le cloud, et ne sont jamais partagées avec des tiers. Vous pouvez les exporter ou les supprimer définitivement à tout moment.","faq.q5":"Où trouver les versions et les fichiers ?","faq.a5":"Toutes les versions signées et les journaux des modifications sont publiés sur nos dépôts GitHub, et cette page est elle-même hébergée via GitHub Pages.",
+"ct.kicker":"Contact","ct.t1":"Construisons quelque chose","ct.t2":"de simple, ensemble","ct.sub":"Écrivez-nous pour un partenariat, du support ou une démo dédiée à votre équipe.","ct.emailL":"E-mail","ct.locL":"Siège","ct.timeL":"Délai de réponse","ct.locV":"Casablanca · Maroc","ct.timeV":"Réponse sous 24 h ouvrées","ct.name":"Nom complet","ct.namePh":"Votre nom","ct.email":"Votre e-mail","ct.msg":"Votre message","ct.msgPh":"Parlez-nous de votre projet ou de votre question…","ct.send":"Envoyer le message",
+"ft.tag":"Des logiciels qui simplifient la vie — de l'entrepôt au portefeuille.","ft.rights":"© 2026 Easy Prog — Tous droits réservés.","ft.hosted":"Hébergé sur","ft.nav":"Liens","ft.apps":"Applications","ft.repo":"Copier le lien des dépôts","ft.top":"Retour en haut",
+"toast.pAdd":"Produit ajouté","toast.pDel":"Produit supprimé","toast.undo":"Annuler","toast.restored":"Restauration effectuée","toast.qtyLow":"Quantité disponible insuffisante","toast.lineAdded":"Ligne ajoutée à la facture","toast.invEmpty":"Ajoutez au moins une ligne","toast.invIssued":"Facture émise et quantités déduites","toast.invUndone":"Annulation effectuée, quantités restaurées","toast.txDel":"Opération supprimée","toast.neg":"Attention : le solde est devenu négatif","toast.copied":"Lien copié","toast.notesDl":"Notes de version téléchargées","toast.invDl":"Facture téléchargée","toast.formBad":"Veuillez remplir correctement les champs requis","toast.mail":"Votre messagerie s'est ouverte pour envoyer le message","toast.sOn":"Son activé","toast.sOff":"Son coupé","toast.amountBad":"Saisissez un montant supérieur à zéro",
+"aria.donut":"Graphique circulaire de répartition des dépenses par catégorie","aria.logo":"Logo Easy Prog",
+"mq.1":"Stock","mq.2":"Facturation","mq.3":"Code-barres","mq.4":"Portefeuille","mq.5":"Rapports","mq.6":"Synchronisation","mq.7":"Multilingue","mq.8":"Hors ligne"
+},
+en:{
+"skip":"Skip to content","nav.home":"Home","nav.apps":"Apps","nav.features":"Features","nav.releases":"Releases","nav.faq":"FAQ","nav.contact":"Contact","nav.cta":"Try now","nav.menu":"Menu","nav.lang":"Language","sound.title":"Mute / unmute sound","doc.title":"Easy Prog — Software made easy",
+"hero.badge":"2026 editions available","hero.kicker":"Easy Prog · Software company","hero.t1":"Built like metal.","hero.t2":"Feels effortless.","hero.sub":"Easy Prog crafts two complementary apps: EasyStock for inventory & invoicing, and EasyWallet for your personal finances. Try them right here — in three languages, no sign-up.","hero.cta1":"Try the apps now","hero.cta2":"Contact us","hero.scroll":"Scroll to explore","hero.s1l":"Monthly downloads","hero.s2l":"Average rating","hero.s3l":"Languages supported","hero.s4l":"Uptime",
+"chip.barcode":"Barcode scan","chip.tva":"VAT invoices","chip.reports":"Live reports",
+"apps.kicker":"Our apps","apps.t1":"Two apps covering","apps.t2":"your work and your day","apps.sub":"From the warehouse shelf to your pocket — one ecosystem, one design language. Try the live demos below.",
+"stock.name":"EasyStock","stock.tag":"Stock + Invoicing","stock.desc":"Barcode scanning, quantity tracking, low-stock alerts and professional VAT invoices — all in one fast interface that even works offline.","stock.f1":"Barcode scanning","stock.f2":"VAT invoices","stock.f3":"Low-stock alerts","stock.f4":"Multi-warehouse","stock.f5":"Instant reports","stock.f6":"Works offline",
+"wallet.name":"EasyWallet","wallet.tag":"Personal wallet","wallet.desc":"Log income and expenses, categorize transactions and see where your money goes with instant charts — plus an elegant card and a real-time balance.","wallet.f1":"Smart budgets","wallet.f2":"Auto categories","wallet.f3":"Live charts","wallet.f4":"Multiple cards","wallet.f5":"Saving goals","wallet.f6":"Total privacy",
+"demo.live":"Live demo — try it yourself","demo.stockHint":"Add products, adjust quantities, and issue a real invoice deducted from stock.","demo.walletHint":"Add income or an expense — balance and chart update instantly.",
+"st.tabInv":"Inventory","st.tabBill":"Invoice","st.search":"Search product or code…","st.filterT":"Filter by category","st.allCats":"All categories","st.cat.el":"Electronics","st.cat.ac":"Accessories","st.cat.st":"Storage","st.cat.ne":"Networking","st.new":"New product","st.f.name":"Product name","st.f.namePh":"e.g. Keyboard","st.f.cat":"Category","st.f.qty":"Qty","st.f.price":"Price","st.f.add":"Add","st.f.cancel":"Cancel","st.th.name":"Product","st.th.sku":"SKU","st.th.qty":"Qty","st.th.price":"Price","st.th.val":"Value","st.th.status":"Status","st.th.act":"Actions","st.ok":"In stock","st.low":"Low","st.out":"Out","st.empty":"No matching results","st.emptyHint":"Try a different search or category.","st.statItems":"Items","st.statValue":"Stock value","st.statAlerts":"Alerts","st.toInv":"Add to invoice","st.del":"Delete product","st.dec":"Decrease quantity","st.inc":"Increase quantity",
+"iv.client":"Client name","iv.clientPh":"Walk-in customer","iv.clientDefault":"Walk-in customer","iv.tva":"VAT","iv.product":"Product","iv.qty":"Qty","iv.addLine":"Add line","iv.th.product":"Line","iv.th.total":"Total","iv.sub":"Subtotal","iv.tvaAmt":"VAT","iv.total":"Grand total","iv.issue":"Issue invoice","iv.empty":"Invoice is empty","iv.emptyHint":"Add lines from the form or the inventory table.","iv.number":"Invoice no.","iv.date":"Date","iv.statusIssued":"Invoice issued","iv.print":"Print","iv.download":"Download","iv.close":"Close","iv.thanks":"Thank you for your business — Easy Prog","iv.modalTitle":"Invoice preview","iv.rm":"Remove line",
+"wl.balance":"Current balance","wl.income":"Income","wl.expense":"Expenses","wl.addTitle":"New transaction","wl.exp":"Expense","wl.inc":"Income","wl.amount":"Amount","wl.category":"Category","wl.note":"Note (optional)","wl.notePh":"e.g. Weekly groceries","wl.add":"Add transaction","wl.listTitle":"Recent transactions","wl.all":"All","wl.chartTitle":"Spending breakdown","wl.chartEmpty":"No expenses yet","wl.holder":"Card holder","wl.currency":"Display currency","wl.cur.mad":"Moroccan dirham","wl.cur.eur":"Euro","wl.cur.usd":"US dollar","wl.del":"Delete transaction","wl.noTx":"No transactions","wl.cat.food":"Food","wl.cat.shop":"Shopping","wl.cat.trans":"Transport","wl.cat.bills":"Bills","wl.cat.fun":"Leisure","wl.cat.other":"Other","wl.cat.salary":"Salary","wl.cat.free":"Freelance",
+"feat.kicker":"Why Easy Prog","feat.t1":"One standard","feat.t2":"across every app","feat.sub":"A unified engineering identity: speed, security and reliability in every line of code.","feat.1t":"Blazing performance","feat.1d":"Interfaces built for speed: sub-100ms response even with thousands of records.","feat.2t":"Bank-grade security","feat.2d":"Full local data encryption plus biometric lock on mobile devices.","feat.3t":"Works offline","feat.3d":"Every operation is saved locally first, then synced automatically when the network returns.","feat.4t":"Cloud sync","feat.4d":"Encrypted backup and instant sync between desktop and phone — nothing ever lost.","feat.5t":"Three native languages","feat.5d":"Arabic, French and English — instant switching with full bidirectional support.","feat.6t":"Fast human support","feat.6d":"A real team replying within hours, and free lifetime updates on major versions.",
+"rel.kicker":"Download","rel.t1":"Latest","rel.t2":"releases","rel.sub":"Signed, ready-to-download builds with a documented changelog for every release.","rel.mb":"MB","rel.try":"Live demo","rel.notes":"Changelog","rel.notesTitle":"Full changelog","rel.dlNotes":"Download notes","rel.copyRepo":"Copy repository link","rel.s1":"New barcode engine, 3× faster, with camera support.","rel.s2":"Customizable invoice templates with multi-rate VAT.","rel.s3":"One-click PDF and Excel export.","rel.s4":"Low-stock alerts via notifications and email.","rel.s5":"Fixed discount calculation on partial invoices.","rel.s6":"Lower memory usage on older Android devices.","rel.w1":"Monthly per-category budgets with overspend alerts.","rel.w2":"Scheduled recurring transactions (salary, subscriptions, bills).","rel.w3":"Home-screen widget showing your daily balance.","rel.w4":"New Dark Chrome theme inspired by the Easy Prog identity.","rel.w5":"Fixed transaction sync across time-zone changes.","rel.w6":"Sharper charts on small screens.",
+"faq.kicker":"Frequently asked","faq.t1":"Everything you","faq.t2":"want to know","faq.q1":"Are the apps free?","faq.a1":"Easy Prog offers a fully functional free edition for personal use, with a paid license for advanced business features like multi-warehouse and multi-user.","faq.q2":"Do they work without internet?","faq.a2":"Yes. Both apps are offline-first: every operation is stored locally and synced automatically once the network is back.","faq.q3":"Which languages are supported?","faq.a3":"Arabic, French and English, with instant in-app switching and full right-to-left support.","faq.q4":"Is my data safe?","faq.a4":"Your data is encrypted on-device and in the cloud, and never shared with third parties. You can export or permanently delete it at any time.","faq.q5":"Where do I find releases and files?","faq.a5":"All signed builds and changelogs are published on our GitHub repositories, and this very page is hosted on GitHub Pages.",
+"ct.kicker":"Contact us","ct.t1":"Let's build something","ct.t2":"easy, together","ct.sub":"Write to us for partnerships, support, or a custom demo for your team.","ct.emailL":"Email","ct.locL":"Headquarters","ct.timeL":"Response time","ct.locV":"Casablanca · Morocco","ct.timeV":"Reply within 24 business hours","ct.name":"Full name","ct.namePh":"Your name","ct.email":"Your email","ct.msg":"Your message","ct.msgPh":"Tell us about your project or question…","ct.send":"Send message",
+"ft.tag":"Software that makes life easy — from warehouse to wallet.","ft.rights":"© 2026 Easy Prog — All rights reserved.","ft.hosted":"Hosted on","ft.nav":"Links","ft.apps":"Apps","ft.repo":"Copy repositories link","ft.top":"Back to top",
+"toast.pAdd":"Product added","toast.pDel":"Product deleted","toast.undo":"Undo","toast.restored":"Restored","toast.qtyLow":"Not enough available quantity","toast.lineAdded":"Line added to invoice","toast.invEmpty":"Add at least one line","toast.invIssued":"Invoice issued and quantities deducted","toast.invUndone":"Undone — quantities restored","toast.txDel":"Transaction deleted","toast.neg":"Warning: balance went negative","toast.copied":"Link copied","toast.notesDl":"Release notes downloaded","toast.invDl":"Invoice downloaded","toast.formBad":"Please fill the required fields correctly","toast.mail":"Your mail app opened to send the message","toast.sOn":"Sound on","toast.sOff":"Sound muted","toast.amountBad":"Enter an amount greater than zero",
+"aria.donut":"Donut chart of spending by category","aria.logo":"Easy Prog logo",
+"mq.1":"Inventory","mq.2":"Invoicing","mq.3":"Barcode","mq.4":"Wallet","mq.5":"Reports","mq.6":"Sync","mq.7":"Multilingual","mq.8":"Offline"
+}};
+const LOC={ar:"ar-MA",fr:"fr-FR",en:"en-US"};
+const t=k=>(D[state.lang]&&D[state.lang][k])??D.ar[k]??k;
+
+/* ================= STATE & SEEDS ================= */
+const prefs=store.get("ep-prefs")||{};
+const state={
+  lang:["ar","fr","en"].includes(prefs.lang)?prefs.lang:"ar",
+  sound:prefs.sound!==false,
+  products:[
+    {id:"p1",sku:"EP-101",cat:"el",qty:24,price:349,name:{ar:"لوحة مفاتيح ميكانيكية",fr:"Clavier mécanique",en:"Mechanical keyboard"}},
+    {id:"p2",sku:"EP-102",cat:"ac",qty:8,price:129,name:{ar:"فأرة لاسلكية",fr:"Souris sans fil",en:"Wireless mouse"}},
+    {id:"p3",sku:"EP-103",cat:"el",qty:15,price:1290,name:{ar:"شاشة 24 بوصة",fr:"Écran 24 pouces",en:"24-inch monitor"}},
+    {id:"p4",sku:"EP-104",cat:"st",qty:42,price:690,name:{ar:"قرص SSD سعة 1TB",fr:"SSD 1 To",en:"1TB SSD drive"}},
+    {id:"p5",sku:"EP-105",cat:"ne",qty:6,price:249,name:{ar:"موزّع شبكة 8 منافذ",fr:"Switch 8 ports",en:"8-port switch"}},
+    {id:"p6",sku:"EP-106",cat:"ac",qty:0,price:179,name:{ar:"حامل حاسوب محمول",fr:"Support PC portable",en:"Laptop stand"}}
+  ],
+  minQty:10, skuSeq:107,
+  stockUI:{search:"",cat:"all",sortKey:"name",sortDir:1,tab:"inv"},
+  invoice:{lines:[],tva:20,num:1042},
+  lastInvoice:null,
+  wallet:{
+    base:3200,cur:["MAD","EUR","USD"].includes(prefs.cur)?prefs.cur:"MAD",filter:"all",type:"exp",
+    txs:[
+      {id:"t1",type:"inc",cat:"salary",amt:8500,note:{ar:"راتب شهر دجنبر",fr:"Salaire de décembre",en:"December salary"},ts:Date.now()-1*864e5},
+      {id:"t2",type:"exp",cat:"food",amt:320,note:{ar:"تسوق أسبوعي",fr:"Courses hebdo",en:"Weekly groceries"},ts:Date.now()-2*864e5},
+      {id:"t3",type:"exp",cat:"trans",amt:150,note:{ar:"وقود",fr:"Carburant",en:"Fuel"},ts:Date.now()-3*864e5},
+      {id:"t4",type:"exp",cat:"shop",amt:680,note:{ar:"حذاء رياضي",fr:"Baskets",en:"Sneakers"},ts:Date.now()-5*864e5},
+      {id:"t5",type:"exp",cat:"bills",amt:420,note:{ar:"فاتورة الكهرباء",fr:"Facture d'électricité",en:"Electricity bill"},ts:Date.now()-6*864e5},
+      {id:"t6",type:"inc",cat:"free",amt:1200,note:{ar:"مشروع تصميم",fr:"Mission design",en:"Design project"},ts:Date.now()-8*864e5},
+      {id:"t7",type:"exp",cat:"fun",amt:260,note:{ar:"اشتراك بث",fr:"Abonnement streaming",en:"Streaming subscription"},ts:Date.now()-9*864e5},
+      {id:"t8",type:"exp",cat:"food",amt:95,note:{ar:"مقهى مع الفريق",fr:"Café avec l'équipe",en:"Coffee with the team"},ts:Date.now()-12*864e5}
+    ]
+  },
+  newTxId:null,newProdId:null,modalCtx:null,modalOpener:null
+};
+const CATS={
+  food:{c:"#ffb020",ic:"i-basket"},shop:{c:"#ff4d8d",ic:"i-bag"},trans:{c:"#2fd4ff",ic:"i-car"},
+  bills:{c:"#8b7bff",ic:"i-file"},fun:{c:"#3ddc84",ic:"i-play"},other:{c:"#9fb0c8",ic:"i-tag"},
+  salary:{c:"#3ddc84",ic:"i-coin"},free:{c:"#2fd4ff",ic:"i-spark"}
+};
+const EXP_CATS=["food","shop","trans","bills","fun","other"], INC_CATS=["salary","free","other"];
+const RATES={MAD:1,EUR:0.092,USD:0.10}, SYM={MAD:"د.م.",EUR:"€",USD:"$"};
+const REPO={org:"https://github.com/easyprog",stock:"https://github.com/easyprog/easystock/releases",wallet:"https://github.com/easyprog/easywallet/releases"};
+const REL={stock:{ver:"3.2.1",date:"2026-11-28",size:"24.6",keys:["rel.s1","rel.s2","rel.s3","rel.s4","rel.s5","rel.s6"],sym:"sym-stock",nameKey:"stock.name",latin:"EASYSTOCK",target:"easystock"},
+           wallet:{ver:"2.7.0",date:"2026-11-12",size:"18.3",keys:["rel.w1","rel.w2","rel.w3","rel.w4","rel.w5","rel.w6"],sym:"sym-wallet",nameKey:"wallet.name",latin:"EASYWALLET",target:"easywallet"}};
+
+/* ================= FORMATTERS ================= */
+const fmtInt=v=>new Intl.NumberFormat(LOC[state.lang],{maximumFractionDigits:0}).format(v);
+const fmtMoney=v=>{const c=state.wallet.cur;return new Intl.NumberFormat(LOC[state.lang],{style:"currency",currency:c,maximumFractionDigits:c==="MAD"?0:2,minimumFractionDigits:0}).format(v*RATES[c]);};
+const fmtMAD=v=>new Intl.NumberFormat(LOC[state.lang],{style:"currency",currency:"MAD",maximumFractionDigits:0}).format(v);
+const fmtDate=ts=>new Intl.DateTimeFormat(LOC[state.lang],{day:"numeric",month:"short"}).format(ts);
+const fmtDateFull=ts=>new Intl.DateTimeFormat(LOC[state.lang],{day:"numeric",month:"long",year:"numeric"}).format(ts);
+const noteTxt=n=>typeof n==="string"?n:(n&&n[state.lang])||"";
+const pName=p=>p.name[state.lang]||p.name.ar;
+
+/* ================= SOUND ================= */
+let AC=null,master=null;
+function ensureAudio(){if(!state.sound)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.07;master.connect(AC.destination);}catch(e){return null}}if(AC.state==="suspended")AC.resume();return AC;}
+function tone(f,d,type,t0,vol){const ctx=ensureAudio();if(!ctx)return;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.value=f;const now=ctx.currentTime+(t0||0);g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(vol||1,now+.012);g.gain.exponentialRampToValueAtTime(.001,now+d);o.connect(g);g.connect(master);o.start(now);o.stop(now+d+.05);}catch(e){}}
+function play(k){if(!state.sound)return;
+  if(k==="click")tone(720,.07,"triangle",0,.5);
+  else if(k==="pop"){tone(520,.09,"sine",0,.8);tone(880,.12,"sine",.05,.6);}
+  else if(k==="ok"){tone(660,.12,"sine",0,.8);tone(990,.18,"sine",.09,.7);}
+  else if(k==="warn")tone(220,.2,"sawtooth",0,.35);
+  else if(k==="chord"){tone(523,.3,"sine",0,.7);tone(659,.3,"sine",.06,.6);tone(784,.4,"sine",.12,.6);}
+}
+document.addEventListener("pointerdown",()=>{if(state.sound)ensureAudio();},{once:true});
+
+/* ================= TOASTS ================= */
+function toast(type,msg,undo){
+  const wrap=$("#toasts");
+  while(wrap.children.length>=3)wrap.firstChild.remove();
+  const el=document.createElement("div");
+  el.className="toast "+type;el.setAttribute("role","status");
+  const ic=type==="ok"?"i-check":type==="info"?"i-info":"i-alert";
+  const life=undo?6000:4200;
+  el.innerHTML=`<span class="tIc"><svg class="ic"><use href="#${ic}"/></svg></span><span class="tMsg">${esc(msg)}</span>${undo?`<button class="tUndo" type="button">${esc(t("toast.undo"))}</button>`:""}<button class="tX" type="button" aria-label="×"><svg class="ic"><use href="#i-x"/></svg></button><i class="tBar" style="animation-duration:${life}ms"></i>`;
+  const kill=()=>{if(!el.isConnected)return;el.classList.add("out");setTimeout(()=>el.remove(),300);};
+  const timer=setTimeout(kill,life);
+  el.querySelector(".tX").addEventListener("click",()=>{clearTimeout(timer);kill();});
+  if(undo)el.querySelector(".tUndo").addEventListener("click",()=>{clearTimeout(timer);undo();kill();});
+  wrap.appendChild(el);
+}
+
+/* ================= SELECT BUILDERS ================= */
+function fillSelect(sel,items,keep){
+  const prev=keep?sel.value:null;
+  sel.innerHTML=items.map(([v,label])=>`<option value="${esc(v)}">${esc(label)}</option>`).join("");
+  if(prev&&items.some(i=>i[0]===prev))sel.value=prev;
+}
+function buildSelects(){
+  fillSelect($("#stCat"),[["all",t("st.allCats")],["el",t("st.cat.el")],["ac",t("st.cat.ac")],["st",t("st.cat.st")],["ne",t("st.cat.ne")]],true);
+  fillSelect($("#nfCat"),[["el",t("st.cat.el")],["ac",t("st.cat.ac")],["st",t("st.cat.st")],["ne",t("st.cat.ne")]],true);
+  fillSelect($("#ivProduct"),state.products.map(p=>[p.id,`${pName(p)} · ${p.sku}`]),true);
+  const cats=state.wallet.type==="exp"?EXP_CATS:INC_CATS;
+  fillSelect($("#wCat"),cats.map(c=>[c,t("wl.cat."+c)]),true);
+  $("#wCurSym").textContent=SYM[state.wallet.cur];
+}
+
+/* ================= STOCK RENDER ================= */
+function statusOf(p){return p.qty===0?"out":p.qty<=state.minQty?"low":"ok";}
+function renderStockStats(){
+  $("#stItems").textContent=fmtInt(state.products.length);
+  $("#stValue").textContent=fmtMAD(state.products.reduce((s,p)=>s+p.qty*p.price,0));
+  $("#stAlerts").textContent=fmtInt(state.products.filter(p=>statusOf(p)!=="ok").length);
+}
+function renderStockTable(){
+  const{search,cat,sortKey,sortDir}=state.stockUI;
+  let rows=state.products.filter(p=>(cat==="all"||p.cat===cat)&&(pName(p).toLowerCase().includes(search.toLowerCase())||p.sku.toLowerCase().includes(search.toLowerCase())));
+  rows.sort((a,b)=>{let r=0;if(sortKey==="name")r=pName(a).localeCompare(pName(b),LOC[state.lang]);else if(sortKey==="qty")r=a.qty-b.qty;else r=a.qty*a.price-b.qty*b.price;return r*sortDir;});
+  $$(".thBtn").forEach(b=>b.closest("th").setAttribute("aria-sort",b.dataset.sort===sortKey?(sortDir===1?"ascending":"descending"):"none"));
+  const body=$("#stBody");
+  if(!rows.length){body.innerHTML=`<tr><td colspan="7"><div class="empty"><svg class="ic"><use href="#i-search"/></svg><b>${esc(t("st.empty"))}</b><small>${esc(t("st.emptyHint"))}</small></div></td></tr>`;return;}
+  body.innerHTML=rows.map(p=>{const st=statusOf(p);return `<tr data-id="${p.id}" class="${p.id===state.newProdId?"newRow":""}">
+    <td><div class="pName">${esc(pName(p))}</div><div class="pCat">${esc(t("st.cat."+p.cat))}</div></td>
+    <td class="hideSm"><span class="sku num">${p.sku}</span></td>
+    <td><span class="stepper"><button class="stBtn" type="button" data-act="dec" title="${esc(t("st.dec"))}" aria-label="${esc(t("st.dec"))}"><svg class="ic"><use href="#i-minus"/></svg></button><span class="stVal">${fmtInt(p.qty)}</span><button class="stBtn" type="button" data-act="inc" title="${esc(t("st.inc"))}" aria-label="${esc(t("st.inc"))}"><svg class="ic"><use href="#i-plus"/></svg></button></span></td>
+    <td><bdi class="num">${fmtMAD(p.price)}</bdi></td>
+    <td><bdi class="num" style="font-weight:800">${fmtMAD(p.qty*p.price)}</bdi></td>
+    <td><span class="statusChip ${st}">${esc(t("st."+st))}</span></td>
+    <td><span class="rowBtns"><button class="rowBtn" type="button" data-act="toInv" ${p.qty===0?"disabled":""} title="${esc(t("st.toInv"))}" aria-label="${esc(t("st.toInv"))}"><svg class="ic"><use href="#i-filePlus"/></svg></button><button class="rowBtn danger" type="button" data-act="del" title="${esc(t("st.del"))}" aria-label="${esc(t("st.del"))}"><svg class="ic"><use href="#i-trash"/></svg></button></span></td>
+  </tr>`;}).join("");
+  state.newProdId=null;
+}
+function renderStock(){renderStockStats();renderStockTable();}
+
+/* ================= INVOICE ================= */
+const lineQty=pid=>{const l=state.invoice.lines.find(l=>l.pid===pid);return l?l.qty:0;};
+const invTotals=()=>{const sub=state.invoice.lines.reduce((s,l)=>{const p=state.products.find(p=>p.id===l.pid);return s+(p?p.price*l.qty:0);},0);const tv=sub*state.invoice.tva/100;return{sub,tv,total:sub+tv};};
+function renderInvoice(){
+  const lines=state.invoice.lines;
+  $("#lineCount").textContent=fmtInt(lines.length);
+  $("#ivEmpty").style.display=lines.length?"none":"block";
+  $("#ivBody").innerHTML=lines.map(l=>{const p=state.products.find(p=>p.id===l.pid);if(!p)return"";return `<tr data-id="${p.id}">
+    <td><div class="pName">${esc(pName(p))}</div><span class="sku num">${p.sku}</span></td>
+    <td><span class="stepper"><button class="stBtn" type="button" data-act="ldec" aria-label="${esc(t("st.dec"))}"><svg class="ic"><use href="#i-minus"/></svg></button><span class="stVal">${fmtInt(l.qty)}</span><button class="stBtn" type="button" data-act="linc" aria-label="${esc(t("st.inc"))}"><svg class="ic"><use href="#i-plus"/></svg></button></span></td>
+    <td><bdi class="num">${fmtMAD(p.price)}</bdi></td>
+    <td><bdi class="num" style="font-weight:800">${fmtMAD(p.price*l.qty)}</bdi></td>
+    <td><button class="rowBtn danger" type="button" data-act="lrm" title="${esc(t("iv.rm"))}" aria-label="${esc(t("iv.rm"))}"><svg class="ic"><use href="#i-x"/></svg></button></td>
+  </tr>`;}).join("");
+  const{sub,tv,total}=invTotals();
+  $("#ivSub").textContent=fmtMAD(sub);$("#ivTvaAmt").textContent=fmtMAD(tv);$("#ivTotal").textContent=fmtMAD(total);
+  $("#ivRate").textContent=`(${state.invoice.tva}%)`;
+  fillSelect($("#ivProduct"),state.products.map(p=>[p.id,`${pName(p)} · ${p.sku}`]),true);
+}
+function addLine(pid,qty){
+  const p=state.products.find(p=>p.id===pid);if(!p)return false;
+  const avail=p.qty-lineQty(pid);
+  if(avail<=0||qty<=0){toast("warn",t("toast.qtyLow"));play("warn");return false;}
+  qty=Math.min(qty,avail);
+  const l=state.invoice.lines.find(l=>l.pid===pid);
+  if(l)l.qty+=qty;else state.invoice.lines.push({pid,qty});
+  renderInvoice();play("pop");return true;
+}
+function switchTab(tab){
+  state.stockUI.tab=tab;
+  $$(".tab").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+  $("#tabInv").hidden=tab!=="inv";$("#tabBill").hidden=tab!=="bill";
+}
+function issueInvoice(){
+  if(!state.invoice.lines.length){toast("warn",t("toast.invEmpty"));play("warn");return;}
+  const{sub,tv,total}=invTotals();
+  const client=$("#ivClient").value.trim()||t("iv.clientDefault");
+  const deltas=state.invoice.lines.map(l=>({pid:l.pid,qty:l.qty}));
+  const lines=state.invoice.lines.map(l=>{const p=state.products.find(p=>p.id===l.pid);return{name:pName(p),sku:p.sku,qty:l.qty,price:p.price};});
+  deltas.forEach(d=>{const p=state.products.find(p=>p.id===d.pid);if(p)p.qty=Math.max(0,p.qty-d.qty);});
+  state.lastInvoice={num:`EP-2026-${String(state.invoice.num).padStart(4,"0")}`,date:Date.now(),client,lines,tva:state.invoice.tva,sub,tv,total};
+  state.invoice.num++;state.invoice.lines=[];
+  renderStock();renderInvoice();
+  openModal({type:"invoice"});
+  play("chord");
+  toast("ok",t("toast.invIssued"),()=>{deltas.forEach(d=>{const p=state.products.find(p=>p.id===d.pid);if(p)p.qty+=d.qty;});renderStock();renderInvoice();toast("info",t("toast.invUndone"));play("ok");});
+}
+function invoiceHTML(inv){
+  const dir=state.lang==="ar"?"rtl":"ltr",L=LOC[state.lang];
+  const money=v=>new Intl.NumberFormat(L,{style:"currency",currency:"MAD",maximumFractionDigits:0}).format(v);
+  const rows=inv.lines.map(l=>`<tr><td>${esc(l.name)}<br><small style="color:#68788f">${l.sku}</small></td><td style="text-align:center">${l.qty}</td><td>${money(l.price)}</td><td style="font-weight:700">${money(l.price*l.qty)}</td></tr>`).join("");
+  return `<!DOCTYPE html><html lang="${state.lang}" dir="${dir}"><head><meta charset="UTF-8"><title>${inv.num}</title><style>
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#101826;margin:0;padding:36px;background:#fff}
+  .sheet{max-width:720px;margin:auto;border:2px solid #0a5cff;border-radius:14px;padding:30px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a5cff;padding-bottom:16px;margin-bottom:18px}
+  .brand{font-size:26px;font-weight:900;font-style:italic}.brand .b{color:#0a5cff}
+  .meta{text-align:${dir==="rtl"?"left":"right"};font-size:13px;color:#44546b}.meta b{display:block;font-size:16px;color:#0a5cff}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+  th{background:#0a5cff;color:#fff;padding:9px 10px;text-align:start;font-size:12px}
+  td{padding:9px 10px;border-bottom:1px solid #dbe4f0}
+  .tots{margin-top:16px;margin-inline-start:auto;width:270px;font-size:14px}
+  .tots div{display:flex;justify-content:space-between;padding:5px 0}
+  .grand{border-top:2px solid #0a5cff;font-weight:900;font-size:17px;color:#0a5cff}
+  .thanks{text-align:center;color:#68788f;font-size:12px;margin-top:22px}
+  .badge{display:inline-block;background:#e8f7ee;color:#0c7a43;border:1px solid #9adcb4;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
+  </style></head><body><div class="sheet">
+  <div class="top"><div><div class="brand">Easy<span class="b">Prog</span></div><small style="color:#68788f">EASYSTOCK · ${esc(t("stock.tag"))}</small></div>
+  <div class="meta"><b>${inv.num}</b>${esc(t("iv.date"))}: ${new Intl.DateTimeFormat(L,{day:"numeric",month:"long",year:"numeric"}).format(inv.date)}<br><span class="badge">${esc(t("iv.statusIssued"))}</span></div></div>
+  <div>${esc(t("iv.client"))}: <b>${esc(inv.client)}</b></div>
+  <table><thead><tr><th>${esc(t("iv.th.product"))}</th><th>${esc(t("iv.qty"))}</th><th>${esc(t("st.th.price"))}</th><th>${esc(t("iv.th.total"))}</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="tots"><div><span>${esc(t("iv.sub"))}</span><span>${money(inv.sub)}</span></div><div><span>${esc(t("iv.tvaAmt"))} (${inv.tva}%)</span><span>${money(inv.tv)}</span></div><div class="grand"><span>${esc(t("iv.total"))}</span><span>${money(inv.total)}</span></div></div>
+  <div class="thanks">${esc(t("iv.thanks"))}</div></div></body></html>`;
+}
+function printInvoice(){
+  if(!state.lastInvoice)return;
+  const f=document.createElement("iframe");
+  f.style.cssText="position:fixed;width:0;height:0;border:0;visibility:hidden";
+  f.srcdoc=invoiceHTML(state.lastInvoice);
+  f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(e){}setTimeout(()=>f.remove(),2500);};
+  document.body.appendChild(f);play("click");
+}
+function downloadBlob(content,name,type){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function downloadInvoice(){if(!state.lastInvoice)return;downloadBlob(invoiceHTML(state.lastInvoice),`EasyStock-Invoice-${state.lastInvoice.num}.html`,"text/html;charset=utf-8");toast("ok",t("toast.invDl"));play("ok");}
+function downloadNotes(app){
+  const r=REL[app];
+  const txt=`EASY PROG — ${r.latin} v${r.ver}\n${r.date}\n${"=".repeat(40)}\n${t("rel.notesTitle")}\n\n${r.keys.map(k=>"• "+t(k)).join("\n")}\n\n${REPO[app]}\n`;
+  downloadBlob(txt,`${r.latin}-v${r.ver}-ReleaseNotes.txt`,"text/plain;charset=utf-8");
+  toast("ok",t("toast.notesDl"));play("ok");
+}
+function copyText(txt){
+  const done=()=>{toast("ok",t("toast.copied"));play("ok");};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}else fallback();
+  function fallback(){try{const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();done();}catch(e){}}
+}
+
+/* ================= WALLET ================= */
+const wSums=()=>{let inc=0,exp=0;state.wallet.txs.forEach(x=>x.type==="inc"?inc+=x.amt:exp+=x.amt);return{inc,exp,bal:state.wallet.base+inc-exp};};
+function renderWalletCard(){
+  const{inc,exp,bal}=wSums();
+  const b=$("#wCardBal");b.textContent=fmtMoney(bal);b.classList.toggle("neg",bal<0);
+  $("#wInc").textContent=fmtMoney(inc);$("#wExp").textContent=fmtMoney(exp);
+  $("#wCurSym").textContent=SYM[state.wallet.cur];
+}
+function pulseBalance(){const b=$("#wCardBal");b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse");}
+function renderWalletList(){
+  const f=state.wallet.filter;
+  const txs=state.wallet.txs.filter(x=>f==="all"||x.type===f);
+  const ul=$("#wList");
+  if(!txs.length){ul.innerHTML=`<li><div class="empty"><svg class="ic"><use href="#i-wallet"/></svg><b>${esc(t("wl.noTx"))}</b></div></li>`;return;}
+  ul.innerHTML=txs.map(x=>{const c=CATS[x.cat]||CATS.other;const note=noteTxt(x.note);return `<li class="tx ${x.id===state.newTxId?"newTx":""}" data-id="${x.id}">
+    <span class="txIc" style="--c:${c.c}"><svg class="ic"><use href="#${c.ic}"/></svg></span>
+    <span class="txMain"><b>${esc(t("wl.cat."+x.cat))}</b><small>${esc(note||fmtDate(x.ts))}${note?" · "+fmtDate(x.ts):""}</small></span>
+    <bdi class="txAmt ${x.type}">${x.type==="inc"?"+":"−"}${fmtMoney(x.amt)}</bdi>
+    <button class="txDel" type="button" title="${esc(t("wl.del"))}" aria-label="${esc(t("wl.del"))}"><svg class="ic"><use href="#i-trash"/></svg></button>
+  </li>`;}).join("");
+  state.newTxId=null;
+}
+const DONUT_R=52,DONUT_C=2*Math.PI*52;
+function initDonut(){
+  $("#donutSegs").innerHTML=EXP_CATS.map(c=>`<circle class="donutSeg" data-cat="${c}" cx="70" cy="70" r="${

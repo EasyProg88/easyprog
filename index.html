@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 /* ============ TOKENS ============ */
 :root{
   --bg0:#04070f; --bg1:#070d1d; --bg2:#0a1428;
@@ -483,7 +484,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);background:r
 .tBar{position:absolute;bottom:0;inset-inline-start:0;height:3px;background:linear-gradient(90deg,#2fd4ff,#0a5cff);animation:tbar linear forwards}
 @keyframes tbar{from{width:100%}to{width:0}}
 #overlay{position:fixed;inset:0;z-index:100;background:rgba(3,6,14,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:22px;opacity:0;transition:opacity .25s;overflow-y:auto}
-#overlay.show{opacity:1}
+#overlay[hidden]{display:none!important}
+#overlay:not(.show){pointer-events:none}
+#overlay.show{opacity:1;pointer-events:auto}
 .modal{position:relative;width:min(680px,100%);max-height:calc(100svh - 44px);overflow-y:auto;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,#101f38,#0a1428);box-shadow:0 0 0 1px rgba(47,212,255,.15),0 40px 90px -20px rgba(0,0,0,.9);padding:30px;transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.3,1.1)}
 #overlay.show .modal{transform:none}
 #mClose{position:absolute;top:16px;inset-inline-end:16px;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut);transition:.2s;background:rgba(7,14,30,.7);z-index:2}
@@ -1968,6 +1971,20 @@ function loop(ts){
 }
 let rsTimer=null;
 window.addEventListener("resize",()=>{clearTimeout(rsTimer);rsTimer=setTimeout(()=>{sizeCanvas();scrollDirty=true;},150);});
+
+function syncSound(){
+  const on=!!state.sound;
+  const btn=$("#sndBtn");
+  if(btn){btn.classList.toggle("off",!on);btn.setAttribute("aria-pressed",on);}
+  $("#sndOn")?.classList.toggle("hide",!on);
+  $("#sndOff")?.classList.toggle("hide",on);
+}
+$("#sndBtn")?.addEventListener("click",()=>{
+  state.sound=!state.sound;
+  syncSound();
+  store.set("ep-prefs",{lang:state.lang,sound:state.sound,cur:state.wallet.cur});
+  play("click");
+});
 
 function init(){
   initDonut();
